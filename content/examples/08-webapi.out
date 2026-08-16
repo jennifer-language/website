@@ -1,0 +1,4 @@
+GET  /v1/deck/telemetry         -> 200 {"deck":"telemetry"}
+POST /v1/publish   (no token)   -> 401 {"error":"missing bearer token"}
+POST /v1/publish   (no tag)     -> 422 {"error":"invalid request","failures":[{"field":"tag","rule":"required","message":"is required"}]}
+POST /v1/publish   (admin)      -> 201 {"published":"v2.1.0","by":"u-admin"}

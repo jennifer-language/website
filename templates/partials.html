@@ -1,0 +1,70 @@
+{{ define "header" }}
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="{{ .page.base }}/">
+      <img class="brand-mark" src="/img/jennifer-mark.svg" width="36" height="36" alt="">
+      <span class="brand-word">{{ .site.wordmark }}</span>
+      <span class="chip mono">{{ .site.version }} &middot; {{ .site.stability }}</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      {{- range .nav }}
+      <a class="nav-link{{ if eq .href $.page.path }} is-here{{ end }}" href="{{ .href }}"
+         {{- if .external }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .label | html }}
+         {{- if .external }}<span class="ext" aria-hidden="true">&#8599;</span>{{ end }}</a>
+      {{- end }}
+      <a class="nav-gh" href="{{ .links.repo }}" target="_blank" rel="noopener noreferrer">
+        Source<span class="ext" aria-hidden="true">&#8599;</span>
+      </a>
+      <button class="themeswitch mono" type="button" data-theme-switch data-mode="dark"
+              title="Color theme" aria-label="Color theme. Activate to change."
+              aria-pressed="false">
+        <span class="themeswitch-dot" aria-hidden="true"></span>
+        <span class="themeswitch-label">theme</span>
+      </button>
+    </nav>
+  </div>
+</header>
+{{ end }}
+
+{{ define "footer" }}
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div class="footer-brand">
+      <img src="/img/jennifer-mark.svg" width="40" height="40" alt="">
+      <p class="colophon">{{ .footer.colophon }}</p>
+      <p class="engine mono">engine &middot; jennifer {{ .site.engine | html }}</p>
+    </div>
+    {{- range .footer.columns }}
+    <nav class="footer-col" aria-label="{{ .title | html }}">
+      <h2 class="footer-h mono">{{ .title | html }}</h2>
+      <ul>
+        {{- range .items }}
+        <li><a href="{{ .href }}">{{ .label | html }}</a></li>
+        {{- end }}
+      </ul>
+    </nav>
+    {{- end }}
+  </div>
+  <div class="wrap legal mono">
+    <span>&copy; {{ .site.year }} {{ .site.author | html }}</span>
+    <span><a href="{{ .links.licenseUrl }}" target="_blank" rel="noopener noreferrer">{{ .site.license }}</a></span>
+    <span>source files end in <code>.j</code></span>
+  </div>
+</footer>
+{{ end }}
+
+{{ define "codecard" }}
+<figure class="code" id="sample-{{ .id }}">
+  <figcaption class="code-head">
+    <span class="code-file mono">{{ .file | html }}</span>
+    <span class="code-lines mono">{{ .lines }} lines</span>
+  </figcaption>
+  <pre class="code-body"><code class="hljs">{{ .code }}</code></pre>
+  {{- if .output }}
+  <div class="code-out">
+    <p class="code-cmd mono"><span class="sigil" aria-hidden="true">$</span> {{ .run | html }}</p>
+    <pre class="code-stdout mono">{{ .output | html }}</pre>
+  </div>
+  {{- end }}
+</figure>
+{{ end }}

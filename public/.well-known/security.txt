@@ -1,0 +1,11 @@
+# RFC 9116 - security contact for the Jennifer programming language.
+# Report privately; do not open a public issue for a vulnerability.
+
+Contact: mailto:security@jennifer-lang.dev
+Contact: https://github.com/jennifer-language/jennifer/security/advisories/new
+Expires: 2027-08-16T00:00:00.000Z
+Encryption: https://www.jennifer-lang.dev/.well-known/security.txt
+Preferred-Languages: en, de
+Canonical: https://www.jennifer-lang.dev/.well-known/security.txt
+Policy: https://github.com/jennifer-language/jennifer/blob/main/SECURITY.md
+Acknowledgments: https://github.com/jennifer-language/jennifer/blob/main/SECURITY.md

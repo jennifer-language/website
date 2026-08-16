@@ -1,0 +1,4 @@
+signature ok      true
+tampered rejected true
+sealed 43 bytes -> opened "telemetry 1.4.0"
+wrong key         crypto.decrypt: authentication failed (wrong key or tampered ciphertext)

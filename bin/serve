@@ -1,0 +1,62 @@
+#!/usr/bin/env -S jennifer run
+# SPDX-License-Identifier: LGPL-3.0-only
+# SPDX-FileCopyrightText: Copyright (C) 2026 mplx <jennifer@mplx.dev>
+# pragma-jennifer-version: >=0.25.0
+
+/**
+ * Run the Jennifer website.
+ *
+ *     ./bin/serve                    # http://127.0.0.1:8080/
+ *     ./bin/serve --addr :80         # every interface, port 80
+ *     ./bin/serve --dev              # re-render content and templates per request
+ *     ./bin/serve --addr unix:/run/jennifer-site.sock    # behind nginx
+ *
+ * Everything the site needs is in this repository - `content/`, `templates/`,
+ * `public/` and `src/`. Nothing is fetched at run time.
+ * @module serve
+ * @author mplx <jennifer@mplx.dev>
+ * @license LGPL-3.0-only
+ */
+
+use io;
+use os;
+use fs;
+use path;
+
+import "args.j" as args;
+import "../src/server.j" as server;
+
+def p as args.Parser init args.parser("serve", "Serve the Jennifer website");
+$p = args.version($p, "jennifer-website 1.0.0");
+$p = args.flag(
+    $p,
+    "addr",
+    "a",
+    "127.0.0.1:8080",
+    "listen address: host:port, :port, or unix:/path/to.sock");
+$p = args.intFlag($p, "workers", "w", 4, "accept loops to spawn");
+$p = args.boolFlag($p, "dev", "d", "re-read content and templates on every request");
+$p = args.flag($p, "root", "r", "", "project root (default: the directory above bin/)");
+
+def r as args.Result init args.parse($p, os.ARGS);
+if ($r.done) {
+    io.printf("%s\n", $r.helpText);
+    exit 0;
+}
+
+# Default the root to this script's parent directory, so the site serves the
+# same whatever directory it is started from.
+def root as string init args.asString($r, "root");
+if ($root == "") {
+    $root = path.dir(path.dir(os.ARGS[0]));
+}
+if ($root == "") {
+    $root = ".";
+}
+
+if (not fs.isDir(path.join($root, "content"))) {
+    io.printf("serve: no content/ directory under %s - pass --root PATH\n", $root);
+    exit 1;
+}
+
+server.run($root, args.asString($r, "addr"), args.asInt($r, "workers"), args.asBool($r, "dev"));

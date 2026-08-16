@@ -1,0 +1,86 @@
+# SPDX-License-Identifier: LGPL-3.0-only
+# SPDX-FileCopyrightText: Copyright (C) 2026 mplx <jennifer@mplx.dev>
+#
+# The Jennifer website, for a VPS. Copy this one file over and:
+#
+#     docker compose pull
+#     docker compose up -d
+#
+# It publishes on 127.0.0.1:8080 only, so a reverse proxy on the host owns TLS
+# and the public port - see the nginx and Caddy snippets at the bottom. To put
+# the container straight on port 80 instead, change the port mapping to
+# "80:8080" and skip the proxy.
+#
+# Updating is `docker compose pull && docker compose up -d`: the image tag
+# `latest` follows main, and every push also publishes an immutable `sha-xxxxxxx`
+# tag if you would rather pin one (set TAG in a .env file beside this one).
+
+services:
+  website:
+    # Must match the repository the CI workflow publishes from.
+    image: ghcr.io/jennifer-language/website:${TAG:-latest}
+    container_name: jennifer-website
+    restart: unless-stopped
+
+    # Bind to the loopback address so only the host's proxy can reach it.
+    ports:
+      - "127.0.0.1:8080:8080"
+
+    # The site serves files it shipped with and writes nothing, so it can run
+    # with a read-only root filesystem and no capabilities at all.
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+    # The image already declares a HEALTHCHECK that runs bin/healthcheck - a
+    # Jennifer program - so no curl is needed inside the container. This repeats
+    # it only to make the timings explicit here.
+    healthcheck:
+      test: ["CMD", "jennifer", "run", "/srv/website/bin/healthcheck"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+
+    # A static site does not need much; these keep a runaway from taking the
+    # VPS with it.
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+# ---------------------------------------------------------------------------
+# nginx on the host (TLS terminates here, proxy to the container):
+#
+#   server {
+#       listen 443 ssl http2;
+#       server_name www.jennifer-lang.dev jennifer-lang.dev;
+#
+#       location / {
+#           proxy_pass http://127.0.0.1:8080;
+#           proxy_set_header Host              $host;
+#           proxy_set_header X-Forwarded-For   $remote_addr;
+#           proxy_set_header X-Forwarded-Proto $scheme;
+#       }
+#   }
+#
+# Caddy on the host, which gets you a certificate on its own:
+#
+#   www.jennifer-lang.dev {
+#       reverse_proxy 127.0.0.1:8080
+#   }
+#
+# The site answers `/` with a 302 into a language (`/en/`) and varies that on
+# Accept-Language, so let the proxy pass the header through - both snippets
+# above do.
+# ---------------------------------------------------------------------------

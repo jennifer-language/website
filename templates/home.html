@@ -1,0 +1,167 @@
+{{ define "main" }}
+
+<section class="hero">
+  <div class="wrap hero-in">
+
+    <div class="hero-copy reveal">
+      <p class="eyebrow mono">
+        <span class="eyebrow-name">{{ .site.name | html }}<span class="dot">.</span></span>
+        <span class="eyebrow-meta">{{ .hero.eyebrow | html }} <span class="sep">/</span> source files end in <span class="lit">.j</span></span>
+      </p>
+      <h1 class="hero-h1">
+        <span class="l1">{{ .hero.headline | html }}</span>
+        <span class="l2">{{ .hero.headlineAccent | html }}</span>
+      </h1>
+      <p class="hero-lede">{{ .hero.lede | html }}</p>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="{{ .hero.primary.href }}" target="_blank" rel="noopener noreferrer">{{ .hero.primary.label | html }}</a>
+        <a class="btn btn-ghost" href="{{ .hero.secondary.href }}">{{ .hero.secondary.label | html }}</a>
+      </div>
+
+      <div class="cmd">
+        <code class="mono"><span class="sigil" aria-hidden="true">$</span> {{ .hero.install | html }}</code>
+        <button class="copy mono" type="button" data-copy="{{ .hero.install | html }}">copy</button>
+      </div>
+      <p class="cmd-note mono">Arch / AUR. <a href="{{ .page.base }}/install">Debian, tarball and source &rarr;</a></p>
+    </div>
+
+    <div class="hero-code reveal">
+      <div class="tabs">
+        {{- range $i, $ex := .page.homeExamples }}
+        <input class="tab-radio" type="radio" name="sample" id="tab-{{ $ex.id }}"{{ if eq $i 0 }} checked{{ end }}>
+        {{- end }}
+        <div class="tablist">
+          {{- range .page.homeExamples }}
+          <label class="tab mono" for="tab-{{ .id }}">{{ .tab | html }}</label>
+          {{- end }}
+        </div>
+        <div class="panels">
+          {{- range .page.homeExamples }}
+          <div class="panel">
+            <p class="panel-blurb">{{ .blurb | html }}</p>
+            {{ template "codecard" . }}
+          </div>
+          {{- end }}
+        </div>
+      </div>
+      <p class="hero-code-note mono">
+        Every sample is a file in this site's repository, highlighted by a Jennifer program.
+        <a href="{{ .page.base }}/showcase">All {{ .examplesCount }} &rarr;</a>
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section class="stats">
+  <div class="wrap stats-in">
+    {{- range .stats }}
+    <div class="stat reveal">
+      <p class="stat-value">{{ .value | html }}</p>
+      <p class="stat-label mono">{{ .label | html }}</p>
+      <p class="stat-note">{{ .note | html }}</p>
+    </div>
+    {{- end }}
+  </div>
+</section>
+
+<section class="section" id="why">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="sec-index mono">&sect; 01</p>
+      <h2 class="sec-title">{{ .why.title | html }}</h2>
+      <p class="sec-lede">{{ .why.lede | html }}</p>
+    </header>
+    <div class="grid-3">
+      {{- range .pillars }}
+      <article class="card reveal">
+        <p class="card-n mono">{{ .n }}</p>
+        <h3 class="card-title">{{ .title | html }}</h3>
+        <p class="card-body">{{ .body }}</p>
+      </article>
+      {{- end }}
+    </div>
+  </div>
+</section>
+
+<section class="section section-rule" id="stances">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="sec-index mono">&sect; 02</p>
+      <h2 class="sec-title">{{ .stances.title | html }}</h2>
+      <p class="sec-lede">{{ .stances.lede | html }}</p>
+    </header>
+    <ol class="stances">
+      {{- range .stances.items }}
+      <li class="stance reveal">
+        <span class="stance-n mono">{{ .n }}</span>
+        <h3 class="stance-title">{{ .title | html }}</h3>
+        <p class="stance-text">{{ .text }}</p>
+      </li>
+      {{- end }}
+    </ol>
+    <p class="sec-more mono"><a href="{{ .stances.href }}" target="_blank" rel="noopener noreferrer">The full table and the rationale <span class="ext" aria-hidden="true">&#8599;</span></a></p>
+  </div>
+</section>
+
+<section class="section" id="toolchain">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="sec-index mono">&sect; 03</p>
+      <h2 class="sec-title">{{ .toolchain.title | html }}</h2>
+      <p class="sec-lede">{{ .toolchain.lede | html }}</p>
+    </header>
+    <div class="terminal">
+      <ul class="tool-list">
+        {{- range .toolchain.items }}
+        <li class="tool reveal">
+          <code class="mono"><span class="sigil" aria-hidden="true">$</span> {{ .cmd | html }}</code>
+          <span class="tool-text">{{ .text | html }}</span>
+        </li>
+        {{- end }}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section section-rule" id="ecosystem">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="sec-index mono">&sect; 04</p>
+      <h2 class="sec-title">{{ .ecosystem.title | html }}</h2>
+      <p class="sec-lede">{{ .ecosystem.lede | html }}</p>
+    </header>
+    <div class="grid-3 eco">
+      {{- range .ecosystem.items }}
+      <a class="eco-card reveal" href="{{ .href }}"{{ if .external }} target="_blank" rel="noopener noreferrer"{{ end }}>
+        <span class="eco-host mono">{{ .host | html }}</span>
+        <h3 class="eco-title">{{ .title | html }} <span class="ext" aria-hidden="true">&#8599;</span></h3>
+        <p class="eco-text">{{ .text | html }}</p>
+      </a>
+      {{- end }}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="notice reveal">
+      <h2 class="notice-title">{{ .stability.title | html }}</h2>
+      <p class="notice-text">{{ .stability.text }}</p>
+      <p class="notice-more mono"><a href="{{ .stability.href }}" target="_blank" rel="noopener noreferrer">{{ .stability.hrefLabel | html }} <span class="ext" aria-hidden="true">&#8599;</span></a></p>
+    </div>
+  </div>
+</section>
+
+<section class="closer">
+  <div class="wrap closer-in">
+    <h2 class="closer-h">Everything above <span class="accent">is in the box.</span></h2>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="{{ .page.base }}/install">Install Jennifer</a>
+      <a class="btn btn-ghost" href="{{ .links.docs }}" target="_blank" rel="noopener noreferrer">Read the docs</a>
+    </div>
+  </div>
+</section>
+
+{{ end }}

@@ -1,0 +1,8 @@
+# Nothing here is generated - the site is served from source. These are just
+# the usual local strays.
+*.log
+*.swp
+*~
+.DS_Store
+.env
+.env.local

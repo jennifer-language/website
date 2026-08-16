@@ -1,0 +1,37 @@
+{{ define "main" }}
+
+<section class="pagehead">
+  <div class="wrap">
+    <p class="eyebrow mono">&sect; showcase</p>
+    <h1 class="page-h1">{{ .showcase.title | html }}</h1>
+    <p class="page-lede">{{ .showcase.lede | html }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <ol class="samples">
+      {{- range .examples }}
+      <li class="sample reveal">
+        <div class="sample-copy">
+          <p class="sample-n mono">{{ .index }} / {{ $.examplesCount }}</p>
+          <h2 class="sample-title">{{ .title | html }}</h2>
+          <p class="sample-blurb">{{ .blurb | html }}</p>
+          <p class="sample-file mono">content/examples/{{ .file | html }}</p>
+        </div>
+        <div class="sample-code">
+          {{ template "codecard" . }}
+        </div>
+      </li>
+      {{- end }}
+    </ol>
+
+    <div class="notice reveal">
+      <h2 class="notice-title">Read the rest in the reference</h2>
+      <p class="notice-text">Every library and module has a page of its own, and every builtin in the language is listed in one table.</p>
+      <p class="notice-more mono"><a href="{{ .links.cheatsheet }}" target="_blank" rel="noopener noreferrer">The cheatsheet <span class="ext" aria-hidden="true">&#8599;</span></a></p>
+    </div>
+  </div>
+</section>
+
+{{ end }}

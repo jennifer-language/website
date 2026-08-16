@@ -1,0 +1,29 @@
+{{ define "main" }}
+
+<section class="section notfound">
+  <div class="wrap">
+  <div class="notfound-in">
+    <p class="nf-code">{{ .notFound.code }}</p>
+    <h1 class="page-h1">{{ .notFound.title | html }}</h1>
+    <p class="page-lede">{{ .notFound.text | html }}</p>
+
+    <figure class="code nf-figure">
+      <figcaption class="code-head">
+        <span class="code-file mono">lost.j</span>
+      </figcaption>
+      <pre class="code-body"><code class="hljs">{{ .notFound.highlighted }}</code></pre>
+      <div class="code-out">
+        <p class="code-cmd mono"><span class="sigil" aria-hidden="true">$</span> jennifer run lost.j</p>
+        <pre class="code-stdout is-error mono">{{ .notFound.error | html }}</pre>
+      </div>
+    </figure>
+
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="{{ .page.base }}/">Back to the entrance</a>
+      <a class="btn btn-ghost" href="{{ .links.docs }}" target="_blank" rel="noopener noreferrer">Documentation</a>
+    </div>
+  </div>
+  </div>
+</section>
+
+{{ end }}

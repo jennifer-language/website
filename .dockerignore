@@ -1,0 +1,16 @@
+# Keep the build context to what the site actually serves.
+.git
+.gitignore
+.github
+Dockerfile
+.dockerignore
+
+# Editor / OS noise
+*.swp
+.DS_Store
+
+# Nothing here is generated, but keep stray artefacts out of the image.
+*.log
+*.tar.gz
+node_modules/
+docker-compose.yml

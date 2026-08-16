@@ -1,0 +1,3 @@
+@jennifer/telemetry   4,210  net, metrics
+@jennifer/ledger      1,904  finance, csv
+[{"name":"@jennifer/telemetry","downloads":4210,"tags":["net","metrics"]},{"name":"@jennifer/ledger","downloads":1904,"tags":["finance","csv"]}]

@@ -1,0 +1,38 @@
+#!/usr/bin/env -S jennifer run
+# SPDX-License-Identifier: LGPL-3.0-only
+# SPDX-FileCopyrightText: Copyright (C) 2026 mplx <jennifer@mplx.dev>
+# pragma-jennifer-version: >=0.25.0
+
+/**
+ * Container health check for the website: GET /healthz, exit 0 or 1.
+ *
+ * Written in Jennifer so the image needs no curl, wget or shell - the
+ * interpreter that serves the site also probes it. Override the target with
+ * `HEALTHCHECK_URL`.
+ * @module healthcheck
+ * @author mplx <jennifer@mplx.dev>
+ * @license LGPL-3.0-only
+ */
+use io;
+use os;
+
+import "http.j" as http;
+
+def url as string init os.getEnv("HEALTHCHECK_URL");
+if ($url == "") {
+    $url = "http://127.0.0.1:8080/healthz";
+}
+
+def headers as map of string to string init {};
+try {
+    def resp as http.Response init http.get($url, $headers);
+    if ($resp.status != 200) {
+        io.printf("unhealthy: %s answered %d\n", $url, $resp.status);
+        exit 1;
+    }
+} catch (e) {
+    io.printf("unhealthy: %s\n", $e.message);
+    exit 1;
+}
+
+io.printf("ok\n");

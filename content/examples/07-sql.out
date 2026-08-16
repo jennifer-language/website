@@ -1,0 +1,2 @@
+SELECT * FROM decks WHERE downloads >= $1 ORDER BY downloads DESC LIMIT 10
+1 value bound, 0 strings concatenated

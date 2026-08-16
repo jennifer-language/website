@@ -1,0 +1,4 @@
+normal equations  a=7.6243  b=0.1441
+stats regression  a=7.6243  b=0.1441  r2=0.9955
+det=544.0  norm(A A^-1 - I)=7.1e-15
+singular          linalg.inverse: matrix is singular (not invertible)

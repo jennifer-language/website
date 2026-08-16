@@ -1,0 +1,53 @@
+{{ define "main" }}
+
+<section class="pagehead">
+  <div class="wrap">
+    <p class="eyebrow mono">&sect; install</p>
+    <h1 class="page-h1">{{ .install.title | html }}</h1>
+    <p class="page-lede">{{ .install.lede | html }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="install-grid">
+      {{- range .install.methods }}
+      <article class="install-card reveal" id="{{ .id }}">
+        <header class="install-head">
+          <h2 class="install-label">{{ .label | html }}</h2>
+          <p class="install-lede">{{ .lede | html }}</p>
+        </header>
+        <div class="shell">
+          <pre class="mono">{{ .code | html }}</pre>
+          <button class="copy mono" type="button" data-copy="{{ .code | html }}">copy</button>
+        </div>
+      </article>
+      {{- end }}
+    </div>
+
+    <div class="notice reveal">
+      <h2 class="notice-title">Which binary?</h2>
+      <p class="notice-text">{{ .install.note }}</p>
+    </div>
+
+    <div class="verify reveal">
+      <h2 class="sec-title small">Check it worked</h2>
+      <div class="shell">
+        <pre class="mono">jennifer version
+jennifer repl</pre>
+        <button class="copy mono" type="button" data-copy="jennifer version">copy</button>
+      </div>
+    </div>
+
+    <nav class="nextsteps" aria-label="Next steps">
+      <h2 class="sec-title small">Where to go next</h2>
+      <ul>
+        {{- range .install.next }}
+        <li><a href="{{ .href }}" target="_blank" rel="noopener noreferrer">{{ .label | html }} <span class="ext" aria-hidden="true">&#8599;</span></a></li>
+        {{- end }}
+      </ul>
+    </nav>
+  </div>
+</section>
+
+{{ end }}

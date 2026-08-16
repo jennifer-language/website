@@ -1,0 +1,500 @@
+{
+  "site": {
+    "name": "Jennifer",
+    "wordmark": "jennifer",
+    "tagline": "Batteries included. Not just in name.",
+    "description": "Jennifer is a batteries-included interpreted language: 41 built-in libraries and 72 distributable modules - over 1,800 functions, constants and types - in one self-contained static binary.",
+    "baseUrl": "https://www.jennifer-lang.dev",
+    "version": "0.24",
+    "stability": "pre-1.0",
+    "license": "LGPL-3.0-only",
+    "author": "mplx",
+    "year": "2026"
+  },
+  "links": {
+    "docs": "https://docs.jennifer-lang.dev",
+    "cheatsheet": "https://docs.jennifer-lang.dev/libraries/cheatsheet.html",
+    "libraries": "https://docs.jennifer-lang.dev/libraries/index.html",
+    "modules": "https://docs.jennifer-lang.dev/modules/index.html",
+    "guide": "https://docs.jennifer-lang.dev/user-guide/index.html",
+    "grimoire": "https://grimoire.jennifer-lang.dev",
+    "decks": "https://decks.jennifer-lang.org",
+    "org": "https://github.com/jennifer-language",
+    "repo": "https://github.com/jennifer-language/jennifer",
+    "jvc": "https://github.com/jennifer-language/jvc",
+    "releases": "https://github.com/jennifer-language/jennifer/releases",
+    "issues": "https://github.com/jennifer-language/jennifer/issues",
+    "editors": "https://github.com/jennifer-language/jennifer/tree/main/editors",
+    "security": "https://github.com/jennifer-language/jennifer/blob/main/SECURITY.md",
+    "jenniferMd": "https://raw.githubusercontent.com/jennifer-language/jennifer/main/JENNIFER.md",
+    "licenseUrl": "https://www.gnu.org/licenses/lgpl-3.0.html"
+  },
+  "nav": [
+    {
+      "label": "Why Jennifer",
+      "href": "/#why"
+    },
+    {
+      "label": "Showcase",
+      "href": "/showcase"
+    },
+    {
+      "label": "Install",
+      "href": "/install"
+    },
+    {
+      "label": "Ecosystem",
+      "href": "/#ecosystem"
+    },
+    {
+      "label": "Docs",
+      "href": "https://docs.jennifer-lang.dev",
+      "external": true
+    }
+  ],
+  "hero": {
+    "eyebrow": "an interpreted language",
+    "headline": "Batteries included.",
+    "headlineAccent": "Not just in name.",
+    "lede": "41 built-in libraries and 72 distributable modules - over 1,800 functions, constants and types - cover what real developers actually need, so you build genuine tools, not toys. It all arrives in one self-contained static binary.",
+    "install": "yay -S jennifer-bin",
+    "primary": {
+      "label": "Read the docs",
+      "href": "https://docs.jennifer-lang.dev"
+    },
+    "secondary": {
+      "label": "Install it",
+      "href": "/install"
+    }
+  },
+  "stats": [
+    {
+      "value": "41",
+      "label": "built-in libraries",
+      "note": "sql, json, regex, crypto, httpd, task ..."
+    },
+    {
+      "value": "72",
+      "label": "shipped modules",
+      "note": "plain .j source you can read and fork"
+    },
+    {
+      "value": "1,800+",
+      "label": "functions, constants, types",
+      "note": "documented, one cheatsheet"
+    },
+    {
+      "value": "1",
+      "label": "static binary",
+      "note": "~23 MB, or ~10 MB embeddable"
+    }
+  ],
+  "why": {
+    "title": "What you get on day one",
+    "lede": "Not a core language and a weekend spent choosing between four libraries that all do the same thing. The list below is already inside the binary you just downloaded - and when you do reach past it, jvc and the deck registry are waiting."
+  },
+  "pillars": [
+    {
+      "n": "01",
+      "title": "Real programs, not toys",
+      "body": "Talk to MySQL / MariaDB / PostgreSQL through parameterized, injection-safe <code>sql</code>, or map rows with the <code>orm</code>. Read and write JSON, YAML, TOML, XML and CSV. Match text with RE2 regular expressions. Send and receive mail over SMTP, POP3 and IMAP. Cache in Redis or memcached."
+    },
+    {
+      "n": "02",
+      "title": "The web, both ways",
+      "body": "An HTTP/S client and an ergonomic <code>rest</code> layer to call out; the <code>httpd</code> engine, the <code>web</code> framework and <code>webapi</code> conventions to serve. Sessions, cookies, CORS, CSRF, ETags and rate limiting are already in the box."
+    },
+    {
+      "n": "03",
+      "title": "Wired for AI agents",
+      "body": "Expose your own methods as Model Context Protocol tools, resources and prompts - or call another MCP server as a client. Validated end to end against the official MCP SDK. Ship <code>JENNIFER.md</code> beside your code and an assistant writes correct <code>.j</code> from the first line."
+    },
+    {
+      "n": "04",
+      "title": "Concurrency without the footguns",
+      "body": "<code>spawn</code> deep-copies its enclosing scope, so there is no shared memory to race on. Wait, poll, cancel or time out a <code>task</code>; stream values between workers over CSP <code>channel</code>s that copy on send."
+    },
+    {
+      "n": "05",
+      "title": "Strict on purpose",
+      "body": "Conditions must be <code>bool</code>. Conversions are spelled out. Names never shadow. Missing keys, out-of-range reads and undefined math raise positioned errors instead of handing back a silent null, a NaN or a wrapped integer."
+    },
+    {
+      "n": "06",
+      "title": "One binary, no ceremony",
+      "body": "Copy it and run. The interpreter and every built-in library are statically linked; the modules ride along as readable <code>.j</code> files with no compile step. A TinyGo build drops to ~10 MB for embedded and minimal-container use."
+    }
+  ],
+  "toolchain": {
+    "title": "A toolchain, not just an interpreter",
+    "lede": "Everything below is the same binary. Nothing else to install, configure or keep in sync.",
+    "items": [
+      {
+        "cmd": "jennifer run app.j",
+        "text": "run a program"
+      },
+      {
+        "cmd": "jennifer repl",
+        "text": "an interactive REPL"
+      },
+      {
+        "cmd": "jennifer fmt -w src/",
+        "text": "canonical formatting"
+      },
+      {
+        "cmd": "jennifer lint src/",
+        "text": "compile-legal but suspect patterns"
+      },
+      {
+        "cmd": "jennifer test app.j",
+        "text": "discover and run test methods"
+      },
+      {
+        "cmd": "jennifer profile app.j",
+        "text": "an instrumented evaluator profile"
+      },
+      {
+        "cmd": "jennifer serve app.j --watch",
+        "text": "run a web app, reload on change"
+      },
+      {
+        "cmd": "jennifer tokens / ast",
+        "text": "dump the token stream or the AST"
+      }
+    ]
+  },
+  "stances": {
+    "title": "Seven stances, deliberately uncompromising",
+    "lede": "Convenience is rejected when it creates parallel ways to do the same thing, or hides what the code does. Every feature proposal is measured against these.",
+    "href": "https://docs.jennifer-lang.dev/design-stances.html",
+    "items": [
+      {
+        "n": "1",
+        "title": "One way per thing",
+        "text": "No <code>++</code>, no <code>+=</code>, no second spelling of <code>printf</code>. One canonical form reads better than three convenient ones."
+      },
+      {
+        "n": "2",
+        "title": "Explicit over implicit",
+        "text": "Sigils mark use-site references, <code>def</code> carries the type, libraries are imported per topic, conversions are spelled out. Nothing important hides."
+      },
+      {
+        "n": "3",
+        "title": "Presentation, not transformation",
+        "text": "Format verbs shape how a value renders. Changing the value itself is a library call."
+      },
+      {
+        "n": "4",
+        "title": "Strict at boundaries",
+        "text": "Undefined math, missing keys, out-of-bounds reads and type mismatches are positioned runtime errors. No NaN, no silent garbage."
+      },
+      {
+        "n": "5",
+        "title": "Value semantics",
+        "text": "Lists and maps copy on assignment and on parameter binding. <code>const</code> is deep: no rebinding, no mutation at any depth."
+      },
+      {
+        "n": "6",
+        "title": "No shadowing",
+        "text": "A name binds once in any visible scope. Inner scopes inherit; they never redeclare."
+      },
+      {
+        "n": "7",
+        "title": "Topic-based, opt-in libraries",
+        "text": "The standard library is split by topic and never bundled. Nothing auto-loads."
+      }
+    ]
+  },
+  "showcase": {
+    "title": "Read it in the language itself",
+    "lede": "Every sample below is a real file in this website's repository. It is linted, it runs, and the output shown is the output it produced."
+  },
+  "examples": [
+    {
+      "id": "hello",
+      "file": "01-hello.j",
+      "title": "First contact",
+      "tab": "hello",
+      "blurb": "Declarations are bare, uses carry a sigil, and every library is asked for by name.",
+      "home": true,
+      "run": "jennifer run 01-hello.j"
+    },
+    {
+      "id": "data",
+      "file": "02-data.j",
+      "title": "Structs, lists, JSON",
+      "tab": "structs",
+      "blurb": "Typed structs, a higher-order filter over a func value, and JSON out - no annotations, no reflection.",
+      "home": true,
+      "run": "jennifer run 02-data.j"
+    },
+    {
+      "id": "web",
+      "file": "03-web.j",
+      "title": "A JSON service",
+      "tab": "service",
+      "blurb": "Routes bind to plain methods. Each request is served in its own spawned worker.",
+      "home": true,
+      "run": "curl -i localhost:8080/decks/telemetry"
+    },
+    {
+      "id": "concurrency",
+      "file": "04-concurrency.j",
+      "title": "Tasks and channels",
+      "tab": "tasks",
+      "blurb": "Launch work with spawn, collect it with task, stream it over a channel. Nothing is shared, so nothing races.",
+      "home": true,
+      "run": "jennifer run 04-concurrency.j"
+    },
+    {
+      "id": "api",
+      "file": "08-webapi.j",
+      "title": "A contract, not a checklist",
+      "tab": "api",
+      "blurb": "Who may call a route, with which scope, and what the body has to satisfy - declared per route and enforced by one guard.",
+      "home": true,
+      "run": "curl localhost:8081/v1/... (four calls)"
+    },
+    {
+      "id": "crypto",
+      "file": "09-crypto.j",
+      "title": "Primitives, not stubs",
+      "tab": "crypto",
+      "blurb": "Ed25519 signatures, AES-256-GCM sealing and PBKDF2 stretching - built in, with the nonce handled for you.",
+      "home": true,
+      "run": "jennifer run 09-crypto.j"
+    },
+    {
+      "id": "science",
+      "file": "10-science.j",
+      "title": "Two routes, one line",
+      "tab": "science",
+      "blurb": "Fit a line by solving the normal equations with linalg, then check it against stats - two built-in libraries, the same answer.",
+      "home": true,
+      "run": "jennifer run 10-science.j"
+    },
+    {
+      "id": "strict",
+      "file": "05-strict.j",
+      "title": "Strict by design",
+      "tab": "strict",
+      "blurb": "A sum type that match must cover, and a missing key that raises instead of lying.",
+      "home": false,
+      "run": "jennifer run 05-strict.j"
+    },
+    {
+      "id": "mcp",
+      "file": "06-mcp.j",
+      "title": "A tool for an AI agent",
+      "tab": "agent",
+      "blurb": "Register a method as an MCP tool and serve it over stdio. The router is an allow-list.",
+      "home": false,
+      "run": "echo '{\"method\":\"tools/call\", ...}' | jennifer run 06-mcp.j"
+    },
+    {
+      "id": "sql",
+      "file": "07-sql.j",
+      "title": "SQL you cannot inject",
+      "tab": "query",
+      "blurb": "A functional query builder: identifiers are allow-listed, values bind through placeholders.",
+      "home": false,
+      "run": "jennifer run 07-sql.j"
+    }
+  ],
+  "ecosystem": {
+    "title": "The ecosystem",
+    "lede": "The language is the entrance. These are the rooms it opens onto.",
+    "items": [
+      {
+        "kind": "documentation",
+        "title": "Documentation",
+        "host": "docs.jennifer-lang.dev",
+        "href": "https://docs.jennifer-lang.dev",
+        "text": "The user guide, a reference page per library and module, the interpreter internals, and an alphabetical cheatsheet of every builtin.",
+        "external": true
+      },
+      {
+        "kind": "source",
+        "title": "Source & releases",
+        "host": "github.com/jennifer-language",
+        "href": "https://github.com/jennifer-language/jennifer",
+        "text": "The interpreter, written in Go and TinyGo, under LGPL-3.0-only. Signed release archives, .deb packages and AUR recipes.",
+        "external": true
+      },
+      {
+        "kind": "grimoire",
+        "title": "Grimoire",
+        "host": "grimoire.jennifer-lang.dev",
+        "href": "https://grimoire.jennifer-lang.dev",
+        "text": "Build a documentation site - and a printable PDF - from a directory of Markdown. What mdBook and MkDocs do, written in Jennifer.",
+        "external": true
+      },
+      {
+        "kind": "decks",
+        "title": "Decks & jvc",
+        "host": "decks.jennifer-lang.org",
+        "href": "https://decks.jennifer-lang.org",
+        "text": "The deck registry and jvc, the deck manager. Packages are decks, the manifest is deck.toml, and the registry indexes rather than hosts.",
+        "external": true
+      },
+      {
+        "kind": "editors",
+        "title": "Editor support",
+        "host": "editors/",
+        "href": "https://github.com/jennifer-language/jennifer/tree/main/editors",
+        "text": "A drop-in Vim / Neovim plugin, a TextMate grammar for VS Code, Sublime and Zed, and a highlight.js definition for static sites.",
+        "external": true
+      },
+      {
+        "kind": "assistant",
+        "title": "JENNIFER.md",
+        "host": "for your AI assistant",
+        "href": "https://raw.githubusercontent.com/jennifer-language/jennifer/main/JENNIFER.md",
+        "text": "One self-contained language reference to drop into a project. Point an assistant at it and it writes correct .j instead of Python with dollar signs.",
+        "external": true
+      }
+    ]
+  },
+  "install": {
+    "title": "Install",
+    "lede": "Linux is the supported platform. Best-effort, unsupported macOS and Windows builds are attached to each release - read the caveats first.",
+    "note": "Both binaries install side by side: <code>jennifer</code> is the default you reach for, <code>jennifer-tiny</code> is the smaller TinyGo build for embedded and minimal-container use (no <code>os/exec</code>, no network stack).",
+    "methods": [
+      {
+        "id": "arch",
+        "label": "Arch (AUR)",
+        "lede": "Prebuilt binary, fast install - or the source package that tracks main.",
+        "code": "yay -S jennifer-bin\n\n# or build from source, tracking main:\nyay -S jennifer-git"
+      },
+      {
+        "id": "debian",
+        "label": "Debian / Ubuntu",
+        "lede": "Pick the .deb for your architecture from the Releases page.",
+        "code": "sudo dpkg -i jennifer_X.Y.Z_amd64.deb\njennifer version"
+      },
+      {
+        "id": "tarball",
+        "label": "Any Linux",
+        "lede": "Download, extract, run. Nothing is written outside the directory.",
+        "code": "tar -xzf jennifer-X.Y.Z-linux-amd64.tar.gz\ncd jennifer-X.Y.Z-linux-amd64\n./jennifer version"
+      },
+      {
+        "id": "source",
+        "label": "From source",
+        "lede": "The developer path. Needs Go and TinyGo; builds both binaries side by side.",
+        "code": "git clone https://github.com/jennifer-language/jennifer\ncd jennifer\nmake build\n./jennifer run examples/hello.j"
+      }
+    ],
+    "next": [
+      {
+        "label": "Installing - checksums, FHS layout, platform notes",
+        "href": "https://docs.jennifer-lang.dev/user-guide/installing.html"
+      },
+      {
+        "label": "Your first program",
+        "href": "https://docs.jennifer-lang.dev/user-guide/index.html"
+      },
+      {
+        "label": "Every builtin in one table",
+        "href": "https://docs.jennifer-lang.dev/libraries/cheatsheet.html"
+      },
+      {
+        "label": "Editor support",
+        "href": "https://github.com/jennifer-language/jennifer/tree/main/editors"
+      }
+    ]
+  },
+  "stability": {
+    "title": "Pre-1.0, and honest about it",
+    "text": "While the major version stays at <code>0.x.y</code>, anything can change at any time - syntax, semantics, library names, signatures, file formats. We aim for best-effort stability between minor versions but make no guarantees. Pin a version if you need reproducibility; expect to migrate when you upgrade. From <code>1.0.0</code> on, Jennifer follows Semantic Versioning.",
+    "href": "https://github.com/jennifer-language/jennifer/blob/main/docs/milestones.md",
+    "hrefLabel": "See what is implemented and what is coming"
+  },
+  "footer": {
+    "colophon": "This site is served by Jennifer's own <code>httpd</code> engine, rendered with the <code>tengine</code> template engine, and the code samples are highlighted by a Jennifer program. No JavaScript framework, no CDN, no tracking.",
+    "columns": [
+      {
+        "title": "Learn",
+        "items": [
+          {
+            "label": "Documentation",
+            "href": "https://docs.jennifer-lang.dev"
+          },
+          {
+            "label": "User guide",
+            "href": "https://docs.jennifer-lang.dev/user-guide/index.html"
+          },
+          {
+            "label": "Library reference",
+            "href": "https://docs.jennifer-lang.dev/libraries/index.html"
+          },
+          {
+            "label": "Module reference",
+            "href": "https://docs.jennifer-lang.dev/modules/index.html"
+          },
+          {
+            "label": "Cheatsheet",
+            "href": "https://docs.jennifer-lang.dev/libraries/cheatsheet.html"
+          }
+        ]
+      },
+      {
+        "title": "Build",
+        "items": [
+          {
+            "label": "Install",
+            "href": "/install"
+          },
+          {
+            "label": "Showcase",
+            "href": "/showcase"
+          },
+          {
+            "label": "Decks registry",
+            "href": "https://decks.jennifer-lang.org"
+          },
+          {
+            "label": "Grimoire",
+            "href": "https://grimoire.jennifer-lang.dev"
+          },
+          {
+            "label": "Editor support",
+            "href": "https://github.com/jennifer-language/jennifer/tree/main/editors"
+          }
+        ]
+      },
+      {
+        "title": "Project",
+        "items": [
+          {
+            "label": "Source",
+            "href": "https://github.com/jennifer-language/jennifer"
+          },
+          {
+            "label": "Releases",
+            "href": "https://github.com/jennifer-language/jennifer/releases"
+          },
+          {
+            "label": "Issues",
+            "href": "https://github.com/jennifer-language/jennifer/issues"
+          },
+          {
+            "label": "Security policy",
+            "href": "https://github.com/jennifer-language/jennifer/blob/main/SECURITY.md"
+          },
+          {
+            "label": "JENNIFER.md",
+            "href": "https://raw.githubusercontent.com/jennifer-language/jennifer/main/JENNIFER.md"
+          }
+        ]
+      }
+    ]
+  },
+  "notFound": {
+    "code": "404",
+    "title": "No such page",
+    "text": "A missing key raises rather than handing back a silent null - so here is the error, positioned.",
+    "snippet": "def pages as map of string to string init {\"/\": \"home\"};\nio.printf(\"%s\\n\", $pages[\"/lost\"]);",
+    "error": "runtime error: map has no entry for key /lost"
+  }
+}

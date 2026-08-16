@@ -1,0 +1,145 @@
+# SPDX-License-Identifier: LGPL-3.0-only
+# SPDX-FileCopyrightText: Copyright (C) 2026 mplx <jennifer@mplx.dev>
+#
+# Check the site with the interpreter it ships with, then publish the image.
+#
+# The checks run inside `ghcr.io/jennifer-language/jennifer:dev`, so CI uses the
+# same interpreter the container will, and nothing has to be installed on the
+# runner. The published image is `ghcr.io/<owner>/<repo>`, which follows the
+# repository wherever it is named.
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ["[0-9]+.[0-9]+.[0-9]+"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+# Every .j file in the repository: the server, the two bin/ scripts, the
+# program behind the page, and every code sample the site publishes.
+env:
+  JENNIFER_FILES: "src/*.j bin/serve bin/healthcheck content/backdrop.j content/examples/*.j"
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: lint, format, transcripts
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/jennifer-language/jennifer:dev
+      options: --user root
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: jennifer version
+        run: jennifer version
+
+      - name: Every .j file is canonically formatted
+        run: |
+          set -eu
+          unformatted="$(jennifer fmt -l ${{ env.JENNIFER_FILES }})"
+          if [ -n "$unformatted" ]; then
+            echo "::error::jennifer fmt would rewrite these files:"
+            echo "$unformatted"
+            exit 1
+          fi
+
+      - name: Every .j file lints clean
+        run: |
+          set -eu
+          issues="$(jennifer lint ${{ env.JENNIFER_FILES }} 2>&1)"
+          if [ -n "$issues" ]; then
+            echo "::error::jennifer lint reported:"
+            echo "$issues"
+            exit 1
+          fi
+
+      - name: The published output still matches what the samples print
+        run: |
+          set -eu
+          # The three server samples need a listener and are captured by hand;
+          # these run start to finish, so CI can prove their .out is current.
+          for sample in 01-hello 02-data 04-concurrency 05-strict 07-sql 09-crypto 10-science; do
+            jennifer run "content/examples/$sample.j" > "/tmp/$sample.out" 2>&1
+            diff -u "content/examples/$sample.out" "/tmp/$sample.out" \
+              || { echo "::error::content/examples/$sample.out is stale"; exit 1; }
+          done
+
+      - name: content/site.json is valid JSON
+        run: |
+          set -eu
+          jennifer run - <<'EOF'
+          use fs;
+          use json;
+          use io;
+          def raw as string init fs.readString("content/site.json");
+          def data as json.Value init json.decode($raw);
+          io.printf("site.json: %d top-level keys\n", len(json.keys($data, "")));
+          EOF
+
+  publish:
+    name: build and push
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GHCR
+        if: github.event_name != 'pull_request'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Tags and labels
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository }}
+          tags: |
+            type=raw,value=latest,enable={{is_default_branch}}
+            type=sha,format=short
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+
+      # A pull request builds but does not push: the Dockerfile lints every .j
+      # file with the interpreter in the image, so the build is itself a test.
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: ${{ github.event_name != 'pull_request' }}
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          build-args: |
+            VERSION=${{ github.ref_type == 'tag' && github.ref_name || format('main-{0}', github.sha) }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Smoke-test the image it just built
+        if: github.event_name != 'pull_request'
+        run: |
+          set -eu
+          image="$(echo '${{ steps.meta.outputs.tags }}' | head -n1)"
+          docker run -d --rm --name site -p 8080:8080 "$image"
+          for i in $(seq 1 30); do
+            sleep 1
+            if curl -fsS http://127.0.0.1:8080/healthz > /dev/null; then break; fi
+          done
+          curl -fsS http://127.0.0.1:8080/healthz
+          curl -fsS -o /dev/null -w 'GET /en/ -> %{http_code}\n' http://127.0.0.1:8080/en/
+          curl -fsS -o /dev/null -w 'GET /en/showcase -> %{http_code}\n' http://127.0.0.1:8080/en/showcase
+          docker stop site
