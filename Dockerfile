@@ -36,7 +36,11 @@ COPY --chown=10001:10001 src/ ./src/
 COPY --chown=10001:10001 content/ ./content/
 COPY --chown=10001:10001 templates/ ./templates/
 COPY --chown=10001:10001 public/ ./public/
-COPY --chown=10001:10001 JENNIFER.md README.md ./
+# Neither is needed to serve the site; they ride along so the image describes
+# itself. The glob is deliberate: README.md is always here, while JENNIFER.md is
+# a local development aid that a checkout may or may not carry, and a missing
+# COPY source fails the build.
+COPY --chown=10001:10001 *.md ./
 
 # Fail the build rather than the container: the interpreter in this image has
 # to accept every file the site runs, and every code sample it puts on a page.

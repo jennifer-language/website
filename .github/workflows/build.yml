@@ -35,7 +35,13 @@ jobs:
     runs-on: ubuntu-latest
     container:
       image: ghcr.io/jennifer-language/jennifer:dev
+      # root so actions/checkout can write the workspace; the image itself runs
+      # as an unprivileged user. The credentials are only needed if the language
+      # image is private - they are harmless when it is public.
       options: --user root
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
 

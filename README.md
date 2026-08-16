@@ -216,9 +216,12 @@ server {
   byte-for-byte, so a fix upstream is a straight copy back. It emits
   highlight.js class names (`hljs-keyword`, `hljs-string`, ...), which
   `public/css/site.css` themes.
-- **`JENNIFER.md`** in this directory is the language reference for AI
-  assistants working on the site. Keep it in sync with the installed
-  interpreter - the marker on its last line records which version it matches.
+- **`JENNIFER.md`** is the language reference for AI assistants working on the
+  site. It is optional - the image copies `*.md` with a glob precisely so a
+  checkout without it still builds - but committing it is worth it: an assistant
+  pointed at it writes correct `.j` from the first line. Keep it in sync with the
+  installed interpreter; the marker on its last line records which version it
+  matches.
 - **Response headers** are all set in one place, `commonHeaders` in
   `src/server.j` - the bare-engine equivalent of a `web.before` middleware,
   since every answer passes through it. It stamps the security headers (CSP,
