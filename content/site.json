@@ -56,7 +56,7 @@
     "eyebrow": "an interpreted language",
     "headline": "Batteries included.",
     "headlineAccent": "Not just in name.",
-    "lede": "41 built-in libraries and 72 distributable modules - over 1,800 functions, constants and types - cover what real developers actually need, so you build genuine tools, not toys. It all arrives in one self-contained static binary.",
+    "lede": "41 built-in libraries and 72 distributable modules - over 1,800 functions, constants and types - in one self-contained static binary. Whatever you're building, the pieces are already there.",
     "install": "yay -S jennifer-bin",
     "primary": {
       "label": "Read the docs",
@@ -90,7 +90,7 @@
     }
   ],
   "why": {
-    "title": "What you get on day one",
+    "title": "Already in the binary",
     "lede": "The list below is already inside the binary you just downloaded - and when you do reach past it, jvc and the deck registry are waiting."
   },
   "pillars": [
@@ -102,12 +102,12 @@
     {
       "n": "02",
       "title": "The web, both ways",
-      "body": "An HTTP/S client and an ergonomic <code>rest</code> layer to call out; the <code>httpd</code> engine, the <code>web</code> framework and <code>webapi</code> conventions to serve. Sessions, cookies, CORS, CSRF, ETags and rate limiting are already in the box."
+      "body": "An HTTP/S client and a thin <code>rest</code> layer to call out; the <code>httpd</code> engine, the <code>web</code> framework and <code>webapi</code> conventions to serve. Sessions, cookies, CORS, CSRF, ETags and rate limiting are already in the box."
     },
     {
       "n": "03",
       "title": "Wired for AI agents",
-      "body": "Expose your own methods as Model Context Protocol tools, resources and prompts - or call another MCP server as a client. Validated end to end against the official MCP SDK. Ship <code>JENNIFER.md</code> beside your code and an assistant writes correct <code>.j</code> from the first line."
+      "body": "Expose your own methods as Model Context Protocol tools, resources and prompts - or call another MCP server as a client. Tested against the official MCP SDK. Ship <code>JENNIFER.md</code> beside your code and an assistant writes correct <code>.j</code> from the first line."
     },
     {
       "n": "04",
