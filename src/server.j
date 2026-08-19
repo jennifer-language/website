@@ -29,6 +29,7 @@ use lists;
 use meta;
 
 import "./content.j" as content;
+import "./redirects.j" as redirects;
 import "./render.j" as render;
 import "ansi.j" as ansi;
 
@@ -194,6 +195,12 @@ func negotiate(header as string) {
     return DEFAULT_LANG;
 }
 
+# Paths that moved within this site. `isLegacyRoute` covers the flat route URLs,
+# which simply gain a language base; this is for the ones that do not - the root
+# document among them, which belongs to the site now rather than to the manual
+# that used to be served here.
+def const MOVED_HERE as map of string to string init {"/index.html": "/"};
+
 # A route path this server knows, without its language base - the flat URLs the
 # site used before it grew a language directory.
 func isLegacyRoute(p as string) {
@@ -290,6 +297,24 @@ func handle(
         return;
     }
 
+    # Same-site moves. The target may itself redirect - "/" negotiates a
+    # language - which is correct: the old path is permanently the site root,
+    # and which language that resolves to is per-visitor.
+    if (maps.has(MOVED_HERE, $p)) {
+        redirect($req, MOVED_HERE[$p], 301);
+        return;
+    }
+
+    # The manual was served from this domain before it moved to the docs host,
+    # and the links are still out there. Answer them with a 301 rather than a
+    # 404, so a reader lands on the page they asked for and a search engine
+    # moves the old page's standing across instead of returning to us.
+    def moved as string init redirects.target($p);
+    if ($moved != "") {
+        redirect($req, $moved, 301);
+        return;
+    }
+
     if (maps.has($live, $p)) {
         sendPage($req, 200, $live[$p]);
         return;
@@ -366,6 +391,11 @@ func banner(addr as string, workers as int, dev as bool) {
     io.printf("  %s  %s\n", ansi.dim("serving "), $where);
     io.printf("  %s  %d\n", ansi.dim("workers "), $workers);
     io.printf("  %s  %s\n", ansi.dim("mode    "), $mode);
+    io.printf(
+        "  %s  %d documentation paths -> %s\n",
+        ansi.dim("moved   "),
+        redirects.count(),
+        redirects.DOCS_HOST);
     io.printf("  %s\n\n", ansi.dim("ctrl-c to stop"));
 }
 

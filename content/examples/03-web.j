@@ -17,7 +17,7 @@ import "web.j" as web;
 func showDeck(ctx as web.Context) {
     def out as json.Value init json.map();
     $out = json.set($out, "/deck", web.param($ctx, "name"));
-    $out = json.set($out, "/registry", "decks.jennifer-lang.org");
+    $out = json.set($out, "/registry", "registry.jennifer-lang.dev");
     web.sendJson($ctx, 200, $out);
 }
 

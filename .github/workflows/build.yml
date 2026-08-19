@@ -79,6 +79,9 @@ jobs:
               || { echo "::error::content/examples/$sample.out is stale"; exit 1; }
           done
 
+      - name: The documentation redirect map behaves
+        run: jennifer test src/redirects_test.j
+
       - name: content/site.json is valid JSON
         run: |
           set -eu

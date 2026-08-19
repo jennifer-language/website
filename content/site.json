@@ -18,7 +18,7 @@
     "modules": "https://docs.jennifer-lang.dev/modules/index.html",
     "guide": "https://docs.jennifer-lang.dev/user-guide/index.html",
     "grimoire": "https://grimoire.jennifer-lang.dev",
-    "decks": "https://decks.jennifer-lang.org",
+    "decks": "https://registry.jennifer-lang.dev",
     "org": "https://github.com/jennifer-language",
     "repo": "https://github.com/jennifer-language/jennifer",
     "jvc": "https://github.com/jennifer-language/jvc",
@@ -91,7 +91,7 @@
   ],
   "why": {
     "title": "What you get on day one",
-    "lede": "Not a core language and a weekend spent choosing between four libraries that all do the same thing. The list below is already inside the binary you just downloaded - and when you do reach past it, jvc and the deck registry are waiting."
+    "lede": "The list below is already inside the binary you just downloaded - and when you do reach past it, jvc and the deck registry are waiting."
   },
   "pillars": [
     {
@@ -332,8 +332,8 @@
       {
         "kind": "decks",
         "title": "Decks & jvc",
-        "host": "decks.jennifer-lang.org",
-        "href": "https://decks.jennifer-lang.org",
+        "host": "registry.jennifer-lang.dev",
+        "href": "https://registry.jennifer-lang.dev",
         "text": "The deck registry and jvc, the deck manager. Packages are decks, the manifest is deck.toml, and the registry indexes rather than hosts.",
         "external": true
       },
@@ -411,7 +411,7 @@
     "hrefLabel": "See what is implemented and what is coming"
   },
   "footer": {
-    "colophon": "This site is served by Jennifer's own <code>httpd</code> engine, rendered with the <code>tengine</code> template engine, and the code samples are highlighted by a Jennifer program. No JavaScript framework, no CDN, no tracking.",
+    "colophon": "This site is served by Jennifer's own <code>httpd</code> engine, rendered with the <code>tengine</code> template engine, and the code samples are highlighted by a Jennifer script. No JavaScript framework, no CDN, no tracking.",
     "columns": [
       {
         "title": "Learn",
@@ -451,7 +451,7 @@
           },
           {
             "label": "Decks registry",
-            "href": "https://decks.jennifer-lang.org"
+            "href": "https://registry.jennifer-lang.dev"
           },
           {
             "label": "Grimoire",

@@ -17,7 +17,7 @@ import "mcp.j" as mcp;
 func deckInfo(args as json.Value) {
     def out as json.Value init json.map();
     $out = json.set($out, "/deck", json.asString($args, "/name"));
-    $out = json.set($out, "/registry", "decks.jennifer-lang.org");
+    $out = json.set($out, "/registry", "registry.jennifer-lang.dev");
     return $out;
 }
 

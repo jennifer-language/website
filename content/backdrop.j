@@ -22,7 +22,7 @@ use convert;
 import "web.j" as web;
 import "log.j" as log;
 
-def const REGISTRY as string init "decks.jennifer-lang.org";
+def const REGISTRY as string init "registry.jennifer-lang.dev";
 def const PAGE_SIZE as int init 25;
 
 def struct Deck {

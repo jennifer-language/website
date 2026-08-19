@@ -1,7 +1,7 @@
 HTTP/1.1 200 OK
 Content-Type: application/json
 X-Powered-By: jennifer
-Date: Sun, 16 Aug 2026 20:30:32 GMT
-Content-Length: 57
+Date: Mon, 17 Aug 2026 12:52:24 GMT
+Content-Length: 60
 
-{"deck":"telemetry","registry":"decks.jennifer-lang.org"}
+{"deck":"telemetry","registry":"registry.jennifer-lang.dev"}

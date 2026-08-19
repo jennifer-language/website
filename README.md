@@ -55,6 +55,7 @@ bin/
 src/
   server.j          routes, headers, worker pool, shutdown
   content.j         content/ -> one json.Value tree
+  redirects.j       the manual's old URLs -> the docs host (301)
   render.j          tengine set assembly
   highlight.j       Jennifer syntax highlighting (vendored, see below)
 content/
@@ -88,10 +89,25 @@ Every page lives under a language base. English is the only language so far.
 | `/en/install` | install instructions per platform |
 | `/en/showcase` | all ten code samples |
 | `/install`, `/showcase` | the flat URLs the site was born with - **301** to `/en/...` |
+| `/index.html` | this domain's root document - **301** to `/`, which then negotiates |
+| `/libraries/*.html`, `/modules/*.html`, `/user-guide/*.html`, `/technical/*.html`, `/design-stances.html`, ... | the manual, which used to live here - **301** to `docs.jennifer-lang.dev` |
 | `/healthz` | `ok`, for a load balancer or the container health check |
 | `/sitemap.xml` | generated from the route table, one entry per language and page |
 | anything under `public/` | served by `httpd.serveDir` |
 | anything else | the 404 page |
+
+**The manual moved off this domain.** It was served from here before
+`docs.jennifer-lang.dev` existed, so every path it published - 157 of them, plus
+the directory URLs - is listed in `src/redirects.j` and answered with a **301**.
+The one exception is `/index.html`: it was the manual's front page, but it is
+also this domain's root document, so it stays here and goes to `/`.
+That is the status that carries a page's search standing to its new address
+instead of leaving the link dead. The map is old path -> path on the docs host,
+so a page that was later renamed can be re-pointed by editing its line, and the
+four documentation directories are also matched by prefix, so a page the manual
+grows after this snapshot moves too. Regenerate the list from the manual's own
+tree (`docs/**/*.md` -> `.html`) when it changes; `jennifer test
+src/redirects_test.j` checks the shapes and that no target points back here.
 
 **Adding a language** is a `LANGUAGES` entry in `src/server.j` and a translated
 `content/site.json`; nothing else has to move. Internal links are written

@@ -1,1 +1,1 @@
-{"jsonrpc":"2.0","result":{"content":[{"type":"text","text":"{\"deck\":\"telemetry\",\"registry\":\"decks.jennifer-lang.org\"}"}],"isError":false},"id":1}
+{"jsonrpc":"2.0","result":{"content":[{"type":"text","text":"{\"deck\":\"telemetry\",\"registry\":\"registry.jennifer-lang.dev\"}"}],"isError":false},"id":1}
