@@ -501,7 +501,7 @@ button {
 .topbar-in {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  flex-wrap: nowrap;
   gap: 1.5rem;
   min-height: 4.4rem;
 }
@@ -509,9 +509,11 @@ button {
 .brand {
   display: inline-flex;
   align-items: center;
+  flex: none;
   gap: 0.75rem;
   text-decoration: none;
   color: var(--paper);
+  white-space: nowrap;
 }
 
 .brand-mark {
@@ -524,25 +526,44 @@ button {
   font-weight: 600;
   font-size: 1.12rem;
   letter-spacing: -0.02em;
-}
-
-.chip {
-  font-size: 0.66rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ember);
-  border: 1px solid rgba(244, 119, 47, 0.42);
-  border-radius: 999px;
-  padding: 0.12rem 0.55rem;
   white-space: nowrap;
 }
 
+/* The full name is the brand for a search engine and for a first-time reader;
+   it is also 22 characters the header cannot always spare, so it steps aside
+   before the navigation does. */
+.brand-suffix {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 0.8em;
+}
+
+/* The brand holds the left edge; the links and the switch are one cluster on
+   the right. Spreading the three apart instead would open the slack between
+   the last link and the switch, which reads as a hole rather than as spacing. */
 .nav {
   display: flex;
   align-items: center;
-  gap: clamp(0.9rem, 2vw, 1.9rem);
+  flex-wrap: nowrap;
+  gap: clamp(0.75rem, 1.5vw, 1.35rem);
+  margin-left: auto;
   overflow-x: auto;
   scrollbar-width: none;
+}
+
+/* Every item keeps its natural width. A flex item that may shrink wraps its
+   text instead, which is what turned this row into two and a half lines. */
+.nav > * {
+  flex: none;
+}
+
+/* The switches sit outside the scrolling navigation, so they stay reachable on
+   a narrow screen instead of disappearing off the end of it. */
+.topbar-tools {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 0.6rem;
 }
 
 .nav::-webkit-scrollbar {
@@ -552,7 +573,8 @@ button {
 .nav-link,
 .nav-gh {
   font-family: var(--font-mono);
-  font-size: 0.82rem;
+  flex: none;
+  font-size: 0.8rem;
   letter-spacing: 0.01em;
   color: var(--muted);
   text-decoration: none;
@@ -584,6 +606,8 @@ button {
 .themeswitch {
   display: none;
   align-items: center;
+  flex: none;
+  white-space: nowrap;
   gap: 0.5rem;
   background: transparent;
   border: 1px solid var(--line-2);
@@ -1374,6 +1398,13 @@ button {
   border-bottom: 1px solid var(--line);
 }
 
+/* A page head is already the top of the page. Left alone, its own bottom
+   padding and the section's full top padding stack into a band of nothing
+   between the lede and the first thing worth reading. */
+.pagehead + .section {
+  padding-top: clamp(2rem, 3.6vw, 3rem);
+}
+
 .page-h1 {
   font-size: clamp(2.05rem, 4.4vw, 3.2rem);
   letter-spacing: -0.035em;
@@ -1390,23 +1421,28 @@ button {
 /* ------------------------------------------------------------------ install */
 
 /* the releases block: one destination that answers every "where do I get it" */
+/* The top-of-page pointer at the releases themselves: the copy holds a reading
+   column on the left, the button sits on the right and is vertically centered,
+   so the block fills its width instead of trailing off into empty space. */
 .releases {
-  display: grid;
-  gap: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem clamp(1.5rem, 4vw, 3rem);
   padding: clamp(1.3rem, 2.4vw, 1.8rem);
   margin-bottom: clamp(1.8rem, 3.5vw, 2.6rem);
   border: 1px solid var(--line-2);
   border-left: 2px solid var(--ember);
   border-radius: 0 var(--r-lg) var(--r-lg) 0;
   background: var(--ink-850);
-  text-decoration: none;
-  transition: border-color 0.24s var(--ease), background 0.24s var(--ease),
-    transform 0.24s var(--ease);
 }
 
-.releases:hover {
-  background: var(--ink-750);
-  transform: translateY(-2px);
+.releases-copy {
+  display: grid;
+  gap: 0.45rem;
+  min-width: 0;
+  flex: 1 1 26rem;
 }
 
 .releases-label {
@@ -1419,15 +1455,13 @@ button {
 .releases-text {
   font-size: 0.96rem;
   color: var(--paper-2);
-  max-width: 60ch;
 }
 
 .releases-cta {
-  font-size: 0.82rem;
-  color: var(--paper);
+  flex: none;
 }
 
-.releases:hover .ext {
+.releases-cta:hover .ext {
   transform: translate(3px, -3px);
 }
 
@@ -1450,6 +1484,8 @@ button {
 }
 
 .install-card {
+  display: flex;
+  flex-direction: column;
   border: 1px solid var(--line);
   border-radius: var(--r-lg);
   background: var(--ink-850);
@@ -1462,8 +1498,14 @@ button {
   transform: translateY(-2px);
 }
 
+/* However long a platform's lede runs, the command blocks line up along the
+   foot of the row instead of floating at three different heights. */
 .install-head {
   margin-bottom: 1.1rem;
+}
+
+.install-card .shell {
+  margin-top: auto;
 }
 
 .install-label {
@@ -1745,6 +1787,14 @@ button {
 
 /* ------------------------------------------------------------------ responsive */
 
+/* The suffix is the first thing to go: German navigation is longer than
+   English, and the row has to hold whichever language is being read. */
+@media (max-width: 1400px) {
+  .brand-suffix {
+    display: none;
+  }
+}
+
 @media (max-width: 1080px) {
   .hero-in {
     grid-template-columns: minmax(0, 1fr);
@@ -1774,7 +1824,13 @@ button {
     padding-block: 0.7rem;
   }
 
+  /* brand and switches share the first row; the links scroll on the second */
+  .topbar-tools {
+    margin-left: auto;
+  }
+
   .nav {
+    order: 3;
     width: 100%;
     padding-bottom: 0.3rem;
     -webkit-mask-image: linear-gradient(to right, #000 90%, transparent 100%);
@@ -1831,7 +1887,4 @@ button {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .chip {
-    display: none;
-  }
 }

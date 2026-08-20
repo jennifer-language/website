@@ -5,55 +5,87 @@
 /**
  * White-box tests for `downloads.j`, run by `jennifer test src/downloads_test.j`.
  *
- * The half that matters offline is the naming: an alias plus a tag has to
- * produce the exact filename the release workflow uploads, because a typo here
- * is a 404 nobody notices until someone clicks. Resolving the newest tag needs
- * GitHub, so it is not tested here - what is tested is that every path which
- * cannot resolve one still lands on the releases page rather than nowhere.
+ * The matching is what can silently rot: an asset gains a suffix, a `.sha256`
+ * shadows the file it belongs to, an architecture is picked by the wrong
+ * substring. So the rules run against a recorded release - the real asset list
+ * of 0.24.0, names verbatim - with no network in sight.
  * @module downloads_test
  * @author mplx <jennifer@mplx.dev>
  * @license LGPL-3.0-only
  */
 use testing;
+use kv;
 
-# The names the release workflow uploads (.github/workflows/release.yml):
-# jennifer-<tag>-<os>-<arch>.tar.gz / .zip, jennifer-<tag>-setup.exe, and
-# jennifer_<tag>_<arch>.deb from scripts/build-deb.sh.
-func testAssetNamesMatchTheReleaseWorkflow() {
-    def base as string init "https://github.com/jennifer-language/jennifer" +
-        "/releases/download/0.25.0/";
-    testing.assertEqual(assetUrl("0.25.0", "windows-setup"), $base + "jennifer-0.25.0-setup.exe");
-    testing.assertEqual(
-        assetUrl("0.25.0", "windows-zip"),
-        $base + "jennifer-0.25.0-windows-amd64.zip");
-    testing.assertEqual(
-        assetUrl("0.25.0", "linux-amd64"),
-        $base + "jennifer-0.25.0-linux-amd64.tar.gz");
-    testing.assertEqual(
-        assetUrl("0.25.0", "macos-arm64"),
-        $base + "jennifer-0.25.0-darwin-arm64.tar.gz");
-    testing.assertEqual(assetUrl("0.25.0", "deb-amd64"), $base + "jennifer_0.25.0_amd64.deb");
+# A trimmed copy of what /releases?per_page=1 answered for 0.24.0, keeping the
+# decoys: every archive has a .sha256 beside it, and there are two Windows zips.
+func release() {
+    def names as list of string init [
+        "coverage-summary.txt",
+        "jennifer-0.24.0-darwin-amd64-UNSUPPORTED.tar.gz",
+        "jennifer-0.24.0-darwin-amd64-UNSUPPORTED.tar.gz.sha256",
+        "jennifer-0.24.0-darwin-arm64-UNSUPPORTED.tar.gz",
+        "jennifer-0.24.0-linux-amd64.tar.gz",
+        "jennifer-0.24.0-linux-amd64.tar.gz.sha256",
+        "jennifer-0.24.0-linux-arm64.tar.gz",
+        "jennifer-0.24.0-setup.exe",
+        "jennifer-0.24.0-setup.exe.sha256",
+        "jennifer-0.24.0-windows-386-UNSUPPORTED.zip",
+        "jennifer-0.24.0-windows-amd64-UNSUPPORTED.zip",
+        "jennifer-manual.pdf",
+        "jennifer_0.24.0_amd64.deb",
+        "jennifer_0.24.0_arm64.deb",
+        "PKGBUILD-bin"
+    ];
+    def assets as json.Value init json.list();
+    for (def name in $names) {
+        def asset as json.Value init json.map();
+        $asset = json.set($asset, "/name", $name);
+        $asset = json.set(
+            $asset,
+            "/browser_download_url",
+            "https://example.test/download/0.24.0/" + $name);
+        $assets = json.append($assets, "", $asset);
+    }
+    def rel as json.Value init json.map();
+    return json.set($rel, "/assets", $assets);
 }
 
-# Every alias has to render a filename - a `{tag}` left in one would be a link
-# to a file that cannot exist.
-func testEveryAliasFillsItsTagIn() {
+func picked(alias as string) {
+    def url as string init assetIn(release(), $alias);
+    if ($url == "") {
+        return "";
+    }
+    return strings.substring($url, len("https://example.test/download/0.24.0/"));
+}
+
+func testEachAliasPicksItsOwnAsset() {
+    testing.assertEqual(picked("windows-setup"), "jennifer-0.24.0-setup.exe");
+    testing.assertEqual(picked("windows-zip"), "jennifer-0.24.0-windows-amd64-UNSUPPORTED.zip");
+    testing.assertEqual(picked("macos-arm64"), "jennifer-0.24.0-darwin-arm64-UNSUPPORTED.tar.gz");
+    testing.assertEqual(picked("macos-amd64"), "jennifer-0.24.0-darwin-amd64-UNSUPPORTED.tar.gz");
+    testing.assertEqual(picked("linux-amd64"), "jennifer-0.24.0-linux-amd64.tar.gz");
+    testing.assertEqual(picked("linux-arm64"), "jennifer-0.24.0-linux-arm64.tar.gz");
+    testing.assertEqual(picked("deb-amd64"), "jennifer_0.24.0_amd64.deb");
+    testing.assertEqual(picked("deb-arm64"), "jennifer_0.24.0_arm64.deb");
+    testing.assertEqual(picked("manual"), "jennifer-manual.pdf");
+}
+
+# The checksum beside a file matches the same suffix rule as the file itself.
+func testChecksumsAreNeverOffered() {
     for (def alias in ASSETS) {
-        def url as string init assetUrl("1.2.3", $alias);
-        testing.assertTrue(strings.startsWith($url, DOWNLOAD + "1.2.3/"));
-        testing.assertFalse(strings.contains($url, '{tag}'));
-        testing.assertTrue(strings.contains($url, "1.2.3"));
+        testing.assertFalse(strings.endsWith(picked($alias), ".sha256"));
     }
 }
 
-func testUnknownAliasOrTagResolvesToNothing() {
-    testing.assertEqual(assetUrl("0.25.0", "nonsense"), "");
-    testing.assertEqual(assetUrl("", "windows-setup"), "");
+# An alias that resolves to nothing is not a broken link: it is the releases page.
+func testEveryAliasResolvesInThisRelease() {
+    for (def alias in ASSETS) {
+        testing.assertNotEqual(picked($alias), "");
+    }
 }
 
-# An alias nobody published, and the bare /download path, go to the releases
-# page - and do it without asking GitHub anything.
-func testUnknownAliasGoesToTheReleasesPage() {
-    testing.assertEqual(target("nonsense"), RELEASES);
-    testing.assertEqual(target(""), RELEASES);
+func testUnknownAliasResolvesToNothingAndLandsOnTheReleasesPage() {
+    testing.assertEqual(assetIn(release(), "nonsense"), "");
+    testing.assertEqual(target(kv.open(), "nonsense"), RELEASES);
+    testing.assertEqual(target(kv.open(), ""), RELEASES);
 }

@@ -44,9 +44,13 @@ COPY --chown=10001:10001 *.md ./
 
 # Fail the build rather than the container: the interpreter in this image has
 # to accept every file the site runs, and every code sample it puts on a page.
+# `enginecheck` covers what lint cannot - a library call this interpreter does
+# not have is a runtime error, so an image too old to serve the site would
+# otherwise build green and answer 500.
 RUN set -eux; \
-    chmod +x bin/serve bin/healthcheck; \
-    jennifer lint src/*.j bin/serve bin/healthcheck content/backdrop.j content/examples/*.j
+    chmod +x bin/serve bin/healthcheck bin/enginecheck; \
+    jennifer lint src/*.j bin/serve bin/healthcheck bin/enginecheck content/backdrop.j content/examples/*.j; \
+    jennifer run bin/enginecheck
 
 USER jennifer
 EXPOSE 8080

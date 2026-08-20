@@ -111,23 +111,38 @@ grows after this snapshot moves too. Regenerate the list from the manual's own
 tree (`docs/**/*.md` -> `.html`) when it changes; `jennifer test
 src/redirects_test.j` checks the shapes and that no target points back here.
 
+**Caching is content-addressed.** Two things carry a build's identity. The
+stylesheet and the scripts are linked with a digest of themselves
+(`/css/site.css?v=46badca40e`), so a deploy that changes the design changes the
+URL, and a reader holding an hour-old copy stops holding it - a container
+restart alone cannot do that, because `max-age` freshness means the browser
+never asks. And every answer carries an `ETag` over its own bytes. A page is hashed when it
+is rendered at start-up and handed to `httpd.etag`, which sets the validator and
+answers a matching `If-None-Match` with an empty **304**; static files go out
+through `httpd.serveDirEtag`, which hashes the file itself and caches the digest
+by mtime and size. Because a tag is the content, two containers built from the
+same commit agree, so a reader who lands on another replica revalidates instead
+of downloading again - which the `Last-Modified` those files also carry cannot
+do. `--dev` sends `no-store` instead, so an edit shows up on reload.
+
 **Downloads follow the releases.** Every release asset carries its version in
 the filename, so GitHub's own `/releases/latest/download/<name>` shortcut cannot
 be used - the name is not stable. `src/downloads.j` supplies the missing
 indirection: `/download/windows-setup`, `/download/linux-amd64`,
 `/download/deb-arm64` and five more resolve the newest tag from the GitHub API,
-cache it for half an hour in a file-backed `kv` store, and **302** to that
+cache it for half an hour in a `kv` store the server opens and every worker
+shares, and **302** to that
 release's asset. Bare `/download` - and every failure, from no network to a rate
 limit - lands on the releases page instead, so a download link here is never
 dead, only sometimes one click longer. `src/downloads_test.j` pins the asset
 names against what `release.yml` actually uploads.
 
 **Adding a language** is a `LANGUAGES` entry in `src/server.j` and a translated
-`content/site.json`; nothing else has to move. Internal links are written
-language-free in the content (`/install`), and `content.localize` rewrites them
-onto the active base (`/en/install`) at render time, so the templates and the
-content never spell a language out. Each page carries `hreflang` alternates and
-an `x-default` pointing back at the negotiating root.
+copy of `content/site.json`; nothing else has to move. Routing, `hreflang`, the
+sitemap and `Accept-Language` negotiation all read that list. Internal links are
+written language-free in the content (`/install`), and `content.localize`
+rewrites them onto the active base (`/en/install`) at render time, so neither
+the templates nor the content ever spell a language out.
 
 ## Editing the site
 

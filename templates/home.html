@@ -6,7 +6,7 @@
     <div class="hero-copy reveal">
       <p class="eyebrow mono">
         <span class="eyebrow-name">{{ .site.name | html }}<span class="dot">.</span></span>
-        <span class="eyebrow-meta">{{ .hero.eyebrow | html }} <span class="sep">/</span> source files end in <span class="lit">.j</span></span>
+        <span class="eyebrow-meta">{{ .hero.eyebrow | html }}</span>
       </p>
       <h1 class="hero-h1">
         <span class="l1">{{ .hero.headline | html }}</span>
@@ -160,10 +160,10 @@
 
 <section class="closer">
   <div class="wrap closer-in">
-    <h2 class="closer-h">Everything above <span class="accent">is in the box.</span></h2>
+    <h2 class="closer-h">{{ .closer.title | html }} <span class="accent">{{ .closer.accent | html }}</span></h2>
     <div class="hero-cta">
-      <a class="btn btn-primary" href="{{ .page.base }}/install">Install Jennifer</a>
-      <a class="btn btn-ghost" href="{{ .links.docs }}" target="_blank" rel="noopener noreferrer">Read the docs</a>
+      <a class="btn btn-primary" href="{{ .closer.primary.href }}">{{ .closer.primary.label | html }}</a>
+      <a class="btn btn-ghost" href="{{ .closer.secondary.href }}" target="_blank" rel="noopener noreferrer">{{ .closer.secondary.label | html }}</a>
     </div>
   </div>
 </section>

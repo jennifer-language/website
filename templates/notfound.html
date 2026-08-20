@@ -19,8 +19,8 @@
     </figure>
 
     <div class="hero-cta">
-      <a class="btn btn-primary" href="{{ .page.base }}/">Back to the entrance</a>
-      <a class="btn btn-ghost" href="{{ .links.docs }}" target="_blank" rel="noopener noreferrer">Documentation</a>
+      <a class="btn btn-primary" href="{{ .notFound.primary.href }}">{{ .notFound.primary.label | html }}</a>
+      <a class="btn btn-ghost" href="{{ .notFound.secondary.href }}" target="_blank" rel="noopener noreferrer">{{ .notFound.secondary.label | html }}</a>
     </div>
   </div>
   </div>

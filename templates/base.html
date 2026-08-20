@@ -31,8 +31,8 @@
 
 <link rel="preload" href="/fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/splinesansmono-variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css">
-<script src="/js/theme.js"></script>
+<link rel="stylesheet" href="/css/site.css?v={{ .site.assets }}">
+<script src="/js/theme.js?v={{ .site.assets }}"></script>
 </head>
 <body>
 <a class="skiplink" href="#main">Skip to content</a>
@@ -58,6 +58,6 @@
 
 {{ template "footer" . }}
 
-<script src="/js/site.js" defer></script>
+<script src="/js/site.js?v={{ .site.assets }}" defer></script>
 </body>
 </html>

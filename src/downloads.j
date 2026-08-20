@@ -5,18 +5,20 @@
 /**
  * Stable download URLs that follow the newest release.
  *
- * Every release asset carries its version in the filename
- * (`jennifer-0.25.0-setup.exe`), so GitHub's own
- * `/releases/latest/download/<name>` shortcut cannot be used - the name is not
- * stable. This module supplies the missing indirection: `/download/<alias>` on
- * this site resolves the newest tag and sends the visitor to that release's
- * asset, so a link written once keeps working after every release.
+ * Two things make this more than a link. Release assets carry their version in
+ * the filename, so GitHub's `/releases/latest/download/<name>` shortcut cannot
+ * be used - the name is not stable. And every release so far is marked a
+ * *prerelease*, which is what a 0.x project should do and which makes the
+ * `/releases/latest` endpoint answer 404: it only ever reports full releases.
  *
- * The tag is read from the GitHub API and cached, because a download link must
- * not cost a round trip to a third party on every click. Every failure - no
- * network, a rate limit, a shape the API changed - falls back to the releases
- * page, which is a page a human can always finish the job from. A download link
- * on this site is therefore never dead, only sometimes one click longer.
+ * So the newest release is read from `/releases?per_page=1`, which reports
+ * prereleases too, and each alias picks its asset out of that release's own
+ * asset list rather than guessing a filename. A build that gains or loses a
+ * suffix - `-UNSUPPORTED`, say - is still found. The answers are cached in a
+ * `kv` store the server opens and every worker shares, because a download link
+ * must not cost a round trip to a third party on every click,
+ * and every failure falls back to the releases page, which a human can always
+ * finish the job from.
  * @module downloads
  * @author mplx <jennifer@mplx.dev>
  * @license LGPL-3.0-only
@@ -25,47 +27,91 @@ use strings;
 use maps;
 use json;
 use kv;
-use os;
-use path;
+use convert;
 
 import "http.j" as http;
 
-/** Where a visitor lands when the newest tag cannot be resolved. */
+/** Where a visitor lands when nothing more specific can be resolved. */
 export def const RELEASES as string init "https://github.com/jennifer-language/jennifer/releases";
 
+# per_page=1, not /releases/latest: the latter hides prereleases, and every
+# release of a pre-1.0 language is one.
 def const API as string init "https://api.github.com/repos/jennifer-language/jennifer" +
-    "/releases/latest";
-def const DOWNLOAD as string init "https://github.com/jennifer-language/jennifer" +
-    "/releases/download/";
+    "/releases?per_page=1";
 
-# How long a resolved tag is trusted, and how long the lookup may take. A
-# release happens rarely; a visitor waits in real time.
-def const TAG_TTL_SECONDS as int init 1800;
+def const CACHE_TTL_SECONDS as int init 1800;
 def const LOOKUP_TIMEOUT_MS as int init 4000;
-def const LOOKUP_MAX_BYTES as int init 262144;
-def const CACHE_KEY as string init "github:latest-tag";
-def const CACHE_FILE as string init "jennifer-site-downloads.kv";
+def const LOOKUP_MAX_BYTES as int init 2097152;
 
-# alias -> the asset's filename in a release, with the tag left to fill in.
-# Raw strings: `{tag}` in a cooked string would be an interpolation slot.
-def const ASSETS as map of string to string init {
-    "windows-setup": 'jennifer-{tag}-setup.exe',
-    "windows-zip": 'jennifer-{tag}-windows-amd64.zip',
-    "macos-arm64": 'jennifer-{tag}-darwin-arm64.tar.gz',
-    "macos-amd64": 'jennifer-{tag}-darwin-amd64.tar.gz',
-    "linux-amd64": 'jennifer-{tag}-linux-amd64.tar.gz',
-    "linux-arm64": 'jennifer-{tag}-linux-arm64.tar.gz',
-    "deb-amd64": 'jennifer_{tag}_amd64.deb',
-    "deb-arm64": 'jennifer_{tag}_arm64.deb'
+/**
+ * How an alias recognises its asset among a release's files.
+ * @field needle {string} a fragment the name must contain, or "" for any
+ * @field suffix {string} how the name must end
+ */
+def struct Rule {
+    needle as string,
+    suffix as string
 };
 
-# The newest tag, from the API. "" on any failure - a dead link is worse than a
-# second click, so nothing here is allowed to throw.
-func fetchTag() {
+# Matched against the names a release actually carries, so a version, an arch
+# or an `-UNSUPPORTED` marker in the middle changes nothing.
+def const ASSETS as map of string to Rule init {
+    "windows-setup": Rule{needle: "", suffix: "-setup.exe"},
+    "windows-zip": Rule{needle: "windows-amd64", suffix: ".zip"},
+    "macos-arm64": Rule{needle: "darwin-arm64", suffix: ".tar.gz"},
+    "macos-amd64": Rule{needle: "darwin-amd64", suffix: ".tar.gz"},
+    "linux-amd64": Rule{needle: "linux-amd64", suffix: ".tar.gz"},
+    "linux-arm64": Rule{needle: "linux-arm64", suffix: ".tar.gz"},
+    "deb-amd64": Rule{needle: "_amd64", suffix: ".deb"},
+    "deb-arm64": Rule{needle: "_arm64", suffix: ".deb"},
+    "manual": Rule{needle: "manual", suffix: ".pdf"}
+};
+
+/**
+ * The download URL an alias points at within one release. Pure: it reads the
+ * release GitHub described and picks from it, so the matching is testable
+ * against a recorded answer with no network in sight.
+ * @param release {json.Value} one release object from the API
+ * @param alias {string} the name after /download/
+ * @return {string} the asset's URL, or "" when this release has no such asset
+ */
+export func assetIn(release as json.Value, alias as string) {
+    if (not maps.has(ASSETS, $alias) or not json.has($release, "/assets")) {
+        return "";
+    }
+    def rule as Rule init ASSETS[$alias];
+    def n as int init json.length($release, "/assets");
+    for (def i in 0..$n) {
+        def at as string init "/assets/" + convert.toString($i);
+        def name as string init json.asString($release, $at + "/name");
+        # every asset has a .sha256 beside it, and it matches the same rules
+        if (not strings.endsWith($name, ".sha256") and strings.endsWith($name, $rule.suffix) and
+            ($rule.needle == "" or strings.contains($name, $rule.needle))) {
+            return json.asString($release, $at + "/browser_download_url");
+        }
+    }
+    return "";
+}
+
+func cached(store as kv.Store, alias as string) {
+    try {
+        if (kv.has($store, "dl:" + $alias)) {
+            return kv.get($store, "dl:" + $alias);
+        }
+    } catch (e) {
+        return "";
+    }
+    return "";
+}
+
+# One lookup fills the whole table: the release that answers for one alias
+# answers for all of them.
+func refresh(store as kv.Store) {
     def headers as map of string to string init {
         "Accept": "application/vnd.github+json",
         "User-Agent": "jennifer-website"
     };
+    def resolved as map of string to string init {};
     try {
         def resp as http.Response init http.requestWith(
             "GET",
@@ -75,92 +121,53 @@ func fetchTag() {
             LOOKUP_TIMEOUT_MS,
             LOOKUP_MAX_BYTES);
         if ($resp.status != 200) {
-            return "";
+            return $resolved;
         }
         def body as json.Value init json.decode($resp.body);
-        if (not json.has($body, "/tag_name")) {
-            return "";
+        if (json.length($body, "") == 0) {
+            return $resolved;
         }
-        return json.asString($body, "/tag_name");
+        def release as json.Value init json.get($body, "/0");
+        for (def alias in ASSETS) {
+            def url as string init assetIn($release, $alias);
+            if ($url != "") {
+                $resolved[$alias] = $url;
+            }
+        }
     } catch (e) {
-        return "";
+        return $resolved;
     }
-}
 
-# The cache is file-backed rather than in-process on purpose: a kv handle does
-# not cross a module boundary, and the workers are spawned copies. A file in the
-# temp directory is shared by all of them - and by the next start-up.
-func cacheFile() {
-    return path.join(os.tempDir(), CACHE_FILE);
-}
-
-# The cached tag, refreshed when it has expired. A cache that cannot be opened
-# (a read-only temp directory) is not an error: the lookup just happens again.
-func latestTag() {
-    def cached as string init "";
     try {
-        def store as kv.Store init kv.openFile(cacheFile());
-        if (kv.has($store, CACHE_KEY)) {
-            $cached = kv.get($store, CACHE_KEY);
+        for (def alias in $resolved) {
+            kv.set($store, "dl:" + $alias, $resolved[$alias], CACHE_TTL_SECONDS);
         }
     } catch (e) {
-        $cached = "";
+        # an uncacheable answer is still a correct one
+        $resolved = $resolved;
     }
-    if ($cached != "") {
-        return $cached;
-    }
-
-    def tag as string init fetchTag();
-    if ($tag != "") {
-        try {
-            def store as kv.Store init kv.openFile(cacheFile());
-            kv.set($store, CACHE_KEY, $tag, TAG_TTL_SECONDS);
-        } catch (e) {
-            # an uncacheable answer is still a correct one
-            $tag = $tag;
-        }
-    }
-    return $tag;
+    return $resolved;
 }
 
 /**
- * Whether an alias names a known download.
- * @param alias {string} the name after /download/
- * @return {bool} true when the alias resolves to an asset
- */
-export func known(alias as string) {
-    return maps.has(ASSETS, $alias);
-}
-
-/**
- * The URL of an alias's asset within one release. Pure: no network, no cache -
- * which is what makes the naming testable without a live GitHub.
- * @param tag {string} the release tag, e.g. "0.25.0"
- * @param alias {string} the name after /download/
- * @return {string} an absolute URL, or "" when the tag or the alias is unknown
- */
-export func assetUrl(tag as string, alias as string) {
-    if ($tag == "" or not maps.has(ASSETS, $alias)) {
-        return "";
-    }
-    return DOWNLOAD + $tag + "/" + strings.replace(ASSETS[$alias], '{tag}', $tag);
-}
-
-/**
- * Where /download/<alias> should send a visitor. An unknown alias never reaches
- * the network: it is already going to the releases page.
+ * Where /download/<alias> should send a visitor.
+ * @param store {kv.Store} the cache the server opened; shared by every worker
  * @param alias {string} the name after /download/, or "" for the release itself
- * @return {string} an absolute URL; the releases page when the tag is unknown
+ * @return {string} an absolute URL; the releases page when nothing resolves
  */
-export func target(alias as string) {
+export func target(store as kv.Store, alias as string) {
     if (not maps.has(ASSETS, $alias)) {
         return RELEASES;
     }
-    def url as string init assetUrl(latestTag(), $alias);
-    if ($url == "") {
-        return RELEASES;
+    def hit as string init cached($store, $alias);
+    if ($hit != "") {
+        return $hit;
     }
-    return $url;
+    def resolved as map of string to string init refresh($store);
+    if (maps.has($resolved, $alias)) {
+        return $resolved[$alias];
+    }
+    return RELEASES;
 }
 
 /**

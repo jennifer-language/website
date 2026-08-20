@@ -3,8 +3,7 @@
   <div class="wrap topbar-in">
     <a class="brand" href="{{ .page.base }}/">
       <img class="brand-mark" src="/img/jennifer-mark.svg" width="36" height="36" alt="">
-      <span class="brand-word">{{ .site.wordmark }}</span>
-      <span class="chip mono">{{ .site.version }} &middot; {{ .site.stability }}</span>
+      <span class="brand-word">{{ .site.wordmark }}<span class="brand-suffix"> {{ .site.wordmarkSuffix }}</span></span>
     </a>
     <nav class="nav" aria-label="Primary">
       {{- range .nav }}
@@ -15,13 +14,15 @@
       <a class="nav-gh" href="{{ .links.repo }}" target="_blank" rel="noopener noreferrer">
         Source<span class="ext" aria-hidden="true">&#8599;</span>
       </a>
+    </nav>
+    <div class="topbar-tools">
       <button class="themeswitch mono" type="button" data-theme-switch data-mode="dark"
               title="Color theme" aria-label="Color theme. Activate to change."
               aria-pressed="false">
         <span class="themeswitch-dot" aria-hidden="true"></span>
         <span class="themeswitch-label">theme</span>
       </button>
-    </nav>
+    </div>
   </div>
 </header>
 {{ end }}

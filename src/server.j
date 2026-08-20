@@ -20,6 +20,9 @@ use path;
 use strings;
 use convert;
 use maps;
+use kv;
+use hash;
+use encoding;
 use json;
 use io;
 use os;
@@ -35,46 +38,27 @@ import "./render.j" as render;
 import "ansi.j" as ansi;
 
 /**
- * One rendered page: which template builds it and how it presents itself.
- * @field path {string} the URL path it answers on
+ * One rendered page: the URL it answers on, the template that builds it, and
+ * the key under `/pages` whose title and description it wears. The words live
+ * in the content tree so every language carries its own.
+ * @field path {string} the URL path it answers on, without a language base
  * @field template {string} the page template's name, without the .html suffix
- * @field title {string} the document title
- * @field description {string} the meta description and social card text
+ * @field page {string} the key under /pages in the content tree
  */
 export def struct Route {
     path as string,
     template as string,
-    title as string,
-    description as string
+    page as string
 };
 
 def const ROUTES as list of Route init [
-    Route{
-        path: "/",
-        template: "home",
-        title: "Jennifer programming language - batteries included",
-        description: "Jennifer is a batteries-included interpreted programming language: " +
-            "41 built-in libraries and 72 modules - over 1,800 functions, constants and " +
-            "types - in one self-contained static binary."
-    },
-    Route{
-        path: "/install",
-        template: "install",
-        title: "Install - Jennifer programming language",
-        description: "Install the Jennifer programming language on Arch, Debian or any Linux " +
-            "from a tarball, or build both binaries from source."
-    },
-    Route{
-        path: "/showcase",
-        template: "showcase",
-        title: "Showcase - Jennifer programming language",
-        description: "Ten real programs in the Jennifer programming language - each one " +
-            "linted, run, and shown with the output it produced."
-    }
+    Route{path: "/", template: "home", page: "home"},
+    Route{path: "/install", template: "install", page: "install"},
+    Route{path: "/showcase", template: "showcase", page: "showcase"}
 ];
 
 # Every page lives under a language base. English is the only one so far; a
-# second language is a directory of content and one more entry here.
+# second language is a content file and one more entry here.
 def const LANGUAGES as list of string init ["en"];
 def const DEFAULT_LANG as string init "en";
 
@@ -92,20 +76,73 @@ func pageData(data as json.Value, r as Route, lang as string) {
     def base as string init "/" + $lang;
     def d as json.Value init $data;
     $d = json.set($d, "/page", json.map());
-    $d = json.set($d, "/page/title", $r.title);
-    $d = json.set($d, "/page/description", $r.description);
+    def at as string init "/pages/" + $r.page;
+    $d = json.set($d, "/page/title", json.asString($data, $at + "/title"));
+    $d = json.set($d, "/page/description", json.asString($data, $at + "/description"));
     $d = json.set($d, "/page/lang", $lang);
     $d = json.set($d, "/page/base", $base);
     $d = json.set($d, "/page/route", $r.path);
     $d = json.set($d, "/page/path", localPath($lang, $r.path));
     $d = json.set($d, "/page/canonical", json.asString($data, "/site/baseUrl") + $base + $r.path);
     $d = json.set($d, "/page/homeExamples", content.homeExamples($data));
+
     return $d;
 }
 
-func buildPages(root as string, data as json.Value) {
+# A short digest of the stylesheet and the two scripts. It rides along on their
+# URLs, so a deploy that changes one changes its address too: a reader whose
+# browser is holding an hour-old copy of the CSS gets the new one on the next
+# page load instead of the old design over the new markup.
+func assetTag(root as string) {
+    def parts as list of string init [];
+    for (def f in ["css/site.css", "js/site.js", "js/theme.js"]) {
+        def full as string init path.join($root, "public", $f);
+        if (fs.isFile($full)) {
+            $parts[] = fs.readString($full);
+        }
+    }
+    def sum as bytes init hash.compute(
+        convert.bytesFromString(strings.join($parts, "\n"), "utf-8"),
+        "sha256");
+    return strings.substring(encoding.toText($sum, "hex"), 0, 10);
+}
+
+# --- validators -------------------------------------------------------------
+
+# An ETag over the bytes of a page. Content, not a timestamp: two containers
+# built from the same commit hand out the same tag, so a reader who switches
+# replicas mid-visit revalidates instead of re-downloading, and a rebuild that
+# changed nothing costs nobody a byte. `httpd.etag` quotes it and compares it;
+# what a tag is made of is still the application's choice, and for a page held
+# in memory a hash of the page is the honest one.
+func tagOf(b as bytes) {
+    def sum as bytes init hash.compute($b, "sha256");
+    return strings.substring(encoding.toText($sum, "hex"), 0, 16);
+}
+
+func tagOfText(s as string) {
+    return tagOf(convert.bytesFromString($s, "utf-8"));
+}
+
+# The pages are rendered once and held in memory, so their tags are too.
+func pageTags(pages as map of string to string) {
+    def out as map of string to string init {};
+    for (def k in maps.keys($pages)) {
+        $out[$k] = tagOfText($pages[$k]);
+    }
+    return $out;
+}
+
+# The content tree, stamped with what the templates need to know about this
+# particular build of the site.
+func siteData(root as string) {
+    return json.set(content.load($root), "/site/assets", assetTag($root));
+}
+
+func buildPages(root as string) {
     def out as map of string to string init {};
     for (def lang in LANGUAGES) {
+        def data as json.Value init siteData($root);
         def local as json.Value init content.localize($data, "/" + $lang);
         for (def r in ROUTES) {
             $out[localPath($lang, $r.path)] = render.page(
@@ -117,15 +154,46 @@ func buildPages(root as string, data as json.Value) {
     return $out;
 }
 
-func buildNotFound(root as string, data as json.Value) {
-    def r as Route init Route{
-        path: "/404",
-        template: "notfound",
-        title: "Not found - Jennifer programming language",
-        description: "No such page."
-    };
+func buildNotFound(root as string) {
+    def data as json.Value init siteData($root);
+    def r as Route init Route{path: "/404", template: "notfound", page: "notFound"};
     def local as json.Value init content.localize($data, "/" + DEFAULT_LANG);
     return render.page($root, "notfound", pageData($local, $r, DEFAULT_LANG));
+}
+
+/**
+ * Everything a worker needs to answer a request, built once before the pool
+ * starts: the rendered pages, the validator for each of them, and the same for
+ * every file under public/.
+ * @field root {string} the project root
+ * @field pages {map of string to string} URL path -> rendered HTML
+ * @field pageTags {map of string to string} URL path -> ETag
+ * @field notFound {string} the rendered 404 page
+ * @field sitemap {string} the generated sitemap.xml
+ * @field downloads {kv.Store} the release-lookup cache, shared by every worker
+ * @field dev {bool} re-render content and templates on every request
+ */
+def struct Site {
+    root as string,
+    pages as map of string to string,
+    pageTags as map of string to string,
+    notFound as string,
+    sitemap as string,
+    downloads as kv.Store,
+    dev as bool
+};
+
+func buildSite(root as string, dev as bool, downloads as kv.Store) {
+    def pages as map of string to string init buildPages($root);
+    return Site{
+        root: $root,
+        pages: $pages,
+        pageTags: pageTags($pages),
+        notFound: buildNotFound($root),
+        sitemap: buildSitemap(siteData($root)),
+        downloads: $downloads,
+        dev: $dev
+    };
 }
 
 func buildSitemap(data as json.Value) {
@@ -219,7 +287,10 @@ func redirect(req as httpd.Request, target as string, status as int) {
     httpd.respond($req, $status, $target + "\n");
 }
 
-func cacheFor(p as string) {
+func cacheFor(p as string, dev as bool) {
+    if ($dev) {
+        return "no-store";
+    }
     if (strings.startsWith($p, "/fonts/") or strings.startsWith($p, "/img/")) {
         return "public, max-age=" + convert.toString(LONG_MAX_AGE);
     }
@@ -252,26 +323,26 @@ func commonHeaders(req as httpd.Request) {
             "script-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'");
 }
 
-func sendPage(req as httpd.Request, status as int, body as string) {
+# A page is cheap to hold and expensive to resend. It goes out with its own
+# ETag, so the five minutes of freshness above are followed by a conditional
+# request and - for a page that did not change across a deploy - an empty 304.
+# Only a 200 can be answered that way: a 404 body is not what the reader is
+# holding a copy of.
+func sendPage(req as httpd.Request, status as int, body as string, tag as string) {
     httpd.setHeader($req, "Content-Type", "text/html; charset=utf-8");
     httpd.setHeader($req, "Cache-Control", "public, max-age=300");
+    if ($status == 200 and $tag != "" and httpd.etag($req, $tag)) {
+        return;
+    }
     httpd.respond($req, $status, $body);
 }
 
-func handle(
-    req as httpd.Request,
-    root as string,
-    pages as map of string to string,
-    notFound as string,
-    sitemap as string,
-    dev as bool) {
-    def live as map of string to string init $pages;
-    def live404 as string init $notFound;
-    if ($dev) {
-        def data as json.Value init content.load($root);
-        $live = buildPages($root, $data);
-        $live404 = buildNotFound($root, $data);
+func handle(req as httpd.Request, site as Site) {
+    def s as Site init $site;
+    if ($s.dev) {
+        $s = buildSite($s.root, true, $s.downloads);
     }
+    def root as string init $s.root;
 
     def method as string init httpd.method($req);
     def p as string init normalize(httpd.path($req));
@@ -315,7 +386,7 @@ func handle(
             $alias = strings.substring($p, 10);
         }
         httpd.setHeader($req, "Cache-Control", "no-cache");
-        redirect($req, downloads.target($alias), 302);
+        redirect($req, downloads.target($s.downloads, $alias), 302);
         return;
     }
 
@@ -329,8 +400,8 @@ func handle(
         return;
     }
 
-    if (maps.has($live, $p)) {
-        sendPage($req, 200, $live[$p]);
+    if (maps.has($s.pages, $p)) {
+        sendPage($req, 200, $s.pages[$p], $s.pageTags[$p]);
         return;
     }
 
@@ -342,17 +413,20 @@ func handle(
 
     if ($p == "/sitemap.xml") {
         httpd.setHeader($req, "Content-Type", "application/xml; charset=utf-8");
-        httpd.respond($req, 200, $sitemap);
+        httpd.respond($req, 200, $s.sitemap);
         return;
     }
 
+    # serveDirEtag is serveDir plus a content-hash ETag, cached by mtime and
+    # size, so a file is hashed once rather than per request - and two replicas
+    # serving the same bytes agree, which the Last-Modified it also sends cannot.
     if (assetFor($root, $p) != "") {
-        httpd.setHeader($req, "Cache-Control", cacheFor($p));
-        httpd.serveDir($req, path.join($root, "public"));
+        httpd.setHeader($req, "Cache-Control", cacheFor($p, $s.dev));
+        httpd.serveDirEtag($req, path.join($root, "public"));
         return;
     }
 
-    sendPage($req, 404, $live404);
+    sendPage($req, 404, $s.notFound, "");
 }
 
 # Answer a request whose handler threw. Never leave one unanswered: the engine
@@ -367,19 +441,13 @@ func fail(req as httpd.Request, message as string) {
 }
 
 # One worker: pull a request, answer it, repeat until the server drains.
-func worker(
-    srv as httpd.Server,
-    root as string,
-    pages as map of string to string,
-    notFound as string,
-    sitemap as string,
-    dev as bool) {
+func worker(srv as httpd.Server, site as Site) {
     def running as bool init true;
     while ($running) {
         try {
             def req as httpd.Request init httpd.accept($srv);
             try {
-                handle($req, $root, $pages, $notFound, $sitemap, $dev);
+                handle($req, $site);
             } catch (e) {
                 fail($req, $e.message);
             }
@@ -426,10 +494,10 @@ func banner(addr as string, workers as int, dev as bool) {
  * @return {null}
  */
 export func run(root as string, addr as string, workers as int, dev as bool) {
-    def data as json.Value init content.load($root);
-    def pages as map of string to string init buildPages($root, $data);
-    def notFound as string init buildNotFound($root, $data);
-    def sitemap as string init buildSitemap($data);
+    # One cache for the release lookups, opened here and shared by every worker:
+    # a kv handle carries its backing map across a value copy, across `spawn`
+    # and across the module boundary into downloads.j.
+    def site as Site init buildSite($root, $dev, kv.open());
 
     def srv as httpd.Server init httpd.listen($addr);
     banner(httpd.address($srv), $workers, $dev);
@@ -437,7 +505,7 @@ export func run(root as string, addr as string, workers as int, dev as bool) {
     def pool as list of task of null init [];
     for (def i in 0..$workers) {
         def w as task of null init spawn {
-            worker($srv, $root, $pages, $notFound, $sitemap, $dev);
+            worker($srv, $site);
         };
         $pool[] = $w;
     }

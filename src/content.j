@@ -172,6 +172,10 @@ export func localize(data as json.Value, base as string) {
     def singles as list of string init [
         "/hero/primary/href",
         "/hero/secondary/href",
+        "/closer/primary/href",
+        "/closer/secondary/href",
+        "/notFound/primary/href",
+        "/notFound/secondary/href",
         "/stances/href",
         "/stability/href"
     ];

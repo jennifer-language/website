@@ -26,8 +26,10 @@ services:
     ports:
       - "127.0.0.1:8080:8080"
 
-    # The site serves files it shipped with and writes nothing, so it can run
-    # with a read-only root filesystem and no capabilities at all.
+    # The site serves files it shipped with and writes nothing - the release
+    # lookups are cached in memory - so it can run with a read-only root
+    # filesystem and no capabilities at all. The small /tmp is what the Go
+    # runtime underneath expects to exist, not something the site fills.
     read_only: true
     tmpfs:
       - /tmp:size=16m
