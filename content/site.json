@@ -1,9 +1,24 @@
 {
   "site": {
     "name": "Jennifer",
+    "fullName": "Jennifer programming language",
     "wordmark": "jennifer",
     "tagline": "Batteries included. Not just in name.",
-    "description": "Jennifer is a batteries-included interpreted language: 41 built-in libraries and 72 distributable modules - over 1,800 functions, constants and types - in one self-contained static binary.",
+    "description": "Jennifer is a batteries-included interpreted programming language: 41 built-in libraries and 72 distributable modules - over 1,800 functions, constants and types - in one self-contained static binary.",
+    "keywords": [
+      "Jennifer",
+      "Jennifer programming language",
+      "interpreted programming language",
+      "batteries included",
+      "scripting language",
+      "standard library",
+      ".j",
+      "static binary",
+      "TinyGo",
+      "jvc",
+      "deck registry",
+      "Model Context Protocol"
+    ],
     "baseUrl": "https://www.jennifer-lang.dev",
     "version": "0.24",
     "stability": "pre-1.0",
@@ -21,8 +36,13 @@
     "decks": "https://registry.jennifer-lang.dev",
     "org": "https://github.com/jennifer-language",
     "repo": "https://github.com/jennifer-language/jennifer",
+    "examplesSource": "https://github.com/jennifer-language/website/tree/main/content/examples",
     "jvc": "https://github.com/jennifer-language/jvc",
     "releases": "https://github.com/jennifer-language/jennifer/releases",
+    "releasesLatest": "https://github.com/jennifer-language/jennifer/releases/latest",
+    "download": "/download",
+    "downloadWindowsSetup": "/download/windows-setup",
+    "downloadMacosArm": "/download/macos-arm64",
     "issues": "https://github.com/jennifer-language/jennifer/issues",
     "editors": "https://github.com/jennifer-language/jennifer/tree/main/editors",
     "security": "https://github.com/jennifer-language/jennifer/blob/main/SECURITY.md",
@@ -53,7 +73,7 @@
     }
   ],
   "hero": {
-    "eyebrow": "an interpreted language",
+    "eyebrow": "an interpreted programming language",
     "headline": "Batteries included.",
     "headlineAccent": "Not just in name.",
     "lede": "41 built-in libraries and 72 distributable modules - over 1,800 functions, constants and types - in one self-contained static binary. Whatever you're building, the pieces are already there.",
@@ -71,12 +91,14 @@
     {
       "value": "41",
       "label": "built-in libraries",
-      "note": "sql, json, regex, crypto, httpd, task ..."
+      "note": "sql, json, regex, crypto, httpd, task ...",
+      "href": "https://docs.jennifer-lang.dev/libraries/index.html"
     },
     {
       "value": "72",
       "label": "shipped modules",
-      "note": "plain .j source you can read and fork"
+      "note": "plain .j source you can read and fork",
+      "href": "https://docs.jennifer-lang.dev/modules/index.html"
     },
     {
       "value": "1,800+",
@@ -235,7 +257,7 @@
       "tab": "service",
       "blurb": "Routes bind to plain methods. Each request is served in its own spawned worker.",
       "home": true,
-      "run": "curl -i localhost:8080/decks/telemetry"
+      "run": "curl -i localhost:8080/decks/scheduler"
     },
     {
       "id": "concurrency",
@@ -358,6 +380,12 @@
   "install": {
     "title": "Install",
     "lede": "Linux is the supported platform. Best-effort, unsupported macOS and Windows builds are attached to each release - read the caveats first.",
+    "releases": {
+      "label": "Every build, every release",
+      "href": "https://github.com/jennifer-language/jennifer/releases",
+      "text": "Signed archives, <code>.deb</code> packages and the checksums for each of them are attached to the release itself - along with the unsupported macOS and Windows builds. Every download link on this page points at the newest one.",
+      "cta": "Releases on GitHub"
+    },
     "note": "Both binaries install side by side: <code>jennifer</code> is the default you reach for, <code>jennifer-tiny</code> is the smaller TinyGo build for embedded and minimal-container use (no <code>os/exec</code>, no network stack).",
     "methods": [
       {
@@ -369,14 +397,28 @@
       {
         "id": "debian",
         "label": "Debian / Ubuntu",
-        "lede": "Pick the .deb for your architecture from the Releases page.",
+        "lede": "Pick the <code>.deb</code> for your architecture from the <a href=\"https://github.com/jennifer-language/jennifer/releases\" target=\"_blank\" rel=\"noopener noreferrer\">Releases page</a>.",
         "code": "sudo dpkg -i jennifer_X.Y.Z_amd64.deb\njennifer version"
       },
       {
         "id": "tarball",
         "label": "Any Linux",
-        "lede": "Download, extract, run. Nothing is written outside the directory.",
+        "lede": "Download, extract, run. Nothing is written outside the directory: <a href=\"/download/linux-amd64\">x86-64</a> or <a href=\"/download/linux-arm64\">arm64</a>.",
         "code": "tar -xzf jennifer-X.Y.Z-linux-amd64.tar.gz\ncd jennifer-X.Y.Z-linux-amd64\n./jennifer version"
+      },
+      {
+        "id": "macos",
+        "label": "macOS",
+        "badge": "unsupported",
+        "lede": "There is no installer. An <strong>unsupported</strong>, best-effort build is attached to each release - the standard binary only, unsigned, so Gatekeeper quarantines it. <a href=\"/download/macos-arm64\">Apple silicon</a> or <a href=\"/download/macos-amd64\">Intel</a>.",
+        "code": "tar -xzf jennifer-X.Y.Z-darwin-arm64.tar.gz\nxattr -d com.apple.quarantine ./jennifer\n./jennifer version"
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "badge": "unsupported",
+        "lede": "Also best-effort. Each release carries a <a href=\"/download/windows-setup\">setup.exe installer</a> - it puts <code>jennifer</code> on the PATH, associates <code>.j</code>, and bundles the modules - or a <a href=\"/download/windows-zip\">portable zip</a> if you would rather touch no registry. Unsigned, so SmartScreen asks; Windows 10 or newer.",
+        "code": "# the installer, or the portable zip:\nExpand-Archive jennifer-X.Y.Z-windows-amd64.zip\n.\\jennifer.exe version"
       },
       {
         "id": "source",

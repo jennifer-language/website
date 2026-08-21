@@ -25,7 +25,7 @@ func popular(d as Deck) {
 }
 
 def decks as list of Deck init [
-    Deck{name: "@jennifer/telemetry", downloads: 4210, tags: ["net", "metrics"]},
+    Deck{name: "@jennifer/scheduler", downloads: 4210, tags: ["cron", "jobs"]},
     Deck{name: "@acme/labels", downloads: 87, tags: ["print"]},
     Deck{name: "@jennifer/ledger", downloads: 1904, tags: ["finance", "csv"]}
 ];

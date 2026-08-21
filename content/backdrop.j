@@ -67,7 +67,7 @@ func showDeck(ctx as web.Context) {
 }
 
 def catalog as map of string to Deck init {};
-$catalog["telemetry"] = Deck{name: "@jennifer/telemetry", version: "1.4.0", downloads: 4210};
+$catalog["scheduler"] = Deck{name: "@jennifer/scheduler", version: "1.4.0", downloads: 4210};
 $catalog["ledger"] = Deck{name: "@jennifer/ledger", version: "0.9.2", downloads: 1904};
 
 def logger as log.Logger init log.new("info", "logfmt");

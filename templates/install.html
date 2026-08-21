@@ -2,7 +2,7 @@
 
 <section class="pagehead">
   <div class="wrap">
-    <p class="eyebrow mono">&sect; install</p>
+    <p class="eyebrow mono">install</p>
     <h1 class="page-h1">{{ .install.title | html }}</h1>
     <p class="page-lede">{{ .install.lede | html }}</p>
   </div>
@@ -10,12 +10,18 @@
 
 <section class="section">
   <div class="wrap">
+    <a class="releases reveal" href="{{ .install.releases.href }}" target="_blank" rel="noopener noreferrer">
+      <span class="releases-label mono">{{ .install.releases.label | html }}</span>
+      <span class="releases-text">{{ .install.releases.text }}</span>
+      <span class="releases-cta mono">{{ .install.releases.cta | html }}<span class="ext" aria-hidden="true">&#8599;</span></span>
+    </a>
+
     <div class="install-grid">
       {{- range .install.methods }}
       <article class="install-card reveal" id="{{ .id }}">
         <header class="install-head">
-          <h2 class="install-label">{{ .label | html }}</h2>
-          <p class="install-lede">{{ .lede | html }}</p>
+          <h2 class="install-label">{{ .label | html }}{{ if .badge }} <span class="badge mono">{{ .badge | html }}</span>{{ end }}</h2>
+          <p class="install-lede">{{ .lede }}</p>
         </header>
         <div class="shell">
           <pre class="mono">{{ .code | html }}</pre>

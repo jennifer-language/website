@@ -56,6 +56,7 @@ src/
   server.j          routes, headers, worker pool, shutdown
   content.j         content/ -> one json.Value tree
   redirects.j       the manual's old URLs -> the docs host (301)
+  downloads.j       /download/<alias> -> the newest release's asset (302)
   render.j          tengine set assembly
   highlight.j       Jennifer syntax highlighting (vendored, see below)
 content/
@@ -91,6 +92,7 @@ Every page lives under a language base. English is the only language so far.
 | `/install`, `/showcase` | the flat URLs the site was born with - **301** to `/en/...` |
 | `/index.html` | this domain's root document - **301** to `/`, which then negotiates |
 | `/libraries/*.html`, `/modules/*.html`, `/user-guide/*.html`, `/technical/*.html`, `/design-stances.html`, ... | the manual, which used to live here - **301** to `docs.jennifer-lang.dev` |
+| `/download`, `/download/<alias>` | **302** to the newest release, or to that release's asset |
 | `/healthz` | `ok`, for a load balancer or the container health check |
 | `/sitemap.xml` | generated from the route table, one entry per language and page |
 | anything under `public/` | served by `httpd.serveDir` |
@@ -108,6 +110,17 @@ four documentation directories are also matched by prefix, so a page the manual
 grows after this snapshot moves too. Regenerate the list from the manual's own
 tree (`docs/**/*.md` -> `.html`) when it changes; `jennifer test
 src/redirects_test.j` checks the shapes and that no target points back here.
+
+**Downloads follow the releases.** Every release asset carries its version in
+the filename, so GitHub's own `/releases/latest/download/<name>` shortcut cannot
+be used - the name is not stable. `src/downloads.j` supplies the missing
+indirection: `/download/windows-setup`, `/download/linux-amd64`,
+`/download/deb-arm64` and five more resolve the newest tag from the GitHub API,
+cache it for half an hour in a file-backed `kv` store, and **302** to that
+release's asset. Bare `/download` - and every failure, from no network to a rate
+limit - lands on the releases page instead, so a download link here is never
+dead, only sometimes one click longer. `src/downloads_test.j` pins the asset
+names against what `release.yml` actually uploads.
 
 **Adding a language** is a `LANGUAGES` entry in `src/server.j` and a translated
 `content/site.json`; nothing else has to move. Internal links are written

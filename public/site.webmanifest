@@ -1,7 +1,7 @@
 {
   "name": "Jennifer programming language",
   "short_name": "Jennifer",
-  "description": "A batteries-included interpreted language in one static binary.",
+  "description": "A batteries-included interpreted programming language in one static binary.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0C100E",

@@ -1,3 +1,3 @@
-@jennifer/telemetry   4,210  net, metrics
+@jennifer/scheduler   4,210  cron, jobs
 @jennifer/ledger      1,904  finance, csv
-[{"name":"@jennifer/telemetry","downloads":4210,"tags":["net","metrics"]},{"name":"@jennifer/ledger","downloads":1904,"tags":["finance","csv"]}]
+[{"name":"@jennifer/scheduler","downloads":4210,"tags":["cron","jobs"]},{"name":"@jennifer/ledger","downloads":1904,"tags":["finance","csv"]}]

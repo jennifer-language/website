@@ -59,7 +59,11 @@
     {{- range .stats }}
     <div class="stat reveal">
       <p class="stat-value">{{ .value | html }}</p>
+      {{- if .href }}
+      <p class="stat-label mono"><a href="{{ .href }}" target="_blank" rel="noopener noreferrer">{{ .label | html }}<span class="ext" aria-hidden="true">&#8599;</span></a></p>
+      {{- else }}
       <p class="stat-label mono">{{ .label | html }}</p>
+      {{- end }}
       <p class="stat-note">{{ .note | html }}</p>
     </div>
     {{- end }}
@@ -69,7 +73,7 @@
 <section class="section" id="why">
   <div class="wrap">
     <header class="sec-head">
-      <p class="sec-index mono">&sect; 01</p>
+      <p class="sec-index mono">01</p>
       <h2 class="sec-title">{{ .why.title | html }}</h2>
       <p class="sec-lede">{{ .why.lede | html }}</p>
     </header>
@@ -88,7 +92,7 @@
 <section class="section section-rule" id="stances">
   <div class="wrap">
     <header class="sec-head">
-      <p class="sec-index mono">&sect; 02</p>
+      <p class="sec-index mono">02</p>
       <h2 class="sec-title">{{ .stances.title | html }}</h2>
       <p class="sec-lede">{{ .stances.lede | html }}</p>
     </header>
@@ -108,7 +112,7 @@
 <section class="section" id="toolchain">
   <div class="wrap">
     <header class="sec-head">
-      <p class="sec-index mono">&sect; 03</p>
+      <p class="sec-index mono">03</p>
       <h2 class="sec-title">{{ .toolchain.title | html }}</h2>
       <p class="sec-lede">{{ .toolchain.lede | html }}</p>
     </header>
@@ -128,7 +132,7 @@
 <section class="section section-rule" id="ecosystem">
   <div class="wrap">
     <header class="sec-head">
-      <p class="sec-index mono">&sect; 04</p>
+      <p class="sec-index mono">04</p>
       <h2 class="sec-title">{{ .ecosystem.title | html }}</h2>
       <p class="sec-lede">{{ .ecosystem.lede | html }}</p>
     </header>

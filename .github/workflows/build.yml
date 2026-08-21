@@ -82,6 +82,9 @@ jobs:
       - name: The documentation redirect map behaves
         run: jennifer test src/redirects_test.j
 
+      - name: The download aliases name the release workflow's assets
+        run: jennifer test src/downloads_test.j
+
       - name: content/site.json is valid JSON
         run: |
           set -eu

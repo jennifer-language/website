@@ -29,6 +29,7 @@ use lists;
 use meta;
 
 import "./content.j" as content;
+import "./downloads.j" as downloads;
 import "./redirects.j" as redirects;
 import "./render.j" as render;
 import "ansi.j" as ansi;
@@ -51,24 +52,24 @@ def const ROUTES as list of Route init [
     Route{
         path: "/",
         template: "home",
-        title: "Jennifer - batteries included, not just in name",
-        description: "Jennifer is a batteries-included interpreted language: 41 built-in " +
-            "libraries and 72 modules - over 1,800 functions, constants and types - in " +
-            "one self-contained static binary."
+        title: "Jennifer programming language - batteries included",
+        description: "Jennifer is a batteries-included interpreted programming language: " +
+            "41 built-in libraries and 72 modules - over 1,800 functions, constants and " +
+            "types - in one self-contained static binary."
     },
     Route{
         path: "/install",
         template: "install",
-        title: "Install - Jennifer",
-        description: "Install Jennifer on Arch, Debian or any Linux from a tarball, " +
-            "or build both binaries from source."
+        title: "Install - Jennifer programming language",
+        description: "Install the Jennifer programming language on Arch, Debian or any Linux " +
+            "from a tarball, or build both binaries from source."
     },
     Route{
         path: "/showcase",
         template: "showcase",
-        title: "Showcase - Jennifer",
-        description: "Ten real Jennifer programs - each one linted, run, and shown " +
-            "with the output it produced."
+        title: "Showcase - Jennifer programming language",
+        description: "Ten real programs in the Jennifer programming language - each one " +
+            "linted, run, and shown with the output it produced."
     }
 ];
 
@@ -120,7 +121,7 @@ func buildNotFound(root as string, data as json.Value) {
     def r as Route init Route{
         path: "/404",
         template: "notfound",
-        title: "Not found - Jennifer",
+        title: "Not found - Jennifer programming language",
         description: "No such page."
     };
     def local as json.Value init content.localize($data, "/" + DEFAULT_LANG);
@@ -305,6 +306,19 @@ func handle(
         return;
     }
 
+    # A download link written once should keep working after every release, so
+    # the site owns the URL and resolves the newest asset behind it. 302, not
+    # 301: where it points changes with each release.
+    if ($p == "/download" or strings.startsWith($p, "/download/")) {
+        def alias as string init "";
+        if (len($p) > 10) {
+            $alias = strings.substring($p, 10);
+        }
+        httpd.setHeader($req, "Cache-Control", "no-cache");
+        redirect($req, downloads.target($alias), 302);
+        return;
+    }
+
     # The manual was served from this domain before it moved to the docs host,
     # and the links are still out there. Answer them with a 301 rather than a
     # 404, so a reader lands on the page they asked for and a search engine
@@ -396,6 +410,10 @@ func banner(addr as string, workers as int, dev as bool) {
         ansi.dim("moved   "),
         redirects.count(),
         redirects.DOCS_HOST);
+    io.printf(
+        "  %s  %d download aliases -> the newest release\n",
+        ansi.dim("download"),
+        downloads.count());
     io.printf("  %s\n\n", ansi.dim("ctrl-c to stop"));
 }
 

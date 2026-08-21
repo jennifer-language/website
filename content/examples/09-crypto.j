@@ -13,14 +13,14 @@ use io;
 use crypto;
 use convert;
 
-def manifest as bytes init convert.bytesFromString("telemetry 1.4.0", "utf-8");
+def manifest as bytes init convert.bytesFromString("scheduler 1.4.0", "utf-8");
 
 # Ed25519: sign with the private half, verify with the public half alone.
 def keys as crypto.Keypair init crypto.signKeypair();
 def signature as bytes init crypto.sign($keys.private, $manifest);
 io.printf("signature ok      %t\n", crypto.verify($keys.public, $manifest, $signature));
 
-def tampered as bytes init convert.bytesFromString("telemetry 1.4.1", "utf-8");
+def tampered as bytes init convert.bytesFromString("scheduler 1.4.1", "utf-8");
 io.printf("tampered rejected %t\n", not crypto.verify($keys.public, $tampered, $signature));
 
 # A passphrase is low entropy, so it is stretched before it becomes a key.
