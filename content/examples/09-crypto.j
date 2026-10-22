@@ -3,8 +3,9 @@
 # pragma-jennifer-version: >=0.25.0
 
 /**
- * Real primitives, not stubs: Ed25519 signatures, AES-256-GCM sealing and
- * PBKDF2 key stretching, all from the built-in `crypto` library.
+ * Real primitives, not stubs: Ed25519 signatures, AES-256-GCM sealing, PBKDF2
+ * key stretching and ML-KEM-768 post-quantum key agreement, all from the
+ * built-in `crypto` library.
  * @module crypto
  * @author mplx <jennifer@mplx.dev>
  * @license LGPL-3.0-only
@@ -44,3 +45,16 @@ try {
 } catch (e) {
     io.printf("wrong key         %s\n", $e.message);
 }
+
+# ML-KEM-768: agree on a secret that a quantum computer cannot recover. The
+# sender encapsulates under the public key; only the private key opens it.
+def kem as crypto.Keypair init crypto.mlkemKeypair();
+def enc as crypto.Encapsulation init crypto.mlkemEncapsulate($kem.public);
+def secret as bytes init crypto.mlkemDecapsulate($kem.private, $enc.ciphertext);
+io.printf("ml-kem agreed     %t\n", crypto.hmacEqual($enc.sharedSecret, $secret));
+
+# The shared secret is key material, not a key: derive one, then seal with it.
+def info as bytes init convert.bytesFromString("deck transfer", "utf-8");
+def session as bytes init crypto.hkdf($secret, $salt, $info, 32, "sha256");
+def wire as bytes init crypto.encrypt($session, $manifest);
+io.printf("ml-kem sealed     %d-byte ciphertext + %d bytes\n", len($enc.ciphertext), len($wire));

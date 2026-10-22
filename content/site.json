@@ -5,7 +5,7 @@
     "wordmark": "jennifer",
     "wordmarkSuffix": "programming language",
     "tagline": "Batteries included. Not just in name.",
-    "description": "Jennifer is a batteries-included interpreted programming language: 41 built-in libraries and 72 distributable modules - over 1,800 functions, constants and types - in one self-contained static binary.",
+    "description": "Jennifer is a batteries-included interpreted programming language: 41 built-in libraries and 74 distributable modules - over 2,000 functions, constants and types - in one self-contained static binary.",
     "keywords": [
       "Jennifer",
       "Jennifer programming language",
@@ -21,7 +21,7 @@
       "Model Context Protocol"
     ],
     "baseUrl": "https://www.jennifer-lang.dev",
-    "version": "0.24",
+    "version": "0.25",
     "stability": "pre-1.0",
     "license": "LGPL-3.0-only",
     "author": "mplx",
@@ -53,11 +53,11 @@
   "pages": {
     "home": {
       "title": "Jennifer programming language - batteries included",
-      "description": "Jennifer is a batteries-included interpreted programming language: 41 built-in libraries and 72 modules - over 1,800 functions, constants and types - in one self-contained static binary."
+      "description": "Jennifer is a batteries-included interpreted programming language: 41 built-in libraries and 74 modules - over 2,000 functions, constants and types - in one self-contained static binary."
     },
     "install": {
       "title": "Install - Jennifer programming language",
-      "description": "Install the Jennifer programming language on Arch, Debian or any Linux from a tarball, or build both binaries from source."
+      "description": "Install the Jennifer programming language on Arch, Debian, OpenWRT or any Linux from a tarball, run it from a container image, or build both binaries from source."
     },
     "showcase": {
       "title": "Showcase - Jennifer programming language",
@@ -95,7 +95,7 @@
     "eyebrow": "an interpreted programming language.",
     "headline": "Batteries included.",
     "headlineAccent": "Not just in name.",
-    "lede": "41 built-in libraries and 72 distributable modules - over 1,800 functions, constants and types - in one self-contained static binary. The libraries and modules ship with the interpreter; there is nothing to install alongside it.",
+    "lede": "41 built-in libraries and 74 distributable modules - over 2,000 functions, constants and types - in one self-contained static binary. The libraries and modules ship with the interpreter; there is nothing to install alongside it.",
     "install": "yay -S jennifer-bin",
     "primary": {
       "label": "Read the docs",
@@ -114,22 +114,61 @@
       "href": "https://docs.jennifer-lang.dev/libraries/index.html"
     },
     {
-      "value": "72",
+      "value": "74",
       "label": "shipped modules",
       "note": "plain .j source you can read and fork",
       "href": "https://docs.jennifer-lang.dev/modules/index.html"
     },
     {
-      "value": "1,800+",
+      "value": "2,000+",
       "label": "functions, constants, types",
       "note": "documented, one cheatsheet"
     },
     {
       "value": "1",
       "label": "static binary",
-      "note": "~23 MB, or ~10 MB embeddable"
+      "note": "~17 MB, or ~5 MB embeddable"
     }
   ],
+  "release": {
+    "eyebrow": "jennifer 0.25.0",
+    "title": "New in 0.25",
+    "lede": "Less copying, a linter that knows every signature, post-quantum key agreement, a hardened HTTP engine - and binaries a third smaller.",
+    "href": "https://github.com/jennifer-language/jennifer/blob/main/docs/milestones.md",
+    "hrefLabel": "Everything that shipped, milestone by milestone",
+    "items": [
+      {
+        "n": "01",
+        "title": "Value semantics, less copying",
+        "body": "A parameter the function never writes is borrowed instead of copied, and integer and boolean updates happen in place - the same semantics, a fraction of the work. <code>[] =</code> now appends through any path: <code>$box.items[] = $v</code>."
+      },
+      {
+        "n": "02",
+        "title": "A linter that reads signatures",
+        "body": "<code>jennifer lint</code> checks every call against the signature it targets - library builtins and other modules' exports alike: arity, argument and binding types, unknown members and unknown libraries, before anything runs."
+      },
+      {
+        "n": "03",
+        "title": "Post-quantum key agreement",
+        "body": "ML-KEM-768 (NIST FIPS 203) in <code>crypto</code>: <code>mlkemKeypair</code>, <code>mlkemEncapsulate</code>, <code>mlkemDecapsulate</code>. Run the shared secret through <code>hkdf</code> and seal with AES-256-GCM."
+      },
+      {
+        "n": "04",
+        "title": "A hardened httpd",
+        "body": "An audit of the HTTP engine: header caps, bounded workers, the body read before a slot is taken, dotfiles and <code>..</code> paths refused, private Unix-socket binds, a write timeout per server. <code>html.escape</code> now escapes quotes."
+      },
+      {
+        "n": "05",
+        "title": "New modules and calls",
+        "body": "<code>webapi</code> for described JSON APIs and <code>mactelnet</code>; <code>fs.watch</code>, symlink calls and an atomic <code>fs.writeNew</code>; a timed terminal read; 12-hour <code>%I</code> / <code>%p</code> time formats; linear list building in <code>json</code>, <code>toml</code> and <code>yaml</code>."
+      },
+      {
+        "n": "06",
+        "title": "Smaller, and in more places",
+        "body": "About 17 MB for the full binary and 5 MB for the TinyGo build, down from 23 and 10. OpenWRT <code>.ipk</code> packages for x86-64 and aarch64, and a <code>:dev</code> container image that tracks main."
+      }
+    ]
+  },
   "why": {
     "title": "All included",
     "lede": "Everything below ships in the binary. For anything outside it, there is jvc and the deck registry."
@@ -163,7 +202,7 @@
     {
       "n": "06",
       "title": "One binary",
-      "body": "Copy it and run. The interpreter and every built-in library are statically linked; the modules ride along as readable <code>.j</code> files with no compile step. A TinyGo build drops to ~10 MB for embedded and minimal-container use."
+      "body": "Copy it and run. The interpreter and every built-in library are statically linked; the modules ride along as readable <code>.j</code> files with no compile step. A TinyGo build drops to ~5 MB for embedded and minimal-container use."
     }
   ],
   "toolchain": {
@@ -184,7 +223,7 @@
       },
       {
         "cmd": "jennifer lint src/",
-        "text": "compile-legal but suspect patterns"
+        "text": "suspect patterns, and every call checked against its signature"
       },
       {
         "cmd": "jennifer test app.j",
@@ -383,7 +422,7 @@
         "title": "Editor support",
         "host": "editors/",
         "href": "https://github.com/jennifer-language/jennifer/tree/main/editors",
-        "text": "A drop-in Vim / Neovim plugin, a TextMate grammar for VS Code, Sublime and Zed, and a highlight.js definition for static sites.",
+        "text": "A drop-in Vim / Neovim plugin, a VS Code extension, a Sublime Text syntax, a TextMate grammar for Zed, and a highlight.js definition for static sites.",
         "external": true
       },
       {
@@ -402,7 +441,7 @@
     "releases": {
       "label": "Every build, every release",
       "href": "https://github.com/jennifer-language/jennifer/releases",
-      "text": "Archives, <code>.deb</code> packages and a checksum for each of them are attached to the release itself - along with the unsupported macOS and Windows builds. Every download link on this page points at the newest one.",
+      "text": "Archives, <code>.deb</code> and OpenWRT <code>.ipk</code> packages and a checksum for each of them are attached to the release itself - along with the unsupported macOS and Windows builds. Every download link on this page points at the newest one.",
       "cta": "Releases on GitHub"
     },
     "note": "Both binaries install side by side: <code>jennifer</code> is the default you reach for, <code>jennifer-tiny</code> is the smaller TinyGo build for embedded and minimal-container use (no <code>os/exec</code>, no network stack).",
@@ -424,6 +463,18 @@
         "label": "Any Linux",
         "lede": "Download, extract, run. Nothing is written outside the directory: <a href=\"/download/linux-amd64\">x86-64</a> or <a href=\"/download/linux-arm64\">arm64</a>.",
         "code": "tar -xzf jennifer-X.Y.Z-linux-amd64.tar.gz\ncd jennifer-X.Y.Z-linux-amd64\n./jennifer version"
+      },
+      {
+        "id": "container",
+        "label": "Container",
+        "lede": "Multi-arch images on GHCR with both binaries and the modules. <code>:latest</code> is Debian-slim; <code>:static</code> is distroless, with no shell to run external programs from.",
+        "code": "docker run --rm -v \"$PWD:/work\" \\\n  ghcr.io/jennifer-language/jennifer run app.j\n\n# the REPL is the default command:\ndocker run --rm -it ghcr.io/jennifer-language/jennifer"
+      },
+      {
+        "id": "openwrt",
+        "label": "OpenWRT",
+        "lede": "The static <code>jennifer</code> as an <code>.ipk</code>: <a href=\"/download/openwrt-x86_64\">x86-64</a> or <a href=\"/download/openwrt-aarch64\">aarch64</a>. It needs about 15 MB of storage and 64 MB of RAM or more, so pick a roomy device or extroot.",
+        "code": "opkg install ./jennifer_X.Y.Z_x86_64.ipk\n\n# any aarch64 subtarget:\nopkg install --force-architecture \\\n  ./jennifer_X.Y.Z_aarch64_generic.ipk"
       },
       {
         "id": "macos",

@@ -129,8 +129,8 @@ do. `--dev` sends `no-store` instead, so an edit shows up on reload.
 the filename, so GitHub's own `/releases/latest/download/<name>` shortcut cannot
 be used - the name is not stable. `src/downloads.j` supplies the missing
 indirection: `/download/windows-setup`, `/download/linux-amd64`,
-`/download/deb-arm64` and five more resolve the newest tag from the GitHub API,
-cache it for half an hour in a `kv` store the server opens and every worker
+`/download/deb-arm64`, `/download/openwrt-aarch64` and seven more resolve the
+newest tag from the GitHub API, cache it for half an hour in a `kv` store the server opens and every worker
 shares, and **302** to that
 release's asset. Bare `/download` - and every failure, from no network to a rate
 limit - lands on the releases page instead, so a download link here is never

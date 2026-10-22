@@ -14,7 +14,8 @@
  *
  * Each call is made with a deliberately wrong first argument: a missing
  * function raises "unknown function", a present one raises a type error, and
- * only the first is fatal here.
+ * only the first is fatal here. That wrong argument is exactly what `lint`'s
+ * argument-type check (L110) exists to flag, so those two lines opt out of it.
  * @module enginecheck
  * @author mplx <jennifer@mplx.dev>
  * @license LGPL-3.0-only
@@ -31,9 +32,9 @@ def missing as list of string init [];
 for (def name in REQUIRED) {
     try {
         if ($name == "etag") {
-            httpd.etag(0, "probe");
+            httpd.etag(0, "probe"); # lint-disable: L110
         } else {
-            httpd.serveDirEtag(0, "probe");
+            httpd.serveDirEtag(0, "probe"); # lint-disable: L110
         }
     } catch (e) {
         if (strings.contains($e.message, "unknown function")) {

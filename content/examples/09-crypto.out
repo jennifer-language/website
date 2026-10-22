@@ -2,3 +2,5 @@ signature ok      true
 tampered rejected true
 sealed 43 bytes -> opened "scheduler 1.4.0"
 wrong key         crypto.decrypt: authentication failed (wrong key or tampered ciphertext)
+ml-kem agreed     true
+ml-kem sealed     1088-byte ciphertext + 43 bytes

@@ -64,6 +64,8 @@ def const ASSETS as map of string to Rule init {
     "linux-arm64": Rule{needle: "linux-arm64", suffix: ".tar.gz"},
     "deb-amd64": Rule{needle: "_amd64", suffix: ".deb"},
     "deb-arm64": Rule{needle: "_arm64", suffix: ".deb"},
+    "openwrt-x86_64": Rule{needle: "_x86_64", suffix: ".ipk"},
+    "openwrt-aarch64": Rule{needle: "_aarch64", suffix: ".ipk"},
     "manual": Rule{needle: "manual", suffix: ".pdf"}
 };
 
