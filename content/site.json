@@ -59,6 +59,10 @@
       "title": "Install - Jennifer programming language",
       "description": "Install the Jennifer programming language on Arch, Debian, OpenWRT or any Linux from a tarball, run it from a container image, or build both binaries from source."
     },
+    "projects": {
+      "title": "Featured projects - Jennifer programming language",
+      "description": "Real tools written in the Jennifer programming language, starting with Grimoire: a documentation site and a printable PDF from a directory of Markdown."
+    },
     "showcase": {
       "title": "Showcase - Jennifer programming language",
       "description": "Ten real programs in the Jennifer programming language - each one linted, run, and shown with the output it produced."
@@ -68,6 +72,11 @@
       "description": "No such page."
     }
   },
+  "follow": {
+    "label": "Follow",
+    "title": "Follow jennifer-language on GitHub",
+    "href": "https://github.com/jennifer-language"
+  },
   "nav": [
     {
       "label": "Why Jennifer",
@@ -76,6 +85,10 @@
     {
       "label": "Showcase",
       "href": "/showcase"
+    },
+    {
+      "label": "Projects",
+      "href": "/projects"
     },
     {
       "label": "Install",
@@ -381,6 +394,44 @@
       "run": "jennifer run 07-sql.j"
     }
   ],
+  "projects": {
+    "title": "Featured projects",
+    "lede": "Tools written in Jennifer and used for real work. Each one is plain .j source you can read, run and fork.",
+    "items": [
+      {
+        "id": "grimoire",
+        "title": "Grimoire",
+        "host": "grimoire.jennifer-lang.dev",
+        "tagline": "Build a documentation site - and a printable PDF - from a directory of Markdown.",
+        "body": "What mdBook and MkDocs do, written in Jennifer. Point it at a directory of Markdown: a <code>SUMMARY.md</code> becomes the outline, or the directory tree does. The result is a self-contained static site - themed, searchable, with a dark mode - that works from a web root, a subdirectory or straight off the disk. Jennifer's own documentation is built with it.",
+        "facts": [
+          "Ten themes, each with a light and a dark palette",
+          "Full-text search that works over file://",
+          "A printable PDF of the whole book",
+          "Interface words in English and ten more languages"
+        ],
+        "image": "/img/projects/grimoire.png",
+        "imageAlt": "A Grimoire page in the default theme, in light and dark mode side by side",
+        "code": "grimoire init my-book\ngrimoire build --pdf\ngrimoire serve",
+        "links": [
+          {
+            "label": "Website",
+            "href": "https://grimoire.jennifer-lang.dev"
+          },
+          {
+            "label": "Source",
+            "href": "https://github.com/jennifer-language/grimoire"
+          }
+        ]
+      }
+    ],
+    "submit": {
+      "title": "Built something in Jennifer?",
+      "text": "A tool people use, written in the language - tell us about it and it may be featured here.",
+      "label": "Open an issue",
+      "href": "https://github.com/jennifer-language/website/issues"
+    }
+  },
   "ecosystem": {
     "title": "The ecosystem",
     "lede": "The documentation, the source and releases, the deck registry and the tooling around the interpreter - each on its own site.",
@@ -402,19 +453,42 @@
         "external": true
       },
       {
-        "kind": "grimoire",
-        "title": "Grimoire",
-        "host": "grimoire.jennifer-lang.dev",
-        "href": "https://grimoire.jennifer-lang.dev",
-        "text": "Build a documentation site - and a printable PDF - from a directory of Markdown. What mdBook and MkDocs do, written in Jennifer.",
+        "kind": "decks",
+        "title": "Deck registry",
+        "host": "registry.jennifer-lang.dev",
+        "href": "https://registry.jennifer-lang.dev",
+        "text": "Packages are decks and the manifest is deck.toml. The registry indexes decks rather than hosting them - the code stays in its own repository.",
         "external": true
       },
       {
-        "kind": "decks",
-        "title": "Decks & jvc",
-        "host": "registry.jennifer-lang.dev",
-        "href": "https://registry.jennifer-lang.dev",
-        "text": "The deck registry and jvc, the deck manager. Packages are decks, the manifest is deck.toml, and the registry indexes rather than hosts.",
+        "kind": "jvc",
+        "title": "jvc",
+        "host": "jvc.jennifer-lang.dev",
+        "href": "https://jvc.jennifer-lang.dev",
+        "text": "The jennifer vendor console, written in Jennifer. It resolves deck.toml against the registry, vendors the result, pins it in camcorder.lock and publishes your own decks.",
+        "external": true
+      },
+      {
+        "kind": "community",
+        "title": "Deckyard",
+        "host": "github.com/deckyard",
+        "href": "https://github.com/deckyard",
+        "text": "Community decks, run independently of the Jennifer project: RouterOS and Steam clients, spreadsheets, GPX and GeoJSON, MP3 tags, bioinformatics and more.",
+        "external": true
+      },
+      {
+        "kind": "projects",
+        "title": "Featured projects",
+        "host": "built with jennifer",
+        "href": "/projects",
+        "text": "Real tools written in the language, starting with Grimoire: a documentation site and a printable PDF from a directory of Markdown."
+      },
+      {
+        "kind": "demos",
+        "title": "Demos",
+        "host": "github.com/jennifer-language",
+        "href": "https://github.com/orgs/jennifer-language/repositories?q=demo-",
+        "text": "Larger programs in the language: micrograd's reverse-mode autodiff, a char-level GPT trained on names, and jsnake, a multiplayer console snake over UDP and TCP.",
         "external": true
       },
       {
@@ -578,8 +652,8 @@
             "href": "https://registry.jennifer-lang.dev"
           },
           {
-            "label": "Grimoire",
-            "href": "https://grimoire.jennifer-lang.dev"
+            "label": "jvc",
+            "href": "https://github.com/jennifer-language/jvc"
           },
           {
             "label": "Editor support",

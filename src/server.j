@@ -54,7 +54,8 @@ export def struct Route {
 def const ROUTES as list of Route init [
     Route{path: "/", template: "home", page: "home"},
     Route{path: "/install", template: "install", page: "install"},
-    Route{path: "/showcase", template: "showcase", page: "showcase"}
+    Route{path: "/showcase", template: "showcase", page: "showcase"},
+    Route{path: "/projects", template: "projects", page: "projects"}
 ];
 
 # Every page lives under a language base. English is the only one so far; a

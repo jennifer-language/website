@@ -1,0 +1,55 @@
+{{ define "main" }}
+
+<section class="pagehead">
+  <div class="wrap">
+    <p class="eyebrow mono">projects</p>
+    <h1 class="page-h1">{{ .projects.title | html }}</h1>
+    <p class="page-lede">{{ .projects.lede | html }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <ol class="projects">
+      {{- range .projects.items }}
+      <li class="project reveal" id="{{ .id }}">
+        <figure class="project-shot">
+          <img src="{{ .image }}" alt="{{ .imageAlt | html }}" width="1288" height="400" decoding="async">
+        </figure>
+        <div class="project-in">
+          <div class="project-copy">
+            <p class="project-host mono">{{ .host | html }}</p>
+            <h2 class="project-title">{{ .title | html }}</h2>
+            <p class="project-tagline">{{ .tagline | html }}</p>
+            <p class="project-body">{{ .body }}</p>
+            <p class="project-links mono">
+              {{- range .links }}
+              <a href="{{ .href }}" target="_blank" rel="noopener noreferrer">{{ .label | html }} <span class="ext" aria-hidden="true">&#8599;</span></a>
+              {{- end }}
+            </p>
+          </div>
+          <div class="project-side">
+            <ul class="project-facts">
+              {{- range .facts }}
+              <li>{{ . | html }}</li>
+              {{- end }}
+            </ul>
+            <div class="shell">
+              <pre class="mono">{{ .code | html }}</pre>
+              <button class="copy mono" type="button" data-copy="{{ .code | html }}">copy</button>
+            </div>
+          </div>
+        </div>
+      </li>
+      {{- end }}
+    </ol>
+
+    <div class="notice reveal">
+      <h2 class="notice-title">{{ .projects.submit.title | html }}</h2>
+      <p class="notice-text">{{ .projects.submit.text | html }}</p>
+      <p class="notice-more mono"><a href="{{ .projects.submit.href }}" target="_blank" rel="noopener noreferrer">{{ .projects.submit.label | html }} <span class="ext" aria-hidden="true">&#8599;</span></a></p>
+    </div>
+  </div>
+</section>
+
+{{ end }}

@@ -3,7 +3,7 @@
 #
 # Check the site with the interpreter it ships with, then publish the image.
 #
-# The checks run inside `ghcr.io/jennifer-language/jennifer:dev`, so CI uses the
+# The checks run inside `ghcr.io/jennifer-language/jennifer:0.25`, so CI uses the
 # same interpreter the container will, and nothing has to be installed on the
 # runner. The published image is `ghcr.io/<owner>/<repo>`, which follows the
 # repository wherever it is named.
@@ -34,7 +34,7 @@ jobs:
     name: lint, format, transcripts
     runs-on: ubuntu-latest
     container:
-      image: ghcr.io/jennifer-language/jennifer:dev
+      image: ghcr.io/jennifer-language/jennifer:0.25
       # root so actions/checkout can write the workspace; the image itself runs
       # as an unprivileged user. The credentials are only needed if the language
       # image is private - they are harmless when it is public.

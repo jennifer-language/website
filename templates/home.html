@@ -160,7 +160,7 @@
       {{- range .ecosystem.items }}
       <a class="eco-card reveal" href="{{ .href }}"{{ if .external }} target="_blank" rel="noopener noreferrer"{{ end }}>
         <span class="eco-host mono">{{ .host | html }}</span>
-        <h3 class="eco-title">{{ .title | html }} <span class="ext" aria-hidden="true">&#8599;</span></h3>
+        <h3 class="eco-title">{{ .title | html }}{{ if .external }} <span class="ext" aria-hidden="true">&#8599;</span>{{ end }}</h3>
         <p class="eco-text">{{ .text | html }}</p>
       </a>
       {{- end }}
