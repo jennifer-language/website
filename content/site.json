@@ -61,7 +61,7 @@
     },
     "projects": {
       "title": "Featured projects - Jennifer programming language",
-      "description": "Real tools written in the Jennifer programming language: Grimoire, a documentation site, a printable PDF and an EPUB from Markdown, and jsnake, multiplayer snake for the Linux console."
+      "description": "Real tools written in the Jennifer programming language: Grimoire, a documentation site, a printable PDF and an EPUB from Markdown; jsnake, multiplayer snake for the Linux console; and Cantrip, Markdown into slide decks."
     },
     "showcase": {
       "title": "Showcase - Jennifer programming language",
@@ -447,6 +447,34 @@
             "href": "https://github.com/jennifer-language/demo-jsnake"
           }
         ]
+      },
+      {
+        "id": "cantrip",
+        "title": "Cantrip",
+        "host": "jennifer-language.github.io/cantrip",
+        "tagline": "Turn a Markdown file into a self-contained HTML slideshow - and a PDF.",
+        "body": "The input is ordinary Markdown: slides separated by a line of three dashes, front matter at the top, speaker notes in HTML comments - so a deck still reads as a document and diffs like prose. The slideshow is one file with nothing fetched at view time, so it works on a conference laptop with no connection. The PDF is one page per slide at the deck's own ratio, and stays white for a legible handout whatever the theme.",
+        "facts": [
+          "24 themes, including all of Grimoire's, light and dark",
+          "Keyboard navigation, an overview and presenter notes",
+          "Three ratios and four slide transitions",
+          "No network, exec or sql - it runs on jennifer-tiny too"
+        ],
+        "image": "/img/projects/cantrip.png",
+        "imageWidth": 1288,
+        "imageHeight": 362,
+        "imageAlt": "Two slides from Cantrip's example deck: one in the light plain theme, one in the dark midnight theme",
+        "code": "jvc app install \\\n  https://github.com/jennifer-language/cantrip\ncantrip build talk.md",
+        "links": [
+          {
+            "label": "Documentation",
+            "href": "https://jennifer-language.github.io/cantrip/"
+          },
+          {
+            "label": "Source",
+            "href": "https://github.com/jennifer-language/cantrip"
+          }
+        ]
       }
     ],
     "submit": {
@@ -505,7 +533,7 @@
         "title": "Featured projects",
         "host": "built with jennifer",
         "href": "/projects",
-        "text": "Real programs written in the language: Grimoire turns a directory of Markdown into a documentation site, a PDF and an EPUB, and jsnake is multiplayer snake for the console."
+        "text": "Real programs written in the language: Grimoire for documentation sites, PDFs and EPUBs, Cantrip for slide decks, and jsnake, multiplayer snake for the console."
       },
       {
         "kind": "demos",
