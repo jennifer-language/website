@@ -1712,6 +1712,29 @@ button {
   height: auto;
 }
 
+/* A terminal program's shot is its own text capture, not a picture of one.
+   The type shrinks with the viewport so all 80 columns fit a phone.
+   It is set in the system monospace, not the site's: our Spline Sans Mono is
+   a Latin subset with no box drawing, and a frame whose rules come from one
+   fallback font and its letters from another no longer lines up. */
+.project-screen {
+  background: var(--terminal-bg);
+  padding: clamp(1rem, 3vw, 2rem) clamp(0.75rem, 3vw, 2rem);
+  overflow-x: auto;
+}
+
+.project-screen pre {
+  width: max-content;
+  margin-inline: auto;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Cascadia Mono",
+    "DejaVu Sans Mono", "Noto Sans Mono", "Liberation Mono", monospace;
+  font-size: clamp(0.42rem, 1.45vw, 0.82rem);
+  /* no taller than a box-drawing rule, or the frame's sides break into dashes */
+  line-height: 1.12;
+  color: var(--paper);
+  white-space: pre;
+}
+
 .project-in {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);

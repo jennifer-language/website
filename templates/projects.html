@@ -13,9 +13,15 @@
     <ol class="projects">
       {{- range .projects.items }}
       <li class="project reveal" id="{{ .id }}">
+        {{- if .image }}
         <figure class="project-shot">
-          <img src="{{ .image }}" alt="{{ .imageAlt | html }}" width="1288" height="400" decoding="async">
+          <img src="{{ .image }}" alt="{{ .imageAlt | html }}" width="{{ .imageWidth }}" height="{{ .imageHeight }}" decoding="async">
         </figure>
+        {{- else }}
+        <figure class="project-shot project-screen">
+          <pre class="mono" role="img" aria-label="{{ .screenAlt | html }}">{{ .screen | html }}</pre>
+        </figure>
+        {{- end }}
         <div class="project-in">
           <div class="project-copy">
             <p class="project-host mono">{{ .host | html }}</p>

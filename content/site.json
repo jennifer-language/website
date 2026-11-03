@@ -61,7 +61,7 @@
     },
     "projects": {
       "title": "Featured projects - Jennifer programming language",
-      "description": "Real tools written in the Jennifer programming language, starting with Grimoire: a documentation site and a printable PDF from a directory of Markdown."
+      "description": "Real tools written in the Jennifer programming language: Grimoire, a documentation site, a printable PDF and an EPUB from Markdown, and jsnake, multiplayer snake for the Linux console."
     },
     "showcase": {
       "title": "Showcase - Jennifer programming language",
@@ -402,15 +402,17 @@
         "id": "grimoire",
         "title": "Grimoire",
         "host": "grimoire.jennifer-lang.dev",
-        "tagline": "Build a documentation site - and a printable PDF - from a directory of Markdown.",
+        "tagline": "Build a documentation site - and a printable PDF or an EPUB - from a directory of Markdown.",
         "body": "What mdBook and MkDocs do, written in Jennifer. Point it at a directory of Markdown: a <code>SUMMARY.md</code> becomes the outline, or the directory tree does. The result is a self-contained static site - themed, searchable, with a dark mode - that works from a web root, a subdirectory or straight off the disk. Jennifer's own documentation is built with it.",
         "facts": [
           "Ten themes, each with a light and a dark palette",
           "Full-text search that works over file://",
-          "A printable PDF of the whole book",
+          "A printable PDF and an EPUB of the whole book",
           "Interface words in English and ten more languages"
         ],
         "image": "/img/projects/grimoire.png",
+        "imageWidth": 1288,
+        "imageHeight": 400,
         "imageAlt": "A Grimoire page in the default theme, in light and dark mode side by side",
         "code": "grimoire init my-book\ngrimoire build --pdf\ngrimoire serve",
         "links": [
@@ -421,6 +423,28 @@
           {
             "label": "Source",
             "href": "https://github.com/jennifer-language/grimoire"
+          }
+        ]
+      },
+      {
+        "id": "jsnake",
+        "title": "jsnake",
+        "host": "github.com/jennifer-language/demo-jsnake",
+        "tagline": "Multiplayer snake for the Linux console - over TCP or UDP, with nobody typing an address.",
+        "body": "Players find each other by UDP broadcast; the game itself runs over either TCP or UDP, and empty seats fill with computer players at four levels, from <code>easy</code> to <code>expert</code>. The field sizes itself to the smallest terminal at the table, the host changes the settings on a title screen while players arrive, and Escape is the only key besides the arrows.",
+        "facts": [
+          "Up to eight players, on one network",
+          "Computer opponents at four skill levels",
+          "Candy, vegetables, a toadstool and a ghost spell",
+          "A plain-text protocol - every decoder is total"
+        ],
+        "screen": "jsnake  tick 122    5 player(s)  hosting udp:47475  public\n┌──────────────────────────────────────────────────────────────────────────────┐\n│         * **                                  @                              │\n│        %%%%* * * *                                                           │\n│        %%%%                                                                  │\n│     V  %%        * *                                                         │\n│        %%%                                                                   │\n│        % %%        *                                                         │\n│        %            *                                                        │\n│        @                                      C         OOOOOO               │\n│                                                @        O    O         *     │\n│                                                +++      O    @      @XX      │\n│                                                  +      OOO           X      │\n│                                              +   +                    XX     │\n│         !                                    +++ ++                    XXXXXX│\n│                                                ++++ *                        │\n└──────────────────────────────────────────────────────────────────────────────┘\n> O ada              50  len  14  ♥2  alive\n  X cpu1-normal      40  len  12  ♥2  alive\n *# cpu2-normal      90  len   4  ♥2  alive\n  % cpu3-normal      70  len  18  ♥3  alive\n  + cpu4-normal      60  len  16  ♥3  alive\narrows / wasd steer    esc  menu    ^C  quit\n* food  C candy +3  V veg -3  ! toadstool!  G ghost",
+        "screenAlt": "A real capture: five players on an 80x24 terminal, ada against four normal bots",
+        "code": "jvc app install \\\n  https://github.com/jennifer-language/demo-jsnake\njsnake solo\njsnake host --bots 3",
+        "links": [
+          {
+            "label": "Source",
+            "href": "https://github.com/jennifer-language/demo-jsnake"
           }
         ]
       }
@@ -481,7 +505,7 @@
         "title": "Featured projects",
         "host": "built with jennifer",
         "href": "/projects",
-        "text": "Real tools written in the language, starting with Grimoire: a documentation site and a printable PDF from a directory of Markdown."
+        "text": "Real programs written in the language: Grimoire turns a directory of Markdown into a documentation site, a PDF and an EPUB, and jsnake is multiplayer snake for the console."
       },
       {
         "kind": "demos",
