@@ -163,7 +163,7 @@
       {
         "n": "03",
         "title": "Post-quantum key agreement",
-        "body": "ML-KEM-768 (NIST FIPS 203) in <code>crypto</code>: <code>mlkemKeypair</code>, <code>mlkemEncapsulate</code>, <code>mlkemDecapsulate</code>. Run the shared secret through <code>hkdf</code> and seal with AES-256-GCM."
+        "body": "ML-KEM-768 (NIST FIPS 203) in <code>crypto</code>: <code>keypair</code>, <code>encapsulate</code> and <code>decapsulate</code> with <code>\"mlkem768\"</code>. Run the shared secret through <code>hkdf</code> and seal with AES-256-GCM."
       },
       {
         "n": "04",

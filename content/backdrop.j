@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: LGPL-3.0-only
 # SPDX-FileCopyrightText: Copyright (C) 2026 mplx <jennifer@mplx.dev>
-# pragma-jennifer-version: >=0.25.0
+# pragma-jennifer-version: >=0.26.0
 
 /**
  * The program behind the page.
@@ -70,7 +70,7 @@ def catalog as map of string to Deck init {};
 $catalog["scheduler"] = Deck{name: "@jennifer/scheduler", version: "1.4.0", downloads: 4210};
 $catalog["ledger"] = Deck{name: "@jennifer/ledger", version: "0.9.2", downloads: 1904};
 
-def logger as log.Logger init log.new("info", "logfmt");
+def logger as log.Logger init log.new("logfmt", "info");
 def fields as map of string to string init {"registry": REGISTRY};
 log.info($logger, "catalog loaded", $fields);
 

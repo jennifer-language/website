@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: LGPL-3.0-only
 # SPDX-FileCopyrightText: Copyright (C) 2026 mplx <jennifer@mplx.dev>
-# pragma-jennifer-version: >=0.25.0
+# pragma-jennifer-version: >=0.26.0
 
 /**
  * Real primitives, not stubs: Ed25519 signatures, AES-256-GCM sealing, PBKDF2
@@ -12,35 +12,47 @@
  */
 use io;
 use crypto;
+use binary;
+use hash;
 use convert;
 
-def manifest as bytes init convert.bytesFromString("scheduler 1.4.0", "utf-8");
+def manifest as bytes init convert.bytesFromString("utf-8", "scheduler 1.4.0");
 
 # Ed25519: sign with the private half, verify with the public half alone.
-def keys as crypto.Keypair init crypto.signKeypair();
-def signature as bytes init crypto.sign($keys.private, $manifest);
-io.printf("signature ok      %t\n", crypto.verify($keys.public, $manifest, $signature));
+def keys as crypto.Keypair init crypto.keypair("ed25519");
+def signature as bytes init crypto.sign("ed25519", $manifest, $keys.private);
+io.printf("signature ok      %t\n", crypto.verify("ed25519", $manifest, $signature, $keys.public));
 
-def tampered as bytes init convert.bytesFromString("scheduler 1.4.1", "utf-8");
-io.printf("tampered rejected %t\n", not crypto.verify($keys.public, $tampered, $signature));
+def tampered as bytes init convert.bytesFromString("utf-8", "scheduler 1.4.1");
+def forged as bool init crypto.verify("ed25519", $tampered, $signature, $keys.public);
+io.printf("tampered rejected %t\n", not $forged);
 
 # A passphrase is low entropy, so it is stretched before it becomes a key.
 def salt as bytes init crypto.randBytes(16);
-def phrase as bytes init convert.bytesFromString("correct horse battery staple", "utf-8");
-def key as bytes init crypto.pbkdf2($phrase, $salt, 200000, 32, "sha256");
+def phrase as bytes init convert.bytesFromString("utf-8", "correct horse battery staple");
+def key as bytes init crypto.pbkdf2("sha256", $phrase, $salt, 200000, 32);
 
-# AES-256-GCM. The nonce is generated and prepended for you - one less thing
-# to get catastrophically wrong.
-def sealed as bytes init crypto.encrypt($key, $manifest);
-def opened as bytes init crypto.decrypt($key, $sealed);
+# AES-256-GCM. A fresh random nonce per message, never reused under one key,
+# travels in the clear in front of the box. No additional data here.
+def noAad as bytes;
+def nonce as bytes init crypto.randBytes(12);
+def sealed as bytes init binary.concat(
+    $nonce,
+    crypto.encrypt("aes-gcm", $manifest, $key, $nonce, $noAad));
+def opened as bytes init crypto.decrypt("aes-gcm", $sealed[12..], $key, $sealed[0..12], $noAad);
 io.printf(
     "sealed %d bytes -> opened \"%s\"\n",
     len($sealed),
-    convert.stringFromBytes($opened, "utf-8"));
+    convert.stringFromBytes("utf-8", $opened));
 
 # Opening with the wrong key is an authentication failure, not garbage.
 try {
-    def wrong as bytes init crypto.decrypt(crypto.randBytes(32), $sealed);
+    def wrong as bytes init crypto.decrypt(
+        "aes-gcm",
+        $sealed[12..],
+        crypto.randBytes(32),
+        $nonce,
+        $noAad);
     io.printf("unreachable\n");
 } catch (e) {
     io.printf("wrong key         %s\n", $e.message);
@@ -48,13 +60,16 @@ try {
 
 # ML-KEM-768: agree on a secret that a quantum computer cannot recover. The
 # sender encapsulates under the public key; only the private key opens it.
-def kem as crypto.Keypair init crypto.mlkemKeypair();
-def enc as crypto.Encapsulation init crypto.mlkemEncapsulate($kem.public);
-def secret as bytes init crypto.mlkemDecapsulate($kem.private, $enc.ciphertext);
-io.printf("ml-kem agreed     %t\n", crypto.hmacEqual($enc.sharedSecret, $secret));
+def kem as crypto.Keypair init crypto.keypair("mlkem768");
+def enc as crypto.Encapsulation init crypto.encapsulate("mlkem768", $kem.public);
+def secret as bytes init crypto.decapsulate("mlkem768", $enc.ciphertext, $kem.private);
+io.printf("ml-kem agreed     %t\n", hash.equal($enc.sharedSecret, $secret));
 
 # The shared secret is key material, not a key: derive one, then seal with it.
-def info as bytes init convert.bytesFromString("deck transfer", "utf-8");
-def session as bytes init crypto.hkdf($secret, $salt, $info, 32, "sha256");
-def wire as bytes init crypto.encrypt($session, $manifest);
+def info as bytes init convert.bytesFromString("utf-8", "deck transfer");
+def session as bytes init crypto.hkdf("sha256", $secret, $salt, $info, 32);
+def wireNonce as bytes init crypto.randBytes(12);
+def wire as bytes init binary.concat(
+    $wireNonce,
+    crypto.encrypt("aes-gcm", $manifest, $session, $wireNonce, $noAad));
 io.printf("ml-kem sealed     %d-byte ciphertext + %d bytes\n", len($enc.ciphertext), len($wire));

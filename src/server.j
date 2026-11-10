@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: LGPL-3.0-only
 # SPDX-FileCopyrightText: Copyright (C) 2026 mplx <jennifer@mplx.dev>
-# pragma-jennifer-version: >=0.25.0
+# pragma-jennifer-version: >=0.26.0
 
 /**
  * The website, served by Jennifer's own `httpd` engine.
@@ -103,9 +103,9 @@ func assetTag(root as string) {
         }
     }
     def sum as bytes init hash.compute(
-        convert.bytesFromString(strings.join($parts, "\n"), "utf-8"),
-        "sha256");
-    return strings.substring(encoding.toText($sum, "hex"), 0, 10);
+        "sha256",
+        convert.bytesFromString("utf-8", strings.join($parts, "\n")));
+    return strings.substring(encoding.toText("hex", $sum), 0, 10);
 }
 
 # --- validators -------------------------------------------------------------
@@ -117,12 +117,12 @@ func assetTag(root as string) {
 # what a tag is made of is still the application's choice, and for a page held
 # in memory a hash of the page is the honest one.
 func tagOf(b as bytes) {
-    def sum as bytes init hash.compute($b, "sha256");
-    return strings.substring(encoding.toText($sum, "hex"), 0, 16);
+    def sum as bytes init hash.compute("sha256", $b);
+    return strings.substring(encoding.toText("hex", $sum), 0, 16);
 }
 
 func tagOfText(s as string) {
-    return tagOf(convert.bytesFromString($s, "utf-8"));
+    return tagOf(convert.bytesFromString("utf-8", $s));
 }
 
 # The pages are rendered once and held in memory, so their tags are too.
