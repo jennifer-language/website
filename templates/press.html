@@ -1,0 +1,167 @@
+{{ define "main" }}
+
+<section class="pagehead">
+  <div class="wrap">
+    <p class="eyebrow mono">press</p>
+    <h1 class="page-h1">{{ .press.title | html }}</h1>
+    <p class="page-lede">{{ .press.lede | html }}</p>
+    <p class="press-jump mono">
+      <a href="#about">About</a>
+      <a href="#facts">Facts</a>
+      <a href="#logos">Logos</a>
+      <a href="#colours">Colours and type</a>
+      <a href="#usage">Usage</a>
+      <a href="#contact">Contact</a>
+    </p>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="sec-index mono">01</p>
+      <h2 class="sec-title">{{ .press.boilerplate.title | html }}</h2>
+      <p class="sec-lede">{{ .press.boilerplate.lede | html }}</p>
+    </header>
+    <div class="press-blurbs">
+      {{- range .press.boilerplate.items }}
+      <article class="install-card press-blurb reveal" id="about-{{ .id }}">
+        <h3 class="install-label">{{ .label | html }} <span class="badge mono">{{ .words | html }}</span></h3>
+        <p class="press-text">{{ .text | html }}</p>
+        <div class="press-blurb-foot">
+          <button class="copy mono" type="button" data-copy="{{ .text | html }}">copy</button>
+        </div>
+      </article>
+      {{- end }}
+    </div>
+  </div>
+</section>
+
+<section class="section section-rule" id="facts">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="sec-index mono">02</p>
+      <h2 class="sec-title">{{ .press.facts.title | html }}</h2>
+      <p class="sec-lede">{{ .press.facts.lede | html }}</p>
+    </header>
+    <dl class="press-facts">
+      {{- range .press.facts.items }}
+      <div class="press-fact">
+        <dt class="mono">{{ .label | html }}</dt>
+        <dd>{{ .value }}</dd>
+      </div>
+      {{- end }}
+      {{- range .press.facts.links }}
+      <div class="press-fact">
+        <dt class="mono">{{ .label | html }}</dt>
+        <dd><a href="{{ .href }}" target="_blank" rel="noopener noreferrer">{{ .text | html }}<span class="ext" aria-hidden="true">&#8599;</span></a></dd>
+      </div>
+      {{- end }}
+    </dl>
+  </div>
+</section>
+
+<section class="section" id="logos">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="sec-index mono">03</p>
+      <h2 class="sec-title">{{ .press.logos.title | html }}</h2>
+      <p class="sec-lede">{{ .press.logos.lede | html }}</p>
+    </header>
+    <ul class="press-logos">
+      {{- range .press.logos.items }}
+      <li class="press-logo reveal{{ if .wide }} is-wide{{ end }}" id="logo-{{ .id }}">
+        <figure class="press-preview on-{{ .bg }}">
+          <img src="{{ .href }}" alt="{{ .name | html }}" decoding="async">
+        </figure>
+        <div class="press-logo-in">
+          <h3 class="install-label">{{ .name | html }}</h3>
+          <p class="press-logo-use">{{ .use | html }}</p>
+          <p class="press-logo-meta mono">{{ .file | html }} &middot; {{ .format | html }} &middot; {{ .size | html }}</p>
+          <a class="btn btn-ghost press-dl" href="{{ .href }}" download="{{ .file }}">Download {{ .format | html }}</a>
+        </div>
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+</section>
+
+<section class="section section-rule" id="colours">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="sec-index mono">04</p>
+      <h2 class="sec-title">{{ .press.colours.title | html }}</h2>
+      <p class="sec-lede">{{ .press.colours.lede | html }}</p>
+    </header>
+    {{- range .press.colours.groups }}
+    <h3 class="press-sub mono">{{ .title | html }}</h3>
+    <ul class="press-swatches">
+      {{- range .items }}
+      <li class="press-swatch">
+        <span class="press-chip chip-{{ .key }}" aria-hidden="true"></span>
+        <span class="press-swatch-name">{{ .name | html }}</span>
+        <span class="press-swatch-hex mono">{{ .hex | html }}</span>
+        <span class="press-swatch-role">{{ .role | html }}{{ if .token }} <code>{{ .token | html }}</code>{{ end }}</span>
+      </li>
+      {{- end }}
+    </ul>
+    {{- end }}
+
+    <h3 class="press-sub mono">Typefaces</h3>
+    <div class="press-fonts">
+      {{- range .press.colours.fonts }}
+      <article class="install-card press-font">
+        <p class="press-font-sample font-{{ .key }}">{{ .sample | html }}</p>
+        <h4 class="install-label">{{ .name | html }}</h4>
+        <p class="install-lede">{{ .use | html }}</p>
+        <p class="press-logo-meta mono"><a href="{{ .href }}" target="_blank" rel="noopener noreferrer">Google Fonts<span class="ext" aria-hidden="true">&#8599;</span></a></p>
+      </article>
+      {{- end }}
+    </div>
+    <p class="press-note">{{ .press.colours.fontNote | html }}</p>
+  </div>
+</section>
+
+<section class="section" id="usage">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="sec-index mono">05</p>
+      <h2 class="sec-title">{{ .press.usage.title | html }}</h2>
+    </header>
+    <div class="press-usage">
+      <div class="press-rules is-do">
+        <h3 class="press-sub mono">Do</h3>
+        <ul class="project-facts">
+          {{- range .press.usage.do }}
+          <li>{{ . }}</li>
+          {{- end }}
+        </ul>
+      </div>
+      <div class="press-rules is-dont">
+        <h3 class="press-sub mono">Don't</h3>
+        <ul class="project-facts">
+          {{- range .press.usage.dont }}
+          <li>{{ . }}</li>
+          {{- end }}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-rule" id="contact">
+  <div class="wrap">
+    <div class="notice">
+      <h2 class="notice-title">{{ .press.contact.title | html }}</h2>
+      <p class="notice-text">{{ .press.contact.text | html }}</p>
+      <p class="press-mail mono"><a href="mailto:{{ .press.contact.email }}">{{ .press.contact.email | html }}</a></p>
+      <p class="notice-more mono">
+        <a href="{{ .press.contact.org.href }}" target="_blank" rel="noopener noreferrer">{{ .press.contact.org.label | html }} <span class="ext" aria-hidden="true">&#8599;</span></a>
+        &middot;
+        <a href="{{ .press.contact.issues.href }}" target="_blank" rel="noopener noreferrer">{{ .press.contact.issues.label | html }} <span class="ext" aria-hidden="true">&#8599;</span></a>
+      </p>
+    </div>
+  </div>
+</section>
+
+{{ end }}

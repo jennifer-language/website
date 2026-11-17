@@ -70,7 +70,8 @@ docker-compose.yml  the whole VPS deployment
 templates/
   base.html         the document skeleton
   partials.html     header, footer, code card
-  home.html  install.html  showcase.html  projects.html  notfound.html
+  home.html  install.html  showcase.html  projects.html  press.html
+  notfound.html
 public/
   css/site.css      the whole design, both themes
   js/theme.js       applies a stored theme before the first paint (blocking)
@@ -90,6 +91,7 @@ Every page lives under a language base. English is the only language so far.
 | `/en/install` | install instructions per platform |
 | `/en/showcase` | all ten code samples |
 | `/en/projects` | featured projects written in Jennifer |
+| `/en/press` | the press kit: boilerplate, facts, logos, colours, contact |
 | `/install`, `/showcase` | the flat URLs the site was born with - **301** to `/en/...` |
 | `/index.html` | this domain's root document - **301** to `/`, which then negotiates |
 | `/libraries/*.html`, `/modules/*.html`, `/user-guide/*.html`, `/technical/*.html`, `/design-stances.html`, ... | the manual, which used to live here - **301** to `docs.jennifer-lang.dev` |

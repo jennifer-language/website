@@ -15,7 +15,7 @@
 #   docker run --rm -v /run/jennifer:/run/jennifer jennifer-website \
 #       run bin/serve --addr unix:/run/jennifer/site.sock
 #
-FROM ghcr.io/jennifer-language/jennifer:0.25
+FROM ghcr.io/jennifer-language/jennifer:0.26
 
 ARG VERSION=dev
 LABEL org.opencontainers.image.title="Jennifer website" \

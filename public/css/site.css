@@ -1078,7 +1078,7 @@ button {
 
 .stats-in {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 
 .stat {
@@ -1799,6 +1799,337 @@ button {
   background: var(--ember);
 }
 
+/* ------------------------------------------------------------------ press */
+
+/* the section index under the page head: the press kit is long, and a reader
+   usually wants one part of it */
+.press-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.4rem;
+  margin-top: 1.6rem;
+  font-size: 0.8rem;
+}
+
+.press-jump a {
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line-2);
+  padding-bottom: 0.15rem;
+}
+
+.press-jump a:hover {
+  color: var(--ember-lt);
+  border-bottom-color: var(--ember);
+}
+
+.press-sub {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ember);
+  margin: 2.4rem 0 1rem;
+}
+
+.press-sub:first-child {
+  margin-top: 0;
+}
+
+/* boilerplate: three cards, the copy button at the foot of each */
+.press-blurbs {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: clamp(1.2rem, 2.4vw, 2rem);
+  align-items: start;
+}
+
+.press-text {
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--paper-2);
+  user-select: all;
+}
+
+.press-blurb-foot {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: auto;
+  padding-top: 1.2rem;
+}
+
+/* the fact sheet: a two-column ledger of hairline rows */
+.press-facts {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(1.5rem, 4vw, 3.5rem);
+  border-top: 1px solid var(--line);
+}
+
+.press-fact {
+  display: grid;
+  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: baseline;
+  padding-block: 0.9rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.press-fact dt {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--moss);
+}
+
+.press-fact dd {
+  margin: 0;
+  font-size: 0.96rem;
+  color: var(--paper);
+}
+
+.press-fact dd code {
+  color: var(--paper);
+  background: var(--wash-2);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 0.06em 0.34em;
+  font-size: 0.86em;
+}
+
+.press-fact dd a {
+  text-decoration: none;
+  border-bottom: 1px solid var(--line-2);
+}
+
+/* logos: each preview sits on the background it is meant for */
+.press-logos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
+  gap: clamp(1.2rem, 2.4vw, 2rem);
+}
+
+.press-logo {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--ink-850);
+  overflow: hidden;
+}
+
+.press-logo.is-wide {
+  grid-column: 1 / -1;
+  flex-direction: row;
+}
+
+.press-preview {
+  display: grid;
+  place-items: center;
+  margin: 0;
+  height: 12rem;
+  padding: 1.6rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.press-preview img {
+  max-height: 8.8rem;
+  width: auto;
+}
+
+/* Fixed colours, not tokens: these grounds stand for the reader's own page,
+   so they must not follow the site's theme. */
+.press-preview.on-light {
+  background: #f6f7f8;
+}
+
+.press-preview.on-dark {
+  background: #0c100e;
+}
+
+/* a self-contained tile: show it on both at once */
+.press-preview.on-any {
+  background: linear-gradient(135deg, #f6f7f8 0 50%, #0c100e 50% 100%);
+}
+
+.press-preview.on-self {
+  display: block;
+  height: auto;
+  flex: 0 1 34rem;
+  padding: 0;
+  border-bottom: 0;
+  border-right: 1px solid var(--line);
+  background: #0c100e;
+}
+
+.press-preview.on-self img {
+  display: block;
+  width: 100%;
+  max-height: none;
+  height: auto;
+}
+
+.press-logo-in {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: clamp(1.2rem, 2vw, 1.6rem);
+}
+
+.press-logo-use {
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.press-logo-meta {
+  margin-top: 0.8rem;
+  font-size: 0.72rem;
+  color: var(--faint);
+  overflow-wrap: anywhere;
+}
+
+.press-logo-meta a {
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line-2);
+}
+
+.press-dl {
+  align-self: flex-start;
+  margin-top: 1.2rem;
+  padding: 0.6rem 1.1rem;
+  font-size: 0.8rem;
+}
+
+/* colours */
+.press-swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
+  gap: 1rem;
+}
+
+.press-swatch {
+  display: grid;
+  align-content: start;
+  gap: 0.2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--ink-850);
+  padding: 0.6rem 0.6rem 1rem;
+}
+
+.press-chip {
+  display: block;
+  height: 4.5rem;
+  margin-bottom: 0.6rem;
+  border-radius: var(--r);
+  border: 1px solid var(--line-2);
+}
+
+/* The swatches show the brand's values, so they are fixed too. */
+.chip-aubergine { background: #1b1420; }
+.chip-coral { background: #ec5c4b; }
+.chip-ink { background: #0c100e; }
+.chip-paper { background: #f1efe7; }
+.chip-ember { background: #f4772f; }
+.chip-moss { background: #5fc48a; }
+.chip-light { background: #f6f7f8; }
+.chip-ember-light { background: #c2410c; }
+
+.press-swatch-name,
+.press-swatch-hex,
+.press-swatch-role {
+  padding-inline: 0.4rem;
+}
+
+.press-swatch-name {
+  font-weight: 650;
+}
+
+.press-swatch-hex {
+  font-size: 0.84rem;
+  color: var(--paper);
+  user-select: all;
+}
+
+.press-swatch-role {
+  font-size: 0.82rem;
+  color: var(--faint);
+}
+
+.press-swatch-role code {
+  white-space: nowrap;
+  font-size: 0.92em;
+  color: var(--muted);
+}
+
+/* typefaces */
+.press-fonts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: clamp(1.2rem, 2.4vw, 2rem);
+}
+
+.press-font-sample {
+  margin-bottom: 1.2rem;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  line-height: 1.15;
+  color: var(--paper);
+  overflow-wrap: anywhere;
+}
+
+.press-font-sample.font-archivo {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 125;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.press-font-sample.font-mono {
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+
+.press-note {
+  margin-top: 1.4rem;
+  max-width: 46rem;
+  font-size: 0.9rem;
+  color: var(--faint);
+}
+
+/* usage: do in moss, don't in ember */
+.press-usage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  max-width: 64rem;
+}
+
+.press-rules .project-facts {
+  font-size: 0.96rem;
+  color: var(--paper-2);
+}
+
+.press-rules.is-do .press-sub {
+  color: var(--moss);
+}
+
+.press-rules.is-do li::before {
+  background: var(--moss);
+}
+
+.press-mail {
+  margin-top: 1.1rem;
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+}
+
+.press-mail a {
+  color: var(--paper);
+  text-decoration-color: var(--ember);
+}
+
 /* ------------------------------------------------------------------ 404 */
 
 .notfound-in {
@@ -1963,6 +2294,21 @@ button {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .press-blurbs,
+  .press-facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .press-logo.is-wide {
+    flex-direction: column;
+  }
+
+  .press-preview.on-self {
+    flex: none;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
   .footer-in {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -2001,9 +2347,14 @@ button {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .stat:nth-child(3) {
+  .stat:nth-child(2n + 1) {
     border-left: 0;
     padding-left: 0;
+  }
+
+  /* An odd count leaves the last stat alone on its row: let it span both. */
+  .stat:last-child:nth-child(2n + 1) {
+    grid-column: 1 / -1;
   }
 
   .stat:nth-child(n + 3) {
@@ -2019,6 +2370,15 @@ button {
   }
 
   .tool {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.3rem;
+  }
+
+  .press-usage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .press-fact {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.3rem;
   }

@@ -5,7 +5,7 @@
     "wordmark": "jennifer",
     "wordmarkSuffix": "programming language",
     "tagline": "Batteries included. Not just in name.",
-    "description": "Jennifer is a batteries-included interpreted programming language: 41 built-in libraries and 74 distributable modules - over 2,000 functions, constants and types - in one self-contained static binary.",
+    "description": "Jennifer is a batteries-included interpreted programming language: 43 built-in libraries and 80 distributable modules - over 2,300 functions, constants and types - in one self-contained static binary.",
     "keywords": [
       "Jennifer",
       "Jennifer programming language",
@@ -21,7 +21,7 @@
       "Model Context Protocol"
     ],
     "baseUrl": "https://www.jennifer-lang.dev",
-    "version": "0.25",
+    "version": "0.26",
     "stability": "pre-1.0",
     "license": "LGPL-3.0-only",
     "author": "mplx",
@@ -34,6 +34,7 @@
     "modules": "https://docs.jennifer-lang.dev/modules/index.html",
     "guide": "https://docs.jennifer-lang.dev/user-guide/index.html",
     "grimoire": "https://grimoire.jennifer-lang.dev",
+    "academy": "https://academy.jennifer-lang.dev",
     "decks": "https://registry.jennifer-lang.dev",
     "org": "https://github.com/jennifer-language",
     "repo": "https://github.com/jennifer-language/jennifer",
@@ -53,7 +54,7 @@
   "pages": {
     "home": {
       "title": "Jennifer programming language - batteries included",
-      "description": "Jennifer is a batteries-included interpreted programming language: 41 built-in libraries and 74 modules - over 2,000 functions, constants and types - in one self-contained static binary."
+      "description": "Jennifer is a batteries-included interpreted programming language: 43 built-in libraries and 80 modules - over 2,300 functions, constants and types - in one self-contained static binary."
     },
     "install": {
       "title": "Install - Jennifer programming language",
@@ -66,6 +67,10 @@
     "showcase": {
       "title": "Showcase - Jennifer programming language",
       "description": "Ten real programs in the Jennifer programming language - each one linted, run, and shown with the output it produced."
+    },
+    "press": {
+      "title": "Press kit - Jennifer programming language",
+      "description": "Press kit for the Jennifer programming language: boilerplate text in three lengths, a fact sheet, logos to download, brand colours and typefaces, usage notes and a contact."
     },
     "notFound": {
       "title": "Not found - Jennifer programming language",
@@ -108,7 +113,7 @@
     "eyebrow": "an interpreted programming language.",
     "headline": "Batteries included.",
     "headlineAccent": "Not just in name.",
-    "lede": "41 built-in libraries and 74 distributable modules - over 2,000 functions, constants and types - in one self-contained static binary. The libraries and modules ship with the interpreter; there is nothing to install alongside it.",
+    "lede": "43 built-in libraries and 80 distributable modules - over 2,300 functions, constants and types - in one self-contained static binary. The libraries and modules ship with the interpreter; there is nothing to install alongside it.",
     "install": "yay -S jennifer-bin",
     "primary": {
       "label": "Read the docs",
@@ -121,19 +126,25 @@
   },
   "stats": [
     {
-      "value": "41",
+      "value": "43",
       "label": "built-in libraries",
       "note": "sql, json, regex, crypto, httpd, task ...",
       "href": "https://docs.jennifer-lang.dev/libraries/index.html"
     },
     {
-      "value": "74",
+      "value": "80",
       "label": "shipped modules",
       "note": "plain .j source you can read and fork",
       "href": "https://docs.jennifer-lang.dev/modules/index.html"
     },
     {
-      "value": "2,000+",
+      "value": "65+",
+      "label": "decks",
+      "note": "extra packages for your needs",
+      "href": "https://registry.jennifer-lang.dev/browse"
+    },
+    {
+      "value": "2,300+",
       "label": "functions, constants, types",
       "note": "documented, one cheatsheet"
     },
@@ -144,44 +155,45 @@
     }
   ],
   "release": {
-    "eyebrow": "jennifer 0.25.0",
-    "title": "New in 0.25",
-    "lede": "Less copying, a linter that knows every signature, post-quantum key agreement, a hardened HTTP engine - and binaries a third smaller.",
-    "href": "https://github.com/jennifer-language/jennifer/blob/main/docs/milestones.md",
-    "hrefLabel": "Everything that shipped, milestone by milestone",
+    "eyebrow": "jennifer 0.26.0",
+    "title": "New in 0.26",
+    "lede": "Errors you can branch on, one crypto function per operation, one argument order everywhere, and a cap on every input you did not write - plus 65+ decks to install.",
+    "href": "https://github.com/jennifer-language/jennifer/blob/main/CHANGELOG.md",
+    "hrefLabel": "Everything that changed, with migration notes",
     "items": [
       {
         "n": "01",
-        "title": "Value semantics, less copying",
-        "body": "A parameter the function never writes is borrowed instead of copied, and integer and boolean updates happen in place - the same semantics, a fraction of the work. <code>[] =</code> now appends through any path: <code>$box.items[] = $v</code>."
+        "title": "Errors you can branch on",
+        "body": "Every error has a kind - <code>\"limit\"</code>, <code>\"timeout\"</code>, <code>\"closed\"</code>, <code>\"cancelled\"</code>, <code>\"net\"</code> - and a socket failure is a <code>net.NetError</code> that says what failed and whether the request was sent. Protocol clients throw their own struct, so <code>rest.HttpError</code> carries the status as a field, not inside a message."
       },
       {
         "n": "02",
-        "title": "A linter that reads signatures",
-        "body": "<code>jennifer lint</code> checks every call against the signature it targets - library builtins and other modules' exports alike: arity, argument and binding types, unknown members and unknown libraries, before anything runs."
+        "title": "One crypto function per operation",
+        "body": "<code>crypto.encrypt</code>, <code>sign</code>, <code>verify</code> and friends take the algorithm by name: AES-GCM and the block modes, ChaCha20-Poly1305, RSA-OAEP, Ed25519, ECDSA, ML-KEM. New: sealed boxes, Argon2id and scrypt password hashing, SHA-3."
       },
       {
         "n": "03",
-        "title": "Post-quantum key agreement",
-        "body": "ML-KEM-768 (NIST FIPS 203) in <code>crypto</code>: <code>keypair</code>, <code>encapsulate</code> and <code>decapsulate</code> with <code>\"mlkem768\"</code>. Run the shared secret through <code>hkdf</code> and seal with AES-256-GCM."
+        "title": "The name comes first",
+        "body": "One argument order across the standard library: the algorithm, format or codec first - <code>hash.compute(\"sha256\", $b)</code>, <code>encoding.toText(\"base64\", $b)</code>, <code>archive.pack(\"zip\", $entries)</code>."
       },
       {
         "n": "04",
-        "title": "A hardened httpd",
-        "body": "An audit of the HTTP engine: header caps, bounded workers, the body read before a slot is taken, dotfiles and <code>..</code> paths refused, private Unix-socket binds, a write timeout per server. <code>html.escape</code> now escapes quotes."
+        "title": "Hardened against hostile input",
+        "body": "Decoders, readers and protocol clients cap what they accept and throw <code>\"limit\"</code> instead of running out of memory; parsing is strict, invalid UTF-8 is an error, and an https link never redirects to plain http."
       },
       {
         "n": "05",
-        "title": "New modules and calls",
-        "body": "<code>webapi</code> for described JSON APIs and <code>mactelnet</code>; <code>fs.watch</code>, symlink calls and an atomic <code>fs.writeNew</code>; a timed terminal read; 12-hour <code>%I</code> / <code>%p</code> time formats; linear list building in <code>json</code>, <code>toml</code> and <code>yaml</code>."
+        "title": "New libraries and modules",
+        "body": "The <code>decimal</code> and <code>images</code> libraries; <code>doctree</code>, <code>rst</code>, <code>myst</code>, <code>soap</code>, <code>webdav</code> and <code>zmq</code> modules. Markdown now follows CommonMark 0.31.2 and renders to HTML, PDF and the terminal."
       },
       {
         "n": "06",
-        "title": "Smaller, and in more places",
-        "body": "About 17 MB for the full binary and 5 MB for the TinyGo build, down from 23 and 10. OpenWRT <code>.ipk</code> packages for x86-64 and aarch64, and a <code>:dev</code> container image that tracks main."
+        "title": "Decks, and a tested tiny build",
+        "body": "Nine vendor clients moved to <code>@jennifer/*</code> decks, beside 65+ in the registry. <code>jennifer-tiny-dev</code> runs a deck's whole test suite on the constrained build."
       }
     ]
   },
+
   "why": {
     "title": "All included",
     "lede": "Everything below ships in the binary. For anything outside it, there is jvc and the deck registry."
@@ -497,6 +509,14 @@
         "external": true
       },
       {
+        "kind": "academy",
+        "title": "Academy",
+        "host": "academy.jennifer-lang.dev",
+        "href": "https://academy.jennifer-lang.dev",
+        "text": "Teaching talks about Jennifer, written by its users as slide decks.",
+        "external": true
+      },
+      {
         "kind": "source",
         "title": "Source & releases",
         "host": "github.com/jennifer-language",
@@ -534,14 +554,6 @@
         "host": "built with jennifer",
         "href": "/projects",
         "text": "Real programs written in the language: Grimoire for documentation sites, PDFs and EPUBs, Cantrip for slide decks, and jsnake, multiplayer snake for the console."
-      },
-      {
-        "kind": "demos",
-        "title": "Demos",
-        "host": "github.com/jennifer-language",
-        "href": "https://github.com/orgs/jennifer-language/repositories?q=demo-",
-        "text": "Larger programs in the language: micrograd's reverse-mode autodiff, a char-level GPT trained on names, and jsnake, a multiplayer console snake over UDP and TCP.",
-        "external": true
       },
       {
         "kind": "editors",
@@ -660,6 +672,297 @@
     "href": "https://github.com/jennifer-language/jennifer/blob/main/docs/milestones.md",
     "hrefLabel": "See what is implemented and what is coming"
   },
+  "press": {
+    "title": "Press kit",
+    "lede": "Everything you need to write about Jennifer, without having to ask: a description in three lengths, the facts, the logos, the colours and type, and who to contact.",
+    "boilerplate": {
+      "title": "About Jennifer",
+      "lede": "Use any of these as they are. Each one stands on its own and states the same facts at a different length.",
+      "items": [
+        {
+          "id": "short",
+          "label": "One sentence",
+          "words": "25 words",
+          "text": "Jennifer is a batteries-included interpreted programming language: 43 built-in libraries and 80 modules ship in one self-contained static binary, free software under the LGPL-3.0-only license."
+        },
+        {
+          "id": "medium",
+          "label": "Short paragraph",
+          "words": "49 words",
+          "text": "Jennifer is a batteries-included interpreted programming language. Its 43 built-in libraries and 80 modules, with over 2,300 functions, constants and types, ship in one self-contained static binary. A smaller build, jennifer-tiny, is compiled with TinyGo for embedded systems and minimal containers. Jennifer is free software under the LGPL-3.0-only license."
+        },
+        {
+          "id": "long",
+          "label": "Long paragraph",
+          "words": "101 words",
+          "text": "Jennifer is a batteries-included interpreted programming language. Its 43 built-in libraries and 80 modules, with over 2,300 functions, constants and types, cover databases, JSON, regular expressions, cryptography, HTTP servers and concurrency, and they ship in one self-contained static binary of about 17 MB. A second build, jennifer-tiny, is compiled with TinyGo to about 5 MB for embedded systems and minimal containers. Anything outside the standard library comes as a deck: the jvc package manager installs decks from the Jennifer registry, which lists more than 65 of them. The interpreter is written in Go and is free software under the LGPL-3.0-only license."
+        }
+      ]
+    },
+    "facts": {
+      "title": "Fact sheet",
+      "lede": "The numbers are those of the current release.",
+      "items": [
+        {
+          "label": "Name",
+          "value": "Jennifer"
+        },
+        {
+          "label": "What it is",
+          "value": "A batteries-included interpreted programming language"
+        },
+        {
+          "label": "Current version",
+          "value": "0.26.0"
+        },
+        {
+          "label": "First release",
+          "value": "0.1.0, 2026-06-04"
+        },
+        {
+          "label": "Standard library",
+          "value": "43 built-in libraries and 80 modules: over 2,300 functions, constants and types"
+        },
+        {
+          "label": "Distribution",
+          "value": "One self-contained static binary, <code>jennifer</code> (about 17 MB), and <code>jennifer-tiny</code> (about 5 MB) for embedded systems and minimal containers"
+        },
+        {
+          "label": "Packages",
+          "value": "Decks, installed with <code>jvc</code> from the registry: 65+ decks"
+        },
+        {
+          "label": "Written in",
+          "value": "Go (the interpreter), built with TinyGo for <code>jennifer-tiny</code>"
+        },
+        {
+          "label": "Platforms",
+          "value": "Linux (supported); macOS and Windows (best-effort, unsupported builds)"
+        },
+        {
+          "label": "License",
+          "value": "LGPL-3.0-only"
+        },
+        {
+          "label": "Author and maintainer",
+          "value": "mplx"
+        },
+        {
+          "label": "Source files",
+          "value": "end in <code>.j</code>"
+        }
+      ],
+      "links": [
+        {
+          "label": "Website",
+          "text": "www.jennifer-lang.dev",
+          "href": "https://www.jennifer-lang.dev"
+        },
+        {
+          "label": "Documentation",
+          "text": "docs.jennifer-lang.dev",
+          "href": "https://docs.jennifer-lang.dev"
+        },
+        {
+          "label": "Source",
+          "text": "github.com/jennifer-language",
+          "href": "https://github.com/jennifer-language"
+        },
+        {
+          "label": "Deck registry",
+          "text": "registry.jennifer-lang.dev",
+          "href": "https://registry.jennifer-lang.dev"
+        },
+        {
+          "label": "Community decks",
+          "text": "github.com/deckyard",
+          "href": "https://github.com/deckyard"
+        }
+      ]
+    },
+    "logos": {
+      "title": "Logos",
+      "lede": "The mark is a coral J on an aubergine tile. The tile is part of the mark, so it reads on any background; only the wordmark's lettering changes between light and dark.",
+      "items": [
+        {
+          "id": "mark",
+          "name": "Mark",
+          "file": "jennifer-mark.svg",
+          "href": "/img/jennifer-mark.svg",
+          "format": "SVG",
+          "size": "100 x 100, scalable",
+          "bg": "any",
+          "use": "Any background. The default wherever there is room for only one image."
+        },
+        {
+          "id": "wordmark",
+          "name": "Wordmark, light",
+          "file": "jennifer-wordmark.svg",
+          "href": "/img/jennifer-wordmark.svg",
+          "format": "SVG",
+          "size": "434 x 100, scalable",
+          "bg": "light",
+          "use": "Light backgrounds: the lettering is dark aubergine."
+        },
+        {
+          "id": "wordmark-dark",
+          "name": "Wordmark, dark",
+          "file": "jennifer-wordmark-dark.svg",
+          "href": "/img/jennifer-wordmark-dark.svg",
+          "format": "SVG",
+          "size": "434 x 100, scalable",
+          "bg": "dark",
+          "use": "Dark backgrounds: the lettering is off-white."
+        },
+        {
+          "id": "avatar",
+          "name": "Avatar",
+          "file": "jennifer-avatar-500.png",
+          "href": "/img/jennifer-avatar-500.png",
+          "format": "PNG",
+          "size": "500 x 500",
+          "bg": "any",
+          "use": "Any background. Profile pictures and anywhere SVG is not accepted."
+        },
+        {
+          "id": "icon",
+          "name": "App icon",
+          "file": "icon-512.png",
+          "href": "/img/icon-512.png",
+          "format": "PNG",
+          "size": "512 x 512",
+          "bg": "any",
+          "use": "Any background. Icon grids, slides, listings."
+        },
+        {
+          "id": "og",
+          "name": "Social preview",
+          "file": "og-image.png",
+          "href": "/img/og-image.png",
+          "format": "PNG",
+          "size": "1200 x 630",
+          "bg": "self",
+          "use": "A complete card with its own dark background, for link previews and article headers.",
+          "wide": true
+        }
+      ]
+    },
+    "colours": {
+      "title": "Colours and type",
+      "lede": "The mark has two colours of its own. The site, dark by default, adds a near-black ground, an off-white ink and two accents; its light theme swaps the ground and darkens the accent.",
+      "groups": [
+        {
+          "title": "The mark",
+          "items": [
+            {
+              "key": "aubergine",
+              "name": "Aubergine",
+              "hex": "#1B1420",
+              "role": "the tile"
+            },
+            {
+              "key": "coral",
+              "name": "Coral",
+              "hex": "#EC5C4B",
+              "role": "the J"
+            }
+          ]
+        },
+        {
+          "title": "The site",
+          "items": [
+            {
+              "key": "ink",
+              "name": "Ink",
+              "hex": "#0C100E",
+              "role": "dark ground",
+              "token": "--ink-900"
+            },
+            {
+              "key": "paper",
+              "name": "Paper",
+              "hex": "#F1EFE7",
+              "role": "text on ink",
+              "token": "--paper"
+            },
+            {
+              "key": "ember",
+              "name": "Ember",
+              "hex": "#F4772F",
+              "role": "accent, links, rules",
+              "token": "--ember"
+            },
+            {
+              "key": "moss",
+              "name": "Moss",
+              "hex": "#5FC48A",
+              "role": "metadata, shell prompts",
+              "token": "--moss"
+            },
+            {
+              "key": "light",
+              "name": "Light ground",
+              "hex": "#F6F7F8",
+              "role": "light theme ground",
+              "token": "--ink-900"
+            },
+            {
+              "key": "ember-light",
+              "name": "Ember, light",
+              "hex": "#C2410C",
+              "role": "accent on the light ground",
+              "token": "--ember"
+            }
+          ]
+        }
+      ],
+      "fonts": [
+        {
+          "key": "archivo",
+          "name": "Archivo",
+          "use": "Headlines and running text. A variable grotesque: headlines run the expanded width, text the normal one.",
+          "sample": "Batteries included.",
+          "href": "https://fonts.google.com/specimen/Archivo"
+        },
+        {
+          "key": "mono",
+          "name": "Spline Sans Mono",
+          "use": "Code, commands, labels, buttons and navigation.",
+          "sample": "jennifer run app.j",
+          "href": "https://fonts.google.com/specimen/Spline+Sans+Mono"
+        }
+      ],
+      "fontNote": "Both are free under the SIL Open Font License 1.1. The wordmark's lettering is outlined in the SVG, so it needs no font installed."
+    },
+    "usage": {
+      "title": "Using the name and the logos",
+      "do": [
+        "Use the files as they are, scaled proportionally.",
+        "Keep clear space around the mark of at least a quarter of its width.",
+        "Write the name <strong>Jennifer</strong>, with a capital J.",
+        "Write the command, the binary and code as <code>jennifer</code>, in lowercase."
+      ],
+      "dont": [
+        "Recolour, outline, rotate or add effects to the mark.",
+        "Stretch, squash or crop the mark or the wordmark.",
+        "Put the light wordmark on a dark background, or the dark one on a light background.",
+        "Combine the mark with another logo into a new one."
+      ]
+    },
+    "contact": {
+      "title": "Contact",
+      "text": "For interviews, questions and anything not on this page, write to the project. Bugs and feature requests go to the issue tracker on GitHub.",
+      "email": "mplx@jennifer-lang.dev",
+      "org": {
+        "label": "github.com/jennifer-language",
+        "href": "https://github.com/jennifer-language"
+      },
+      "issues": {
+        "label": "Issue tracker",
+        "href": "https://github.com/jennifer-language/jennifer/issues"
+      }
+    }
+  },
   "footer": {
     "colophon": "This site is served by Jennifer's own <code>httpd</code> engine, rendered with the <code>tengine</code> template engine, and the code samples are highlighted by a Jennifer script. No JavaScript framework, no CDN, no tracking.",
     "columns": [
@@ -685,6 +988,10 @@
           {
             "label": "Cheatsheet",
             "href": "https://docs.jennifer-lang.dev/libraries/cheatsheet.html"
+          },
+          {
+            "label": "Academy",
+            "href": "https://academy.jennifer-lang.dev"
           }
         ]
       },
@@ -735,6 +1042,10 @@
           {
             "label": "JENNIFER.md",
             "href": "https://raw.githubusercontent.com/jennifer-language/jennifer/main/JENNIFER.md"
+          },
+          {
+            "label": "Press kit",
+            "href": "/press"
           }
         ]
       }
