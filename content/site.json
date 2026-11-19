@@ -463,11 +463,11 @@
       {
         "id": "cantrip",
         "title": "Cantrip",
-        "host": "jennifer-language.github.io/cantrip",
+        "host": "cantrip.jennifer-lang.dev",
         "tagline": "Turn a Markdown file into a self-contained HTML slideshow - and a PDF.",
         "body": "The input is ordinary Markdown: slides separated by a line of three dashes, front matter at the top, speaker notes in HTML comments - so a deck still reads as a document and diffs like prose. The slideshow is one file with nothing fetched at view time, so it works on a conference laptop with no connection. The PDF is one page per slide at the deck's own ratio, and stays white for a legible handout whatever the theme.",
         "facts": [
-          "24 themes, including all of Grimoire's, light and dark",
+          "13 themes, each light and dark, including all of Grimoire's",
           "Keyboard navigation, an overview and presenter notes",
           "Three ratios and four slide transitions",
           "No network, exec or sql - it runs on jennifer-tiny too"
@@ -480,7 +480,7 @@
         "links": [
           {
             "label": "Documentation",
-            "href": "https://jennifer-language.github.io/cantrip/"
+            "href": "https://cantrip.jennifer-lang.dev/"
           },
           {
             "label": "Source",
