@@ -36,7 +36,8 @@ func publish(ctx as web.Context) {
     webapi.sendJson($ctx, 201, json.set($out, "/by", $who.subject));
 }
 
-# One shim binds the Api into web's middleware chain: there are no closures yet.
+# One shim hands the Api to the guard, which webapi.install makes every route's
+# handler: it checks the route's spec, then runs the handler. No closures yet.
 func apiGuard(ctx as web.Context) {
     return webapi.guard($api, $ctx);
 }
