@@ -107,6 +107,11 @@
       "label": "Docs",
       "href": "https://docs.jennifer-lang.dev",
       "external": true
+    },
+    {
+      "label": "Academy",
+      "href": "https://academy.jennifer-lang.dev",
+      "external": true
     }
   ],
   "hero": {
@@ -124,7 +129,7 @@
       "href": "/install"
     },
     "proof": {
-      "lead": "Built for input you do not trust: default caps, JWT algorithm pinning, ML-KEM. The talks that show it:",
+      "lead": "Featured talks",
       "items": [
         {
           "title": "The stances of Jennifer",

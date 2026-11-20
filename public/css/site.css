@@ -602,30 +602,9 @@ button {
   background: rgba(244, 119, 47, 0.09);
 }
 
-/* Follow on GitHub: a plain link, not GitHub's button script, so it needs no
-   JavaScript and tells GitHub nothing until someone clicks it. */
-.follow {
-  display: inline-flex;
-  align-items: center;
-  flex: none;
-  white-space: nowrap;
-  gap: 0.45rem;
-  border: 1px solid var(--line-2);
-  border-radius: var(--r);
-  padding: 0.34rem 0.7rem;
-  font-size: 0.78rem;
-  letter-spacing: 0.02em;
-  color: var(--paper);
-  text-decoration: none;
-  transition: color 0.18s var(--ease), border-color 0.18s var(--ease),
-    background 0.18s var(--ease);
-}
-
-.follow:hover {
-  border-color: var(--ember);
-  background: rgba(244, 119, 47, 0.09);
-}
-
+/* Follow on GitHub, beside the hero buttons: a plain link, not GitHub's
+   button script, so it needs no JavaScript and tells GitHub nothing until
+   someone clicks it. */
 .follow-mark {
   display: block;
   flex: none;
@@ -2377,15 +2356,6 @@ button {
   /* brand and switches share the first row; the links scroll on the second */
   .topbar-tools {
     margin-left: auto;
-  }
-
-  /* the mark alone still says GitHub; the aria-label keeps the full words */
-  .follow-label {
-    display: none;
-  }
-
-  .follow {
-    padding-inline: 0.55rem;
   }
 
   .nav {
