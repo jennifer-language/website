@@ -122,6 +122,30 @@
     "secondary": {
       "label": "Install it",
       "href": "/install"
+    },
+    "proof": {
+      "lead": "Built for input you do not trust: default caps, JWT algorithm pinning, ML-KEM. The talks that show it:",
+      "items": [
+        {
+          "title": "The stances of Jennifer",
+          "text": "eight design rules, and the features they turned down",
+          "href": "https://academy.jennifer-lang.dev/talks/mplx/stances/"
+        },
+        {
+          "title": "Jennifer facing hostile input",
+          "text": "the trust model, default caps, bounded parsing, timeouts",
+          "href": "https://academy.jennifer-lang.dev/talks/mplx/security/"
+        },
+        {
+          "title": "Crypto, tokens and certificates",
+          "text": "JWT algorithm pinning, argon2id, TOTP, OAuth2 with PKCE, ACME",
+          "href": "https://academy.jennifer-lang.dev/talks/mplx/crypto/"
+        }
+      ],
+      "more": {
+        "label": "All talks in the Jennifer Academy",
+        "href": "https://academy.jennifer-lang.dev/"
+      }
     }
   },
   "stats": [
@@ -269,7 +293,7 @@
     ]
   },
   "stances": {
-    "title": "Seven design stances",
+    "title": "Eight design stances",
     "lede": "The rules the language is designed against. Convenience is rejected when it creates a second way to do the same thing, or hides what the code does.",
     "href": "https://docs.jennifer-lang.dev/design-stances.html",
     "items": [
@@ -307,6 +331,11 @@
         "n": "7",
         "title": "Topic-based, opt-in libraries",
         "text": "The standard library is split by topic and never bundled. Nothing auto-loads."
+      },
+      {
+        "n": "8",
+        "title": "One convention everywhere",
+        "text": "The same situation looks and behaves the same in every library, module and deck: names, argument order, error kinds, caps. Two that differ is a bug."
       }
     ]
   },
@@ -560,7 +589,7 @@
         "title": "Editor support",
         "host": "editors/",
         "href": "https://github.com/jennifer-language/jennifer/tree/main/editors",
-        "text": "A drop-in Vim / Neovim plugin, a VS Code extension, a Sublime Text syntax, a TextMate grammar for Zed, and a highlight.js definition for static sites.",
+        "text": "A drop-in Vim / Neovim plugin, a VS Code extension, a Sublime Text syntax, a TextMate grammar for JetBrains IDEs and other TextMate editors, and a highlight.js definition for static sites.",
         "external": true
       },
       {
@@ -669,8 +698,8 @@
   "stability": {
     "title": "Pre-1.0 notice",
     "text": "While the major version stays at <code>0.x.y</code>, anything can change at any time - syntax, semantics, library names, signatures, file formats. We aim for best-effort stability between minor versions but make no guarantees. Pin a version if you need reproducibility; expect to migrate when you upgrade. From <code>1.0.0</code> on, Jennifer follows Semantic Versioning.",
-    "href": "https://github.com/jennifer-language/jennifer/blob/main/docs/milestones.md",
-    "hrefLabel": "See what is implemented and what is coming"
+    "href": "https://github.com/jennifer-language/jennifer/blob/main/docs/roadmap.md",
+    "hrefLabel": "See the roadmap to 1.0.0"
   },
   "press": {
     "title": "Press kit",

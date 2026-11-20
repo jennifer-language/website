@@ -24,6 +24,16 @@
         <button class="copy mono" type="button" data-copy="{{ .hero.install | html }}">copy</button>
       </div>
       <p class="cmd-note mono">Arch / AUR. <a href="{{ .page.base }}/install">Debian, tarball and source &rarr;</a></p>
+
+      <div class="hero-proof">
+        <p class="hero-proof-lead">{{ .hero.proof.lead | html }}</p>
+        <ul class="hero-proof-list">
+          {{- range .hero.proof.items }}
+          <li><a href="{{ .href }}" target="_blank" rel="noopener noreferrer">{{ .title | html }}</a> <span>{{ .text | html }}</span></li>
+          {{- end }}
+        </ul>
+        <p class="hero-proof-more mono"><a href="{{ .hero.proof.more.href }}" target="_blank" rel="noopener noreferrer">{{ .hero.proof.more.label | html }} &rarr;</a></p>
+      </div>
     </div>
 
     <div class="hero-code reveal">
