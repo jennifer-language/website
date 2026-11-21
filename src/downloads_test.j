@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: LGPL-3.0-only
 # SPDX-FileCopyrightText: Copyright (C) 2026 mplx <jennifer@mplx.dev>
-# pragma-jennifer-version: >=0.26.0
+# pragma-jennifer-version: >=0.27.0
 
 /**
  * White-box tests for `downloads.j`, run by `jennifer test src/downloads_test.j`.
@@ -62,7 +62,7 @@ func picked(alias as string) {
     if ($url == "") {
         return "";
     }
-    return strings.substring($url, len("https://example.test/download/0.25.0/"));
+    return $url[len("https://example.test/download/0.25.0/")..];
 }
 
 func testEachAliasPicksItsOwnAsset() {

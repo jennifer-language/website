@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: LGPL-3.0-only
 # SPDX-FileCopyrightText: Copyright (C) 2026 mplx <jennifer@mplx.dev>
-# pragma-jennifer-version: >=0.26.0
+# pragma-jennifer-version: >=0.27.0
 
 /**
  * The website, served by Jennifer's own `httpd` engine.
@@ -105,8 +105,8 @@ func assetTag(root as string) {
     }
     def sum as bytes init hash.compute(
         "sha256",
-        convert.bytesFromString("utf-8", strings.join($parts, "\n")));
-    return strings.substring(encoding.toText("hex", $sum), 0, 10);
+        encoding.encode("utf-8", strings.join($parts, "\n")));
+    return encoding.toText("hex", $sum)[..10];
 }
 
 # --- validators -------------------------------------------------------------
@@ -119,11 +119,11 @@ func assetTag(root as string) {
 # in memory a hash of the page is the honest one.
 func tagOf(b as bytes) {
     def sum as bytes init hash.compute("sha256", $b);
-    return strings.substring(encoding.toText("hex", $sum), 0, 16);
+    return encoding.toText("hex", $sum)[..16];
 }
 
 func tagOfText(s as string) {
-    return tagOf(convert.bytesFromString("utf-8", $s));
+    return tagOf(encoding.encode("utf-8", $s));
 }
 
 # The pages are rendered once and held in memory, so their tags are too.
@@ -220,7 +220,7 @@ func normalize(p as string) {
         return "/";
     }
     if (len($p) > 1 and strings.endsWith($p, "/")) {
-        return strings.substring($p, 0, len($p) - 1);
+        return $p[..len($p) - 1];
     }
     return $p;
 }
@@ -235,7 +235,7 @@ func assetFor(root as string, p as string) {
     if (not strings.startsWith($p, "/") or $p == "/") {
         return "";
     }
-    def full as string init path.join($root, "public", strings.substring($p, 1));
+    def full as string init path.join($root, "public", $p[1..]);
     if (fs.isFile($full)) {
         return $full;
     }
@@ -253,11 +253,11 @@ func negotiate(header as string) {
         def tag as string init strings.lower(strings.trim($part));
         def semicolon as int init strings.indexOf($tag, ";");
         if ($semicolon >= 0) {
-            $tag = strings.substring($tag, 0, $semicolon);
+            $tag = $tag[..$semicolon];
         }
         def dash as int init strings.indexOf($tag, "-");
         if ($dash >= 0) {
-            $tag = strings.substring($tag, 0, $dash);
+            $tag = $tag[..$dash];
         }
         if (lists.contains(LANGUAGES, $tag)) {
             return $tag;
@@ -385,7 +385,7 @@ func handle(req as httpd.Request, site as Site) {
     if ($p == "/download" or strings.startsWith($p, "/download/")) {
         def alias as string init "";
         if (len($p) > 10) {
-            $alias = strings.substring($p, 10);
+            $alias = $p[10..];
         }
         httpd.setHeader($req, "Cache-Control", "no-cache");
         redirect($req, downloads.target($s.downloads, $alias), 302);
@@ -469,7 +469,7 @@ func banner(addr as string, workers as int, dev as bool) {
     }
     def where as string init "http://" + $addr + "/";
     if (strings.startsWith($addr, "unix:")) {
-        $where = "unix socket " + strings.substring($addr, 5);
+        $where = "unix socket " + $addr[5..];
     }
     io.printf("\n  %s  %s\n", ansi.red(ansi.bold("jennifer")), ansi.dim("website"));
     io.printf("  %s  %s\n", ansi.dim("serving "), $where);
