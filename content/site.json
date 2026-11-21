@@ -127,30 +127,6 @@
     "secondary": {
       "label": "Install it",
       "href": "/install"
-    },
-    "proof": {
-      "lead": "Featured talks",
-      "items": [
-        {
-          "title": "The stances of Jennifer",
-          "text": "eight design rules, and the features they turned down",
-          "href": "https://academy.jennifer-lang.dev/talks/mplx/stances/"
-        },
-        {
-          "title": "Jennifer facing hostile input",
-          "text": "the trust model, default caps, bounded parsing, timeouts",
-          "href": "https://academy.jennifer-lang.dev/talks/mplx/security/"
-        },
-        {
-          "title": "Crypto, tokens and certificates",
-          "text": "JWT algorithm pinning, argon2id, TOTP, OAuth2 with PKCE, ACME",
-          "href": "https://academy.jennifer-lang.dev/talks/mplx/crypto/"
-        }
-      ],
-      "more": {
-        "label": "All talks in the Jennifer Academy",
-        "href": "https://academy.jennifer-lang.dev/"
-      }
     }
   },
   "stats": [
@@ -183,6 +159,35 @@
       "note": "~17 MB, or ~5 MB embeddable"
     }
   ],
+  "academy": {
+    "title": "Jennifer Academy",
+    "lede": "Talks that teach Jennifer at three levels, beginner, intermediate and advanced: each one a slide deck with a PDF, and its examples as code you can run.",
+    "lead": "Featured talks",
+    "items": [
+      {
+        "title": "The stances of Jennifer",
+        "level": "beginner",
+        "text": "Eight design rules, and the features they turned down.",
+        "href": "https://academy.jennifer-lang.dev/talks/mplx/stances/"
+      },
+      {
+        "title": "Jennifer facing hostile input",
+        "level": "advanced",
+        "text": "The trust model, default caps, bounded parsing and timeouts.",
+        "href": "https://academy.jennifer-lang.dev/talks/mplx/security/"
+      },
+      {
+        "title": "Crypto, tokens and certificates",
+        "level": "advanced",
+        "text": "JWT algorithm pinning, argon2id, TOTP, OAuth2 with PKCE and ACME.",
+        "href": "https://academy.jennifer-lang.dev/talks/mplx/crypto/"
+      }
+    ],
+    "more": {
+      "label": "All talks in the Jennifer Academy",
+      "href": "https://academy.jennifer-lang.dev/"
+    }
+  },
   "release": {
     "eyebrow": "jennifer 0.26.0",
     "title": "New in 0.26",
@@ -222,7 +227,6 @@
       }
     ]
   },
-
   "why": {
     "title": "All included",
     "lede": "Everything below ships in the binary. For anything outside it, there is jvc and the deck registry."
