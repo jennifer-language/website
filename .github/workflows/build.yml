@@ -3,7 +3,7 @@
 #
 # Check the site with the interpreter it ships with, then publish the image.
 #
-# The checks run inside `ghcr.io/jennifer-language/jennifer:0.26`, so CI uses the
+# The checks run inside `ghcr.io/jennifer-language/jennifer:0.27`, so CI uses the
 # same interpreter the container will, and nothing has to be installed on the
 # runner. The published image is `ghcr.io/<owner>/<repo>`, which follows the
 # repository wherever it is named.
@@ -34,15 +34,22 @@ jobs:
     name: lint, format, transcripts
     runs-on: ubuntu-latest
     container:
-      image: ghcr.io/jennifer-language/jennifer:0.26
+      image: ghcr.io/jennifer-language/jennifer:0.27
       # root so actions/checkout can write the workspace; the image itself runs
-      # as an unprivileged user. The credentials are only needed if the language
-      # image is private - they are harmless when it is public.
+      # as an unprivileged user. The image is public, so no credentials: on
+      # Forgejo they would be its own token, which ghcr.io refuses.
       options: --user root
-      credentials:
-        username: ${{ github.actor }}
-        password: ${{ secrets.GITHUB_TOKEN }}
     steps:
+      # GitHub mounts its own node into a job container; Forgejo's runner does
+      # not, and the image has neither node nor git, which actions/checkout
+      # needs there.
+      - name: Install git and node (Forgejo)
+        if: github.server_url != 'https://github.com'
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends git nodejs
+          rm -rf /var/lib/apt/lists/*
+
       - uses: actions/checkout@v4
 
       - name: jennifer version
