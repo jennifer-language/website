@@ -21,7 +21,7 @@
       "Model Context Protocol"
     ],
     "baseUrl": "https://www.jennifer-lang.dev",
-    "version": "0.26",
+    "version": "0.27",
     "stability": "pre-1.0",
     "license": "LGPL-3.0-only",
     "author": "mplx",
@@ -62,7 +62,7 @@
     },
     "projects": {
       "title": "Featured projects - Jennifer programming language",
-      "description": "Real tools written in the Jennifer programming language: Grimoire, a documentation site, a printable PDF and an EPUB from Markdown; jsnake, multiplayer snake for the Linux console; and Cantrip, Markdown into slide decks."
+      "description": "Real tools written in the Jennifer programming language: Grimoire, a documentation site, a printable PDF and an EPUB from Markdown; jsnake, multiplayer snake for the Linux console; Cantrip, Markdown into slide decks; and microGPT, a GPT written from scratch."
     },
     "showcase": {
       "title": "Showcase - Jennifer programming language",
@@ -131,6 +131,11 @@
   },
   "stats": [
     {
+      "value": "1",
+      "label": "static binary",
+      "note": "~17 MB, or ~5 MB embeddable"
+    },
+    {
       "value": "43",
       "label": "built-in libraries",
       "note": "sql, json, regex, crypto, httpd, task ...",
@@ -143,20 +148,15 @@
       "href": "https://docs.jennifer-lang.dev/modules/index.html"
     },
     {
-      "value": "65+",
-      "label": "decks",
-      "note": "extra packages for your needs",
-      "href": "https://registry.jennifer-lang.dev/browse"
-    },
-    {
       "value": "2,300+",
       "label": "functions, constants, types",
       "note": "documented, one cheatsheet"
     },
     {
-      "value": "1",
-      "label": "static binary",
-      "note": "~17 MB, or ~5 MB embeddable"
+      "value": "65+",
+      "label": "decks",
+      "note": "extra packages for your needs",
+      "href": "https://registry.jennifer-lang.dev/browse"
     }
   ],
   "academy": {
@@ -189,41 +189,41 @@
     }
   },
   "release": {
-    "eyebrow": "jennifer 0.26.0",
-    "title": "New in 0.26",
-    "lede": "Errors you can branch on, one crypto function per operation, one argument order everywhere, and a cap on every input you did not write - plus 65+ decks to install.",
+    "eyebrow": "jennifer 0.27.0",
+    "title": "New in 0.27",
+    "lede": "Secrets read safely, credentials only over TLS, stricter parsers, and one way to do each thing - with every old name kept until 0.28.0.",
     "href": "https://github.com/jennifer-language/jennifer/blob/main/CHANGELOG.md",
     "hrefLabel": "Everything that changed, with migration notes",
     "items": [
       {
         "n": "01",
-        "title": "Errors you can branch on",
-        "body": "Every error has a kind - <code>\"limit\"</code>, <code>\"timeout\"</code>, <code>\"closed\"</code>, <code>\"cancelled\"</code>, <code>\"net\"</code> - and a socket failure is a <code>net.NetError</code> that says what failed and whether the request was sent. Protocol clients throw their own struct, so <code>rest.HttpError</code> carries the status as a field, not inside a message."
+        "title": "Secrets read safely",
+        "body": "<code>fs.readSecretBytes</code> and <code>readSecretString</code> read a key, token or password file and refuse one that others could read or replace, the way OpenSSH refuses a loose private key. Read-only secret mounts from Docker, Compose and Kubernetes are accepted as they are."
       },
       {
         "n": "02",
-        "title": "One crypto function per operation",
-        "body": "<code>crypto.encrypt</code>, <code>sign</code>, <code>verify</code> and friends take the algorithm by name: AES-GCM and the block modes, ChaCha20-Poly1305, RSA-OAEP, Ed25519, ECDSA, ML-KEM. New: sealed boxes, Argon2id and scrypt password hashing, SHA-3."
+        "title": "Credentials only over TLS",
+        "body": "Protocol clients refuse to send an <code>Authorization</code> header, a signed request or a plaintext login over an unencrypted connection to anything but this machine. Each has an explicit opt-in, <code>allowInsecureHttp</code> or <code>allowInsecureAuth</code>, for the lab."
       },
       {
         "n": "03",
-        "title": "The name comes first",
-        "body": "One argument order across the standard library: the algorithm, format or codec first - <code>hash.compute(\"sha256\", $b)</code>, <code>encoding.toText(\"base64\", $b)</code>, <code>archive.pack(\"zip\", $entries)</code>."
+        "title": "Stricter parsers, again",
+        "body": "A second audit of the bundled modules: iCalendar, vCard, MIME, multipart and feeds throw on malformed input instead of guessing, request parsing is bounded in Go, and every reached cap is kind <code>\"limit\"</code>."
       },
       {
         "n": "04",
-        "title": "Hardened against hostile input",
-        "body": "Decoders, readers and protocol clients cap what they accept and throw <code>\"limit\"</code> instead of running out of memory; parsing is strict, invalid UTF-8 is an error, and an https link never redirects to plain http."
+        "title": "One way per thing",
+        "body": "Slices replace <code>strings.substring</code> and <code>lists.slice</code>, <code>crypto.deriveKey</code> replaces four key derivation functions, and <code>encoding.encode</code> / <code>decode</code> turn text into bytes, now in UTF-16 and UTF-32 too. The old calls work until 0.28.0, and <code>jennifer lint</code> points at each one."
       },
       {
         "n": "05",
-        "title": "New libraries and modules",
-        "body": "The <code>decimal</code> and <code>images</code> libraries; <code>doctree</code>, <code>rst</code>, <code>myst</code>, <code>soap</code>, <code>webdav</code> and <code>zmq</code> modules. Markdown now follows CommonMark 0.31.2 and renders to HTML, PDF and the terminal."
+        "title": "New functions",
+        "body": "<code>strings.trimPrefix</code> and cutset trims, <code>lists.sortWith</code> and <code>replicate</code>, <code>json.asFloats</code> for a whole list at once, <code>intl.formatNumber</code>, zero fill and digit grouping in <code>%f</code>, and <code>match</code> on an indexed subject such as <code>$grid[$i][$j]</code>."
       },
       {
         "n": "06",
-        "title": "Decks, and a tested tiny build",
-        "body": "Nine vendor clients moved to <code>@jennifer/*</code> decks, beside 65+ in the registry. <code>jennifer-tiny-dev</code> runs a deck's whole test suite on the constrained build."
+        "title": "Names that agree",
+        "body": "The conventions survey checked the standard library against one set of rules and renamed thirteen names and five fields: <code>withSkipVerify</code> everywhere, durations that say their unit (<code>timeoutMs</code>, <code>periodSec</code>). The old names stay until 0.28.0."
       }
     ]
   },
@@ -525,6 +525,36 @@
             "href": "https://github.com/jennifer-language/cantrip"
           }
         ]
+      },
+      {
+        "id": "microgpt",
+        "title": "microGPT",
+        "host": "github.com/jennifer-language/demo-microgpt",
+        "tagline": "A GPT written from scratch - attention, training and sampling - on a scalar autodiff engine.",
+        "body": "A port of Andrej Karpathy's microGPT: a character-level transformer with the shape of GPT-2 that learns to invent names. Every number in it is a node on one tape, differentiated by the engine from <a href=\"https://github.com/jennifer-language/demo-micrograd\">demo-micrograd</a>, which builds it in eight editions you read as diffs. Training runs across every core with <code>spawn</code>, each worker on its own copy of the tape, and a trained model is saved as a checkpoint to sample from later.",
+        "facts": [
+          "Multi-head causal attention, an MLP, RMSNorm and Adam",
+          "1328 parameters, trained on 32,033 names",
+          "Data-parallel training, safe by value semantics",
+          "Checkpoints in JSON or plain text"
+        ],
+        "screen": "loaded json checkpoint <- 32k1000.json  (vocab 27, 1328 params)\n\n--- sampled names (temperature 0.5) ---\nsample 1: dareen\nsample 2: elina\nsample 3: arin\nsample 4: stalel\nsample 5: avange\nsample 6: syay\nsample 7: rani\nsample 8: aeri",
+        "screenAlt": "A real capture: eight names sampled from the checkpoint in the repository",
+        "code": "git clone \\\n  https://github.com/jennifer-language/demo-microgpt\ncd demo-microgpt\njennifer run sample.j --load 32k1000.json",
+        "links": [
+          {
+            "label": "Source",
+            "href": "https://github.com/jennifer-language/demo-microgpt"
+          },
+          {
+            "label": "The engine",
+            "href": "https://github.com/jennifer-language/demo-micrograd"
+          },
+          {
+            "label": "Academy talk",
+            "href": "https://academy.jennifer-lang.dev/talks/mplx/microgpt/"
+          }
+        ]
       }
     ],
     "submit": {
@@ -591,7 +621,7 @@
         "title": "Featured projects",
         "host": "built with jennifer",
         "href": "/projects",
-        "text": "Real programs written in the language: Grimoire for documentation sites, PDFs and EPUBs, Cantrip for slide decks, and jsnake, multiplayer snake for the console."
+        "text": "Real programs written in the language: Grimoire for documentation sites, PDFs and EPUBs, Cantrip for slide decks, jsnake, multiplayer snake for the console, and microGPT, a GPT from scratch."
       },
       {
         "kind": "editors",
@@ -751,7 +781,7 @@
         },
         {
           "label": "Current version",
-          "value": "0.26.0"
+          "value": "0.27.0"
         },
         {
           "label": "First release",
