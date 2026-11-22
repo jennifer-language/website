@@ -62,7 +62,7 @@
     },
     "projects": {
       "title": "Featured projects - Jennifer programming language",
-      "description": "Real tools written in the Jennifer programming language: Grimoire, a documentation site, a printable PDF and an EPUB from Markdown; jsnake, multiplayer snake for the Linux console; Cantrip, Markdown into slide decks; and microGPT, a GPT written from scratch."
+      "description": "Real tools written in the Jennifer programming language: Grimoire, a documentation site, a printable PDF and an EPUB from Markdown; jsnake, multiplayer snake for the Linux console; Cantrip, Markdown into slide decks; microGPT, a GPT written from scratch; and Jennifer's Rosetta Code solutions."
     },
     "showcase": {
       "title": "Showcase - Jennifer programming language",
@@ -555,6 +555,28 @@
             "href": "https://academy.jennifer-lang.dev/talks/mplx/microgpt/"
           }
         ]
+      },
+      {
+        "id": "rosetta",
+        "title": "Rosetta Code",
+        "host": "github.com/jennifer-language/rosetta",
+        "tagline": "Jennifer solutions to Rosetta Code tasks - each one run and checked again on every release.",
+        "body": "Rosetta Code solves the same programming tasks in hundreds of languages, side by side. This repository is the master copy of the Jennifer solutions: 51 tasks so far, from FizzBuzz to the N-queens problem and a Mandelbrot set. Each one is formatted, linted, run and compared with its expected output before it goes on the wiki, and again on every release and every week against the interpreter's <code>main</code> branch, so a solution never goes stale unnoticed.",
+        "facts": [
+          "51 tasks, two of them over the network",
+          "Checked on the release and on main, weekly",
+          "MIT-0: copy a solution anywhere",
+          "One script prints a task's wiki section"
+        ],
+        "screen": "$ jennifer run tasks/Roman_numerals__Encode/solution.j\n1990 MCMXC\n2008 MMVIII\n1666 MDCLXVI\n4 IV\n3999 MMMCMXCIX",
+        "screenAlt": "A real capture: the Roman numerals task run from the repository",
+        "code": "git clone \\\n  https://github.com/jennifer-language/rosetta\ncd rosetta\ntools/check.sh FizzBuzz",
+        "links": [
+          {
+            "label": "Source",
+            "href": "https://github.com/jennifer-language/rosetta"
+          }
+        ]
       }
     ],
     "submit": {
@@ -621,7 +643,7 @@
         "title": "Featured projects",
         "host": "built with jennifer",
         "href": "/projects",
-        "text": "Real programs written in the language: Grimoire for documentation sites, PDFs and EPUBs, Cantrip for slide decks, jsnake, multiplayer snake for the console, and microGPT, a GPT from scratch."
+        "text": "Real programs written in the language: Grimoire for documentation sites, PDFs and EPUBs, Cantrip for slide decks, jsnake, multiplayer snake for the console, microGPT, a GPT from scratch, and solutions to Rosetta Code tasks."
       },
       {
         "kind": "editors",
