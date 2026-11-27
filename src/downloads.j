@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: LGPL-3.0-only
 # SPDX-FileCopyrightText: Copyright (C) 2026 mplx <jennifer@mplx.dev>
-# pragma-jennifer-version: >=0.27.0
+# pragma-jennifer-version: >=0.28.0
 
 /**
  * Stable download URLs that follow the newest release.
@@ -62,6 +62,10 @@ def const ASSETS as map of string to Rule init {
     "macos-amd64": Rule{needle: "darwin-amd64", suffix: ".tar.gz"},
     "linux-amd64": Rule{needle: "linux-amd64", suffix: ".tar.gz"},
     "linux-arm64": Rule{needle: "linux-arm64", suffix: ".tar.gz"},
+    "linux-armv7": Rule{needle: "linux-armv7", suffix: ".tar.gz"},
+    "linux-armv6": Rule{needle: "linux-armv6", suffix: ".tar.gz"},
+    "linux-386": Rule{needle: "linux-386", suffix: ".tar.gz"},
+    "linux-riscv64": Rule{needle: "linux-riscv64", suffix: ".tar.gz"},
     "deb-amd64": Rule{needle: "_amd64", suffix: ".deb"},
     "deb-arm64": Rule{needle: "_arm64", suffix: ".deb"},
     "openwrt-x86_64": Rule{needle: "_x86_64", suffix: ".ipk"},
@@ -115,13 +119,12 @@ func refresh(store as kv.Store) {
     };
     def resolved as map of string to string init {};
     try {
-        def resp as http.Response init http.requestWith(
+        def resp as http.Response init http.send(
             "GET",
             API,
             $headers,
             "",
-            LOOKUP_TIMEOUT_MS,
-            LOOKUP_MAX_BYTES);
+            http.Options{timeoutMs: LOOKUP_TIMEOUT_MS, maxBytes: LOOKUP_MAX_BYTES});
         if ($resp.status != 200) {
             return $resolved;
         }

@@ -111,6 +111,9 @@
       {{- end }}
     </div>
     <p class="sec-more mono"><a href="{{ .release.href }}" target="_blank" rel="noopener noreferrer">{{ .release.hrefLabel | html }} <span class="ext" aria-hidden="true">&#8599;</span></a></p>
+    {{- if .release.talkHref }}
+    <p class="sec-more mono"><a href="{{ .release.talkHref }}" target="_blank" rel="noopener noreferrer">{{ .release.talkLabel | html }} <span class="ext" aria-hidden="true">&#8599;</span></a></p>
+    {{- end }}
   </div>
 </section>
 

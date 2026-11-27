@@ -122,8 +122,8 @@ restart alone cannot do that, because `max-age` freshness means the browser
 never asks. And every answer carries an `ETag` over its own bytes. A page is hashed when it
 is rendered at start-up and handed to `httpd.etag`, which sets the validator and
 answers a matching `If-None-Match` with an empty **304**; static files go out
-through `httpd.serveDirEtag`, which hashes the file itself and caches the digest
-by mtime and size. Because a tag is the content, two containers built from the
+through `httpd.serveDir` on a server opened with `etag` on, which hashes the
+file itself and caches the digest by mtime and size. Because a tag is the content, two containers built from the
 same commit agree, so a reader who lands on another replica revalidates instead
 of downloading again - which the `Last-Modified` those files also carry cannot
 do. `--dev` sends `no-store` instead, so an edit shows up on reload.
@@ -203,7 +203,7 @@ docker run --rm -p 8080:8080 jennifer-website
 ```
 
 The base image is
-[`ghcr.io/jennifer-language/jennifer:0.25`](https://github.com/jennifer-language/jennifer/pkgs/container/jennifer),
+[`ghcr.io/jennifer-language/jennifer:0.28`](https://github.com/jennifer-language/jennifer/pkgs/container/jennifer),
 so the image is the interpreter plus this repository - no other runtime. The
 build lints every `.j` file with the interpreter that will run them, and the
 `HEALTHCHECK` is itself a Jennifer program (`bin/healthcheck`), so the image

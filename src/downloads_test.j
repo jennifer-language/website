@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: LGPL-3.0-only
 # SPDX-FileCopyrightText: Copyright (C) 2026 mplx <jennifer@mplx.dev>
-# pragma-jennifer-version: >=0.27.0
+# pragma-jennifer-version: >=0.28.0
 
 /**
  * White-box tests for `downloads.j`, run by `jennifer test src/downloads_test.j`.
@@ -27,7 +27,12 @@ func release() {
         "jennifer-0.25.0-darwin-arm64-UNSUPPORTED.tar.gz",
         "jennifer-0.25.0-linux-amd64.tar.gz",
         "jennifer-0.25.0-linux-amd64.tar.gz.sha256",
+        "jennifer-0.25.0-linux-386.tar.gz",
         "jennifer-0.25.0-linux-arm64.tar.gz",
+        "jennifer-0.25.0-linux-armv6.tar.gz",
+        "jennifer-0.25.0-linux-armv7.tar.gz",
+        "jennifer-0.25.0-linux-armv7.tar.gz.sha256",
+        "jennifer-0.25.0-linux-riscv64.tar.gz",
         "jennifer-0.25.0-setup.exe",
         "jennifer-0.25.0-setup.exe.sha256",
         "jennifer-0.25.0-windows-386-UNSUPPORTED.zip",
@@ -72,6 +77,10 @@ func testEachAliasPicksItsOwnAsset() {
     testing.assertEqual(picked("macos-amd64"), "jennifer-0.25.0-darwin-amd64-UNSUPPORTED.tar.gz");
     testing.assertEqual(picked("linux-amd64"), "jennifer-0.25.0-linux-amd64.tar.gz");
     testing.assertEqual(picked("linux-arm64"), "jennifer-0.25.0-linux-arm64.tar.gz");
+    testing.assertEqual(picked("linux-armv7"), "jennifer-0.25.0-linux-armv7.tar.gz");
+    testing.assertEqual(picked("linux-armv6"), "jennifer-0.25.0-linux-armv6.tar.gz");
+    testing.assertEqual(picked("linux-386"), "jennifer-0.25.0-linux-386.tar.gz");
+    testing.assertEqual(picked("linux-riscv64"), "jennifer-0.25.0-linux-riscv64.tar.gz");
     testing.assertEqual(picked("deb-amd64"), "jennifer_0.25.0_amd64.deb");
     testing.assertEqual(picked("deb-arm64"), "jennifer_0.25.0_arm64.deb");
     testing.assertEqual(picked("openwrt-x86_64"), "jennifer_0.25.0_x86_64.ipk");

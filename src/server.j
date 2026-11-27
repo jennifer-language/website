@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: LGPL-3.0-only
 # SPDX-FileCopyrightText: Copyright (C) 2026 mplx <jennifer@mplx.dev>
-# pragma-jennifer-version: >=0.27.0
+# pragma-jennifer-version: >=0.28.0
 
 /**
  * The website, served by Jennifer's own `httpd` engine.
@@ -419,12 +419,13 @@ func handle(req as httpd.Request, site as Site) {
         return;
     }
 
-    # serveDirEtag is serveDir plus a content-hash ETag, cached by mtime and
-    # size, so a file is hashed once rather than per request - and two replicas
-    # serving the same bytes agree, which the Last-Modified it also sends cannot.
+    # The server is opened with `etag` on, so serveDir sends a content-hash ETag,
+    # cached by mtime and size: a file is hashed once rather than per request,
+    # and two replicas serving the same bytes agree, which the Last-Modified it
+    # also sends cannot.
     if (assetFor($root, $p) != "") {
         httpd.setHeader($req, "Cache-Control", cacheFor($p, $s.dev));
-        httpd.serveDirEtag($req, path.join($root, "public"));
+        httpd.serveDir($req, path.join($root, "public"));
         return;
     }
 
@@ -501,7 +502,7 @@ export func run(root as string, addr as string, workers as int, dev as bool) {
     # and across the module boundary into downloads.j.
     def site as Site init buildSite($root, $dev, kv.open());
 
-    def srv as httpd.Server init httpd.listen($addr);
+    def srv as httpd.Server init httpd.listenWith($addr, httpd.Options{etag: true});
     banner(httpd.address($srv), $workers, $dev);
 
     def pool as list of task of null init [];

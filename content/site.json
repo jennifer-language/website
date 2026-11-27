@@ -5,7 +5,7 @@
     "wordmark": "jennifer",
     "wordmarkSuffix": "programming language",
     "tagline": "Batteries included. Not just in name.",
-    "description": "Jennifer is a batteries-included interpreted programming language: 43 built-in libraries and 80 distributable modules - over 2,300 functions, constants and types - in one self-contained static binary.",
+    "description": "Jennifer is a batteries-included interpreted programming language: 43 built-in libraries and 72 distributable modules - nearly 2,300 functions, constants and types - in one self-contained static binary.",
     "keywords": [
       "Jennifer",
       "Jennifer programming language",
@@ -54,7 +54,7 @@
   "pages": {
     "home": {
       "title": "Jennifer programming language - batteries included",
-      "description": "Jennifer is a batteries-included interpreted programming language: 43 built-in libraries and 80 modules - over 2,300 functions, constants and types - in one self-contained static binary."
+      "description": "Jennifer is a batteries-included interpreted programming language: 43 built-in libraries and 72 modules - nearly 2,300 functions, constants and types - in one self-contained static binary."
     },
     "install": {
       "title": "Install - Jennifer programming language",
@@ -62,7 +62,7 @@
     },
     "projects": {
       "title": "Featured projects - Jennifer programming language",
-      "description": "Real tools written in the Jennifer programming language: Grimoire, a documentation site, a printable PDF and an EPUB from Markdown; jsnake, multiplayer snake for the Linux console; Cantrip, Markdown into slide decks; microGPT, a GPT written from scratch; and Jennifer's Rosetta Code solutions."
+      "description": "Real tools written in the Jennifer programming language: Grimoire, a documentation site, a printable PDF and an EPUB from Markdown; jsnake, multiplayer snake for the Linux console; Cantrip, Markdown into slide decks; microGPT, a GPT written from scratch; distributed, a framework for spreading computations over several machines; and Jennifer's Rosetta Code solutions."
     },
     "showcase": {
       "title": "Showcase - Jennifer programming language",
@@ -118,7 +118,7 @@
     "eyebrow": "an interpreted programming language.",
     "headline": "Batteries included.",
     "headlineAccent": "Not just in name.",
-    "lede": "43 built-in libraries and 80 distributable modules - over 2,300 functions, constants and types - in one self-contained static binary. The libraries and modules ship with the interpreter; there is nothing to install alongside it.",
+    "lede": "43 built-in libraries and 72 distributable modules - nearly 2,300 functions, constants and types - in one self-contained static binary. The libraries and modules ship with the interpreter; there is nothing to install alongside it.",
     "install": "yay -S jennifer-bin",
     "primary": {
       "label": "Read the docs",
@@ -133,7 +133,7 @@
     {
       "value": "1",
       "label": "static binary",
-      "note": "~17 MB, or ~5 MB embeddable"
+      "note": "~18 MB, or ~4.5 MB embeddable"
     },
     {
       "value": "43",
@@ -142,13 +142,13 @@
       "href": "https://docs.jennifer-lang.dev/libraries/index.html"
     },
     {
-      "value": "80",
+      "value": "72",
       "label": "shipped modules",
       "note": "plain .j source you can read and fork",
       "href": "https://docs.jennifer-lang.dev/modules/index.html"
     },
     {
-      "value": "2,300+",
+      "value": "2,200+",
       "label": "functions, constants, types",
       "note": "documented, one cheatsheet"
     },
@@ -189,41 +189,43 @@
     }
   },
   "release": {
-    "eyebrow": "jennifer 0.27.0",
-    "title": "New in 0.27",
-    "lede": "Secrets read safely, credentials only over TLS, stricter parsers, and one way to do each thing - with every old name kept until 0.28.0.",
+    "eyebrow": "jennifer 0.28.0",
+    "title": "New in 0.28",
+    "lede": "Values a sixth of the size, a leaner bundle, libraries that agree on errors and limits, and the removals promised in 0.27.0.",
     "href": "https://github.com/jennifer-language/jennifer/blob/main/CHANGELOG.md",
     "hrefLabel": "Everything that changed, with migration notes",
+    "talkHref": "https://academy.jennifer-lang.dev/talks/mplx/release-0-28/",
+    "talkLabel": "The release talk: what is new, deprecated and breaking",
     "items": [
       {
         "n": "01",
-        "title": "Secrets read safely",
-        "body": "<code>fs.readSecretBytes</code> and <code>readSecretString</code> read a key, token or password file and refuse one that others could read or replace, the way OpenSSH refuses a loose private key. Read-only secret mounts from Docker, Compose and Kubernetes are accepted as they are."
+        "title": "Smaller values, faster runs",
+        "body": "A value takes 48 bytes instead of 272: a list of 921,600 floats peaks at under 200 MB instead of about 1 GB, and the benchmark suite runs in half the time. Calls into a module rebuild nothing, and scans of non-ASCII strings are linear."
       },
       {
         "n": "02",
-        "title": "Credentials only over TLS",
-        "body": "Protocol clients refuse to send an <code>Authorization</code> header, a signed request or a plaintext login over an unencrypted connection to anything but this machine. Each has an explicit opt-in, <code>allowInsecureHttp</code> or <code>allowInsecureAuth</code>, for the lab."
+        "title": "A leaner bundle",
+        "body": "The nine single-vendor modules, from Slack to MikroTik, are decks now, with the same surface: <code>jvc add @deckyard/slack</code>. Every <code>@jennifer</code> deck moved to <code>@deckyard</code>, and the names deprecated in 0.27.0 are gone."
       },
       {
         "n": "03",
-        "title": "Stricter parsers, again",
-        "body": "A second audit of the bundled modules: iCalendar, vCard, MIME, multipart and feeds throw on malformed input instead of guessing, request parsing is bounded in Go, and every reached cap is kind <code>\"limit\"</code>."
+        "title": "Libraries that agree",
+        "body": "Bad input data throws the reading library's own kind, <code>sql</code> requires verified TLS, network calls have default deadlines, caps, timeouts and closed handles look the same everywhere, and text from the OS is validated UTF-8."
       },
       {
         "n": "04",
-        "title": "One way per thing",
-        "body": "Slices replace <code>strings.substring</code> and <code>lists.slice</code>, <code>crypto.deriveKey</code> replaces four key derivation functions, and <code>encoding.encode</code> / <code>decode</code> turn text into bytes, now in UTF-16 and UTF-32 too. The old calls work until 0.28.0, and <code>jennifer lint</code> points at each one."
+        "title": "Bounded resources",
+        "body": "<code>task.setAllocBudget</code> caps what a task may allocate, per request in <code>web</code> too. A child process can run in its own process group, directory and environment, and <code>os.signal</code> stops it with everything it started."
       },
       {
         "n": "05",
-        "title": "New functions",
-        "body": "<code>strings.trimPrefix</code> and cutset trims, <code>lists.sortWith</code> and <code>replicate</code>, <code>json.asFloats</code> for a whole list at once, <code>intl.formatNumber</code>, zero fill and digit grouping in <code>%f</code>, and <code>match</code> on an indexed subject such as <code>$grid[$i][$j]</code>."
+        "title": "New in the libraries",
+        "body": "<code>binary</code> writes numbers as well as reading them, <code>doctree</code> embeds TrueType fonts in its PDFs, <code>soap</code> reads WSDL, <code>fs</code> gains <code>seek</code> and <code>syncDir</code>, and <code>kvstore</code>, <code>session</code>, <code>ratelimit</code> and <code>webhook</code> run on <code>jennifer-tiny</code>."
       },
       {
         "n": "06",
-        "title": "Names that agree",
-        "body": "The conventions survey checked the standard library against one set of rules and renamed thirteen names and five fields: <code>withSkipVerify</code> everywhere, durations that say their unit (<code>timeoutMs</code>, <code>periodSec</code>). The old names stay until 0.28.0."
+        "title": "Tools and platforms",
+        "body": "The profiler writes its report on a signal, so a server is profiled while it runs, by function and source line. <code>lint</code> flags removed API and checks <code>printf</code> formats. Releases add 32-bit ARM, x86 and RISC-V Linux builds."
       }
     ]
   },
@@ -260,7 +262,7 @@
     {
       "n": "06",
       "title": "One binary",
-      "body": "Copy it and run. The interpreter and every built-in library are statically linked; the modules ride along as readable <code>.j</code> files with no compile step. A TinyGo build drops to ~5 MB for embedded and minimal-container use."
+      "body": "Copy it and run. The interpreter and every built-in library are statically linked; the modules ride along as readable <code>.j</code> files with no compile step. A TinyGo build drops to ~4.5 MB for embedded and minimal-container use."
     }
   ],
   "toolchain": {
@@ -557,6 +559,32 @@
         ]
       },
       {
+        "id": "distributed",
+        "title": "distributed",
+        "host": "github.com/jennifer-language/demo-distributed",
+        "tagline": "Distributed computing on your own machines - a master, workers that find it on the network, and jobs cut into tasks.",
+        "body": "A master schedules prioritised jobs; workers discover it by UDP broadcast, pull tasks for the queues they serve and send the results back, and the master combines them. Jobs of equal priority share the slots, tasks are sized by measurement to about two seconds each, a lost task is leased again, and the master keeps its state across restarts. A new kind of computation is one file of six functions; four come with it: word counts, digits of pi, sleep and running programs.",
+        "facts": [
+          "Discovery by UDP broadcast, no address to type",
+          "Leases, heartbeats and retries for lost workers",
+          "Snapshots: a restarted master carries on",
+          "A live terminal screen of jobs and nodes"
+        ],
+        "screen": "$ distributed submit wordcount -f input=data/web.txt.gz -o top=5 --wait\nj1\nj1 Queued: 0/8 tasks, 0% of 4988246 bytes, 0 words\nj1 Running: 12/24 tasks, 15% of 4988246 bytes, 147727 words\nj1 Running: 19/27 tasks, 52% of 4988246 bytes, 488058 words\nj1 Running: 25/27 tasks, 78% of 4988246 bytes, 730463 words\n{\n  \"bytes\": 4988246,\n  \"lines\": 42234,\n  \"words\": 925038,\n  \"distinct\": 15036,",
+        "screenAlt": "A real capture, shortened: a word count of the World English Bible on two workers of two slots each",
+        "code": "git clone \\\n  https://github.com/jennifer-language/demo-distributed\ncd demo-distributed\n./bin/distributed master\n./bin/distributed worker --slots 2",
+        "links": [
+          {
+            "label": "Source",
+            "href": "https://github.com/jennifer-language/demo-distributed"
+          },
+          {
+            "label": "Academy talk",
+            "href": "https://academy.jennifer-lang.dev/talks/mplx/distributed/"
+          }
+        ]
+      },
+      {
         "id": "rosetta",
         "title": "Rosetta Code",
         "host": "github.com/jennifer-language/rosetta",
@@ -643,7 +671,7 @@
         "title": "Featured projects",
         "host": "built with jennifer",
         "href": "/projects",
-        "text": "Real programs written in the language: Grimoire for documentation sites, PDFs and EPUBs, Cantrip for slide decks, jsnake, multiplayer snake for the console, microGPT, a GPT from scratch, and solutions to Rosetta Code tasks."
+        "text": "Real programs written in the language: Grimoire for documentation sites, PDFs and EPUBs, Cantrip for slide decks, jsnake, multiplayer snake for the console, microGPT, a GPT from scratch, distributed, a cluster framework, and solutions to Rosetta Code tasks."
       },
       {
         "kind": "editors",
@@ -689,7 +717,7 @@
       {
         "id": "tarball",
         "label": "Any Linux",
-        "lede": "Download, extract, run. Nothing is written outside the directory: <a href=\"/download/linux-amd64\">x86-64</a> or <a href=\"/download/linux-arm64\">arm64</a>.",
+        "lede": "Download, extract, run. Nothing is written outside the directory: <a href=\"/download/linux-amd64\">x86-64</a>, <a href=\"/download/linux-arm64\">arm64</a>, <a href=\"/download/linux-armv7\">armv7</a>, <a href=\"/download/linux-armv6\">armv6</a>, <a href=\"/download/linux-386\">x86 (32-bit)</a> or <a href=\"/download/linux-riscv64\">riscv64</a>.",
         "code": "tar -xzf jennifer-X.Y.Z-linux-amd64.tar.gz\ncd jennifer-X.Y.Z-linux-amd64\n./jennifer version"
       },
       {
@@ -773,19 +801,19 @@
           "id": "short",
           "label": "One sentence",
           "words": "25 words",
-          "text": "Jennifer is a batteries-included interpreted programming language: 43 built-in libraries and 80 modules ship in one self-contained static binary, free software under the LGPL-3.0-only license."
+          "text": "Jennifer is a batteries-included interpreted programming language: 43 built-in libraries and 72 modules ship in one self-contained static binary, free software under the LGPL-3.0-only license."
         },
         {
           "id": "medium",
           "label": "Short paragraph",
           "words": "49 words",
-          "text": "Jennifer is a batteries-included interpreted programming language. Its 43 built-in libraries and 80 modules, with over 2,300 functions, constants and types, ship in one self-contained static binary. A smaller build, jennifer-tiny, is compiled with TinyGo for embedded systems and minimal containers. Jennifer is free software under the LGPL-3.0-only license."
+          "text": "Jennifer is a batteries-included interpreted programming language. Its 43 built-in libraries and 72 modules, with nearly 2,300 functions, constants and types, ship in one self-contained static binary. A smaller build, jennifer-tiny, is compiled with TinyGo for embedded systems and minimal containers. Jennifer is free software under the LGPL-3.0-only license."
         },
         {
           "id": "long",
           "label": "Long paragraph",
           "words": "101 words",
-          "text": "Jennifer is a batteries-included interpreted programming language. Its 43 built-in libraries and 80 modules, with over 2,300 functions, constants and types, cover databases, JSON, regular expressions, cryptography, HTTP servers and concurrency, and they ship in one self-contained static binary of about 17 MB. A second build, jennifer-tiny, is compiled with TinyGo to about 5 MB for embedded systems and minimal containers. Anything outside the standard library comes as a deck: the jvc package manager installs decks from the Jennifer registry, which lists more than 65 of them. The interpreter is written in Go and is free software under the LGPL-3.0-only license."
+          "text": "Jennifer is a batteries-included interpreted programming language. Its 43 built-in libraries and 72 modules, with nearly 2,300 functions, constants and types, cover databases, JSON, regular expressions, cryptography, HTTP servers and concurrency, and they ship in one self-contained static binary of about 18 MB. A second build, jennifer-tiny, is compiled with TinyGo to about 4.5 MB for embedded systems and minimal containers. Anything outside the standard library comes as a deck: the jvc package manager installs decks from the Jennifer registry, which lists more than 65 of them. The interpreter is written in Go and is free software under the LGPL-3.0-only license."
         }
       ]
     },
@@ -803,7 +831,7 @@
         },
         {
           "label": "Current version",
-          "value": "0.27.0"
+          "value": "0.28.0"
         },
         {
           "label": "First release",
@@ -811,11 +839,11 @@
         },
         {
           "label": "Standard library",
-          "value": "43 built-in libraries and 80 modules: over 2,300 functions, constants and types"
+          "value": "43 built-in libraries and 72 modules: nearly 2,300 functions, constants and types"
         },
         {
           "label": "Distribution",
-          "value": "One self-contained static binary, <code>jennifer</code> (about 17 MB), and <code>jennifer-tiny</code> (about 5 MB) for embedded systems and minimal containers"
+          "value": "One self-contained static binary, <code>jennifer</code> (about 18 MB), and <code>jennifer-tiny</code> (about 4.5 MB) for embedded systems and minimal containers"
         },
         {
           "label": "Packages",
