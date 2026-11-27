@@ -571,7 +571,7 @@
           "A live terminal screen of jobs and nodes"
         ],
         "screen": "$ distributed submit wordcount -f input=data/web.txt.gz -o top=5 --wait\nj1\nj1 Queued: 0/8 tasks, 0% of 4988246 bytes, 0 words\nj1 Running: 12/24 tasks, 15% of 4988246 bytes, 147727 words\nj1 Running: 19/27 tasks, 52% of 4988246 bytes, 488058 words\nj1 Running: 25/27 tasks, 78% of 4988246 bytes, 730463 words\n{\n  \"bytes\": 4988246,\n  \"lines\": 42234,\n  \"words\": 925038,\n  \"distinct\": 15036,",
-        "screenAlt": "A real capture, shortened: a word count of the World English Bible on two workers of two slots each",
+        "screenAlt": "A real capture, shortened: a word count of the World English Bible™ on two workers of two slots each",
         "code": "git clone \\\n  https://github.com/jennifer-language/demo-distributed\ncd demo-distributed\n./bin/distributed master\n./bin/distributed worker --slots 2",
         "links": [
           {
