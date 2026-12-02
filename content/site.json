@@ -181,6 +181,24 @@
         "level": "advanced",
         "text": "JWT algorithm pinning, argon2id, TOTP, OAuth2 with PKCE and ACME.",
         "href": "https://academy.jennifer-lang.dev/talks/mplx/crypto/"
+      },
+      {
+        "title": "Your first command-line tool",
+        "level": "beginner",
+        "text": "Arguments and --help, friendly errors, exit codes, colour and installing it as a command.",
+        "href": "https://academy.jennifer-lang.dev/talks/mplx/cli-tool/"
+      },
+      {
+        "title": "Talking to LLMs from Jennifer",
+        "level": "intermediate",
+        "text": "Claude, GPT and Gemini side by side: conversations, tool use, typed errors and retries.",
+        "href": "https://academy.jennifer-lang.dev/talks/mplx/llm-decks/"
+      },
+      {
+        "title": "Build your own GPT",
+        "level": "advanced",
+        "text": "A scalar autodiff engine and a char-level transformer, trained on every core with spawn.",
+        "href": "https://academy.jennifer-lang.dev/talks/mplx/microgpt/"
       }
     ],
     "more": {
@@ -663,15 +681,16 @@
         "title": "Deckyard",
         "host": "github.com/deckyard",
         "href": "https://github.com/deckyard",
-        "text": "Community decks, run independently of the Jennifer project: RouterOS and Steam clients, spreadsheets, GPX and GeoJSON, MP3 tags, bioinformatics and more.",
+        "text": "Community decks, run independently of the Jennifer project: RouterOS, Telegram and Discord clients, spreadsheets, GPX and GeoJSON, MP3 tags, bioinformatics and more.",
         "external": true
       },
       {
-        "kind": "projects",
-        "title": "Featured projects",
-        "host": "built with jennifer",
-        "href": "/projects",
-        "text": "Real programs written in the language: Grimoire for documentation sites, PDFs and EPUBs, Cantrip for slide decks, jsnake, multiplayer snake for the console, microGPT, a GPT from scratch, distributed, a cluster framework, and solutions to Rosetta Code tasks."
+        "kind": "community",
+        "title": "Skiffyard",
+        "host": "github.com/skiffyard",
+        "href": "https://github.com/skiffyard",
+        "text": "Deckyard's sister organisation for smaller community decks: the same requirements, a maintainer's review instead of a vote. A Steam client, TMDB, Commodore disk images, a Z-machine, text transforms and more.",
+        "external": true
       },
       {
         "kind": "editors",
@@ -827,7 +846,7 @@
         },
         {
           "label": "What it is",
-          "value": "A batteries-included interpreted programming language"
+          "value": "A highly optimized batteries-included interpreted programming language"
         },
         {
           "label": "Current version",
@@ -894,7 +913,9 @@
         {
           "label": "Community decks",
           "text": "github.com/deckyard",
-          "href": "https://github.com/deckyard"
+          "href": "https://github.com/deckyard",
+          "text2": "github.com/skiffyard",
+          "href2": "https://github.com/skiffyard"
         }
       ]
     },

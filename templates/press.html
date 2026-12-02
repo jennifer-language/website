@@ -54,7 +54,7 @@
       {{- range .press.facts.links }}
       <div class="press-fact">
         <dt class="mono">{{ .label | html }}</dt>
-        <dd><a href="{{ .href }}" target="_blank" rel="noopener noreferrer">{{ .text | html }}<span class="ext" aria-hidden="true">&#8599;</span></a></dd>
+        <dd><a href="{{ .href }}" target="_blank" rel="noopener noreferrer">{{ .text | html }}<span class="ext" aria-hidden="true">&#8599;</span></a>{{ if .text2 }}, <a href="{{ .href2 }}" target="_blank" rel="noopener noreferrer">{{ .text2 | html }}<span class="ext" aria-hidden="true">&#8599;</span></a>{{ end }}</dd>
       </div>
       {{- end }}
     </dl>
