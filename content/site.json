@@ -207,43 +207,43 @@
     }
   },
   "release": {
-    "eyebrow": "jennifer 0.28.0",
-    "title": "New in 0.28",
-    "lede": "Values a sixth of the size, a leaner bundle, libraries that agree on errors and limits, and the removals promised in 0.27.0.",
+    "eyebrow": "jennifer 0.29.0",
+    "title": "New in 0.29",
+    "lede": "Post-quantum cryptography, typed functions, a debugger and a sampling profiler, streaming and new binary formats, and a core that copies less.",
     "href": "https://github.com/jennifer-language/jennifer/blob/main/CHANGELOG.md",
     "hrefLabel": "Everything that changed, with migration notes",
-    "talkHref": "https://academy.jennifer-lang.dev/talks/mplx/release-0-28/",
-    "talkLabel": "The release talk: what is new, deprecated and breaking",
+    "talkHref": "https://academy.jennifer-lang.dev/talks/mplx/post-quantum/",
+    "talkLabel": "The post-quantum talk: what to use now, and what next",
     "items": [
       {
         "n": "01",
-        "title": "Smaller values, faster runs",
-        "body": "A value takes 48 bytes instead of 272: a list of 921,600 floats peaks at under 200 MB instead of about 1 GB, and the benchmark suite runs in half the time. Calls into a module rebuild nothing, and scans of non-ASCII strings are linear."
+        "title": "Post-quantum cryptography",
+        "body": "Hybrid HPKE with ML-KEM (<code>crypto.wrap(\"hpke-mlkem768x25519\", ...)</code>, and the NIST-curve suites for CNSA 2.0), ML-KEM-1024, ML-DSA signatures and keys as PEM, and TLS that negotiates X25519MLKEM768 by default, in clients and servers alike."
       },
       {
         "n": "02",
-        "title": "A leaner bundle",
-        "body": "The nine single-vendor modules, from Slack to MikroTik, are decks now, with the same surface: <code>jvc add @deckyard/slack</code>. Every <code>@jennifer</code> deck moved to <code>@deckyard</code>, and the names deprecated in 0.27.0 are gone."
+        "title": "Typed functions",
+        "body": "Functions declare what they return (<code>func parse(s as string) as Tree</code>), and a function value carries its signature (<code>func(string, int) as bool</code>), checked where it is bound. Library and module functions are values too, and the bundled modules are typed throughout."
       },
       {
         "n": "03",
-        "title": "Libraries that agree",
-        "body": "Bad input data throws the reading library's own kind, <code>sql</code> requires verified TLS, network calls have default deadlines, caps, timeouts and closed handles look the same everywhere, and text from the OS is validated UTF-8."
+        "title": "Debugger and sampling profiler",
+        "body": "<code>jennifer debug</code> stops at breakpoints by line or function, steps, and prints a stopped task's stack, locals and expressions. <code>jennifer profile --sample</code> profiles a running server at close to full speed."
       },
       {
         "n": "04",
-        "title": "Bounded resources",
-        "body": "<code>task.setAllocBudget</code> caps what a task may allocate, per request in <code>web</code> too. A child process can run in its own process group, directory and environment, and <code>os.signal</code> stops it with everything it started."
+        "title": "Streaming and binary formats",
+        "body": "HTTP bodies read and sent as they arrive (<code>http.openStream</code>, <code>sendFile</code>), server-sent events in <code>sse</code>, a streaming <code>xml</code> reader, and the <code>cbor</code>, <code>msgpack</code> and <code>protobuf</code> libraries."
       },
       {
         "n": "05",
         "title": "New in the libraries",
-        "body": "<code>binary</code> writes numbers as well as reading them, <code>doctree</code> embeds TrueType fonts in its PDFs, <code>soap</code> reads WSDL, <code>fs</code> gains <code>seek</code> and <code>syncDir</code>, and <code>kvstore</code>, <code>session</code>, <code>ratelimit</code> and <code>webhook</code> run on <code>jennifer-tiny</code>."
+        "body": "A <code>heap</code> priority queue, IANA time zones in <code>time</code>, <code>strings.graphemes</code>, Unix domain sockets with file-descriptor passing, <code>plugin.load</code> for modules chosen at run time, and the RC4 and LZW that PDF files need."
       },
       {
         "n": "06",
-        "title": "Tools and platforms",
-        "body": "The profiler writes its report on a signal, so a server is profiled while it runs, by function and source line. <code>lint</code> flags removed API and checks <code>printf</code> formats. Releases add 32-bit ARM, x86 and RISC-V Linux builds."
+        "title": "Stricter and faster",
+        "body": "Every bundled module went through a full validation, and malformed input is refused rather than guessed at. Values move instead of being copied at their last use, and what 0.28.0 deprecated is gone, as promised."
       }
     ]
   },
@@ -850,7 +850,7 @@
         },
         {
           "label": "Current version",
-          "value": "0.28.0"
+          "value": "0.29.0"
         },
         {
           "label": "First release",

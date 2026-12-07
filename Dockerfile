@@ -15,7 +15,7 @@
 #   docker run --rm -v /run/jennifer:/run/jennifer jennifer-website \
 #       run bin/serve --addr unix:/run/jennifer/site.sock
 #
-FROM ghcr.io/jennifer-language/jennifer:0.28
+FROM ghcr.io/jennifer-language/jennifer:0.29
 
 ARG VERSION=dev
 LABEL org.opencontainers.image.title="Jennifer website" \
@@ -23,7 +23,7 @@ LABEL org.opencontainers.image.title="Jennifer website" \
       org.opencontainers.image.url="https://www.jennifer-lang.dev" \
       org.opencontainers.image.source="https://github.com/jennifer-language/website" \
       org.opencontainers.image.licenses="LGPL-3.0-only" \
-      org.opencontainers.image.base.name="ghcr.io/jennifer-language/jennifer:0.28" \
+      org.opencontainers.image.base.name="ghcr.io/jennifer-language/jennifer:0.29" \
       org.opencontainers.image.version="${VERSION}"
 
 # The base image runs as the unprivileged `jennifer` user (uid 10001); root is

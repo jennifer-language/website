@@ -203,7 +203,7 @@ docker run --rm -p 8080:8080 jennifer-website
 ```
 
 The base image is
-[`ghcr.io/jennifer-language/jennifer:0.28`](https://github.com/jennifer-language/jennifer/pkgs/container/jennifer),
+[`ghcr.io/jennifer-language/jennifer:0.29`](https://github.com/jennifer-language/jennifer/pkgs/container/jennifer),
 so the image is the interpreter plus this repository - no other runtime. The
 build lints every `.j` file with the interpreter that will run them, and the
 `HEALTHCHECK` is itself a Jennifer program (`bin/healthcheck`), so the image
