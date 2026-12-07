@@ -136,7 +136,7 @@
       "note": "~20 MB, or ~6 MB embeddable"
     },
     {
-      "value": "43",
+      "value": "48",
       "label": "built-in libraries",
       "note": "sql, json, regex, crypto, httpd, task ...",
       "href": "https://docs.jennifer-lang.dev/libraries/index.html"
@@ -148,12 +148,12 @@
       "href": "https://docs.jennifer-lang.dev/modules/index.html"
     },
     {
-      "value": "2,200+",
+      "value": "2,500+",
       "label": "functions, constants, types",
       "note": "documented, one cheatsheet"
     },
     {
-      "value": "65+",
+      "value": "60+",
       "label": "decks",
       "note": "extra packages for your needs",
       "href": "https://registry.jennifer-lang.dev/browse"
