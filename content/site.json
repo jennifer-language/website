@@ -5,7 +5,7 @@
     "wordmark": "jennifer",
     "wordmarkSuffix": "programming language",
     "tagline": "Batteries included. Not just in name.",
-    "description": "Jennifer is a batteries-included interpreted programming language: 43 built-in libraries and 72 distributable modules - nearly 2,300 functions, constants and types - in one self-contained static binary.",
+    "description": "Jennifer is a batteries-included interpreted programming language: 48 built-in libraries and 72 distributable modules - over 2,500 functions, constants and types - in one self-contained static binary.",
     "keywords": [
       "Jennifer",
       "Jennifer programming language",
@@ -54,7 +54,7 @@
   "pages": {
     "home": {
       "title": "Jennifer programming language - batteries included",
-      "description": "Jennifer is a batteries-included interpreted programming language: 43 built-in libraries and 72 modules - nearly 2,300 functions, constants and types - in one self-contained static binary."
+      "description": "Jennifer is a batteries-included interpreted programming language: 48 built-in libraries and 72 modules - over 2,500 functions, constants and types - in one self-contained static binary."
     },
     "install": {
       "title": "Install - Jennifer programming language",
@@ -118,7 +118,7 @@
     "eyebrow": "an interpreted programming language.",
     "headline": "Batteries included.",
     "headlineAccent": "Not just in name.",
-    "lede": "43 built-in libraries and 72 distributable modules - nearly 2,300 functions, constants and types - in one self-contained static binary. The libraries and modules ship with the interpreter; there is nothing to install alongside it.",
+    "lede": "48 built-in libraries and 72 distributable modules - over 2,500 functions, constants and types - in one self-contained static binary. The libraries and modules ship with the interpreter; there is nothing to install alongside it.",
     "install": "yay -S jennifer-bin",
     "primary": {
       "label": "Read the docs",
@@ -133,7 +133,7 @@
     {
       "value": "1",
       "label": "static binary",
-      "note": "~18 MB, or ~4.5 MB embeddable"
+      "note": "~20 MB, or ~6 MB embeddable"
     },
     {
       "value": "43",
@@ -177,10 +177,10 @@
         "href": "https://academy.jennifer-lang.dev/talks/mplx/security/"
       },
       {
-        "title": "Crypto, tokens and certificates",
+        "title": "Post-quantum cryptography (PQC)",
         "level": "advanced",
-        "text": "JWT algorithm pinning, argon2id, TOTP, OAuth2 with PKCE and ACME.",
-        "href": "https://academy.jennifer-lang.dev/talks/mplx/crypto/"
+        "text": "Harvest now, decrypt later: ML-KEM, hybrid HPKE, ML-DSA, quantum-safe TLS and a migration checklist.",
+        "href": "https://academy.jennifer-lang.dev/talks/mplx/post-quantum/"
       },
       {
         "title": "Your first command-line tool",
@@ -280,7 +280,7 @@
     {
       "n": "06",
       "title": "One binary",
-      "body": "Copy it and run. The interpreter and every built-in library are statically linked; the modules ride along as readable <code>.j</code> files with no compile step. A TinyGo build drops to ~4.5 MB for embedded and minimal-container use."
+      "body": "Copy it and run. The interpreter and every built-in library are statically linked; the modules ride along as readable <code>.j</code> files with no compile step. A TinyGo build drops to ~6 MB for embedded and minimal-container use."
     }
   ],
   "toolchain": {
@@ -607,9 +607,9 @@
         "title": "Rosetta Code",
         "host": "github.com/jennifer-language/rosetta",
         "tagline": "Jennifer solutions to Rosetta Code tasks - each one run and checked again on every release.",
-        "body": "Rosetta Code solves the same programming tasks in hundreds of languages, side by side. This repository is the master copy of the Jennifer solutions: 51 tasks so far, from FizzBuzz to the N-queens problem and a Mandelbrot set. Each one is formatted, linted, run and compared with its expected output before it goes on the wiki, and again on every release and every week against the interpreter's <code>main</code> branch, so a solution never goes stale unnoticed.",
+        "body": "Rosetta Code solves the same programming tasks in hundreds of languages, side by side. This repository is the master copy of the Jennifer solutions: 68 tasks so far, from FizzBuzz to the N-queens problem and a Mandelbrot set. Each one is formatted, linted, run and compared with its expected output before it goes on the wiki, and again on every release and every week against the interpreter's <code>main</code> branch, so a solution never goes stale unnoticed.",
         "facts": [
-          "51 tasks, two of them over the network",
+          "68 tasks, two of them over the network",
           "Checked on the release and on main, weekly",
           "MIT-0: copy a solution anywhere",
           "One script prints a task's wiki section"
@@ -697,7 +697,7 @@
         "title": "Editor support",
         "host": "editors/",
         "href": "https://github.com/jennifer-language/jennifer/tree/main/editors",
-        "text": "A drop-in Vim / Neovim plugin, a VS Code extension, a Sublime Text syntax, a TextMate grammar for JetBrains IDEs and other TextMate editors, and a highlight.js definition for static sites.",
+        "text": "A drop-in Vim / Neovim plugin, a VS Code extension, a Sublime Text syntax, a TextMate grammar for JetBrains IDEs and other TextMate editors, a highlight.js definition for static sites, a Chroma lexer for Forgejo, Gitea and Hugo, and a Pygments lexer for Sphinx and MkDocs.",
         "external": true
       },
       {
@@ -748,7 +748,7 @@
       {
         "id": "openwrt",
         "label": "OpenWRT",
-        "lede": "The static <code>jennifer</code> as an <code>.ipk</code>: <a href=\"/download/openwrt-x86_64\">x86-64</a> or <a href=\"/download/openwrt-aarch64\">aarch64</a>. It needs about 15 MB of storage and 64 MB of RAM or more, so pick a roomy device or extroot.",
+        "lede": "The static <code>jennifer</code> as an <code>.ipk</code>: <a href=\"/download/openwrt-x86_64\">x86-64</a> or <a href=\"/download/openwrt-aarch64\">aarch64</a>. It needs about 25 MB of storage and 64 MB of RAM or more, so pick a roomy device or extroot.",
         "code": "opkg install ./jennifer_X.Y.Z_x86_64.ipk\n\n# any aarch64 subtarget:\nopkg install --force-architecture \\\n  ./jennifer_X.Y.Z_aarch64_generic.ipk"
       },
       {
@@ -820,19 +820,19 @@
           "id": "short",
           "label": "One sentence",
           "words": "25 words",
-          "text": "Jennifer is a batteries-included interpreted programming language: 43 built-in libraries and 72 modules ship in one self-contained static binary, free software under the LGPL-3.0-only license."
+          "text": "Jennifer is a batteries-included interpreted programming language: 48 built-in libraries and 72 modules ship in one self-contained static binary, free software under the LGPL-3.0-only license."
         },
         {
           "id": "medium",
           "label": "Short paragraph",
           "words": "49 words",
-          "text": "Jennifer is a batteries-included interpreted programming language. Its 43 built-in libraries and 72 modules, with nearly 2,300 functions, constants and types, ship in one self-contained static binary. A smaller build, jennifer-tiny, is compiled with TinyGo for embedded systems and minimal containers. Jennifer is free software under the LGPL-3.0-only license."
+          "text": "Jennifer is a batteries-included interpreted programming language. Its 48 built-in libraries and 72 modules, with over 2,500 functions, constants and types, ship in one self-contained static binary. A smaller build, jennifer-tiny, is compiled with TinyGo for embedded systems and minimal containers. Jennifer is free software under the LGPL-3.0-only license."
         },
         {
           "id": "long",
           "label": "Long paragraph",
           "words": "101 words",
-          "text": "Jennifer is a batteries-included interpreted programming language. Its 43 built-in libraries and 72 modules, with nearly 2,300 functions, constants and types, cover databases, JSON, regular expressions, cryptography, HTTP servers and concurrency, and they ship in one self-contained static binary of about 18 MB. A second build, jennifer-tiny, is compiled with TinyGo to about 4.5 MB for embedded systems and minimal containers. Anything outside the standard library comes as a deck: the jvc package manager installs decks from the Jennifer registry, which lists more than 65 of them. The interpreter is written in Go and is free software under the LGPL-3.0-only license."
+          "text": "Jennifer is a batteries-included interpreted programming language. Its 48 built-in libraries and 72 modules, with over 2,500 functions, constants and types, cover databases, JSON, regular expressions, cryptography, HTTP servers and concurrency, and they ship in one self-contained static binary of about 20 MB. A second build, jennifer-tiny, is compiled with TinyGo to about 6 MB for embedded systems and minimal containers. Anything outside the standard library comes as a deck: the jvc package manager installs decks from the Jennifer registry, which lists more than 60 of them. The interpreter is written in Go and is free software under the LGPL-3.0-only license."
         }
       ]
     },
@@ -858,15 +858,15 @@
         },
         {
           "label": "Standard library",
-          "value": "43 built-in libraries and 72 modules: nearly 2,300 functions, constants and types"
+          "value": "48 built-in libraries and 72 modules: over 2,500 functions, constants and types"
         },
         {
           "label": "Distribution",
-          "value": "One self-contained static binary, <code>jennifer</code> (about 18 MB), and <code>jennifer-tiny</code> (about 4.5 MB) for embedded systems and minimal containers"
+          "value": "One self-contained static binary, <code>jennifer</code> (about 20 MB), and <code>jennifer-tiny</code> (about 6 MB) for embedded systems and minimal containers"
         },
         {
           "label": "Packages",
-          "value": "Decks, installed with <code>jvc</code> from the registry: 65+ decks"
+          "value": "Decks, installed with <code>jvc</code> from the registry: 60+ decks"
         },
         {
           "label": "Written in",
