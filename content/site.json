@@ -210,8 +210,8 @@
     "eyebrow": "jennifer 0.29.0",
     "title": "New in 0.29",
     "lede": "Post-quantum cryptography, typed functions, a debugger and a sampling profiler, streaming and new binary formats, and a core that copies less.",
-    "href": "https://github.com/jennifer-language/jennifer/blob/main/CHANGELOG.md",
-    "hrefLabel": "Everything that changed, with migration notes",
+    "href": "https://github.com/jennifer-language/jennifer/releases/tag/0.29.0",
+    "hrefLabel": "Release notes: everything that changed, with migration notes",
     "talkHref": "https://academy.jennifer-lang.dev/talks/mplx/post-quantum/",
     "talkLabel": "The post-quantum talk: what to use now, and what next",
     "items": [
