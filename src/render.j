@@ -31,7 +31,7 @@ func read(root as string, name as string) {
  * @param data {json.Value} the data tree to render against
  * @return {string} the finished HTML document
  */
-export func page(root as string, name as string, data as json.Value) {
+export func page(root as string, name as string, data as json.Value) as string {
     def set as tengine.Set init tengine.newSet();
     $set = tengine.add($set, "base", read($root, "base.html"));
     $set = tengine.add($set, "partials", read($root, "partials.html"));

@@ -496,7 +496,7 @@ func banner(addr as string, workers as int, dev as bool) {
  * @param dev {bool} re-read content and templates on every request
  * @return {null}
  */
-export func run(root as string, addr as string, workers as int, dev as bool) {
+export func run(root as string, addr as string, workers as int, dev as bool) as null {
     # One cache for the release lookups, opened here and shared by every worker:
     # a kv handle carries its backing map across a value copy, across `spawn`
     # and across the module boundary into downloads.j.

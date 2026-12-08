@@ -81,7 +81,7 @@ def const ASSETS as map of string to Rule init {
  * @param alias {string} the name after /download/
  * @return {string} the asset's URL, or "" when this release has no such asset
  */
-export func assetIn(release as json.Value, alias as string) {
+export func assetIn(release as json.Value, alias as string) as string {
     if (not maps.has(ASSETS, $alias) or not json.has($release, "/assets")) {
         return "";
     }
@@ -160,7 +160,7 @@ func refresh(store as kv.Store) {
  * @param alias {string} the name after /download/, or "" for the release itself
  * @return {string} an absolute URL; the releases page when nothing resolves
  */
-export func target(store as kv.Store, alias as string) {
+export func target(store as kv.Store, alias as string) as string {
     if (not maps.has(ASSETS, $alias)) {
         return RELEASES;
     }
@@ -179,6 +179,6 @@ export func target(store as kv.Store, alias as string) {
  * The aliases this site answers, for the start-up banner.
  * @return {int} how many download aliases resolve to an asset
  */
-export func count() {
+export func count() as int {
     return len(ASSETS);
 }

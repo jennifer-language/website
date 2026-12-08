@@ -87,7 +87,7 @@ func outputFor(root as string, file as string) {
  * @param root {string} the project root directory
  * @return {json.Value} the data tree every template renders against
  */
-export func load(root as string) {
+export func load(root as string) as json.Value {
     def raw as string init fs.readString(path.join($root, "content", "site.json"));
     def data as json.Value init json.decode($raw);
 
@@ -157,7 +157,7 @@ func localizeItems(data as json.Value, at as string, base as string) {
  * @param base {string} the language base, e.g. "/en"
  * @return {json.Value} the tree with its internal links rewritten
  */
-export func localize(data as json.Value, base as string) {
+export func localize(data as json.Value, base as string) as json.Value {
     def out as json.Value init $data;
     $out = localizeItems($out, "/nav", $base);
     $out = localizeItems($out, "/ecosystem/items", $base);
@@ -192,7 +192,7 @@ export func localize(data as json.Value, base as string) {
  * @param data {json.Value} the loaded content tree
  * @return {json.Value} a json list of example nodes
  */
-export func homeExamples(data as json.Value) {
+export func homeExamples(data as json.Value) as json.Value {
     def out as json.Value init json.list();
     def n as int init json.length($data, "/examples");
     for (def i in 0..$n) {

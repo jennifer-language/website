@@ -231,7 +231,7 @@ def const DOC_INDEXES as map of string to string init {
  * @param p {string} the request path, normalized (no trailing slash)
  * @return {string} an absolute URL on the docs host, or "" for "not the manual"
  */
-export func target(p as string) {
+export func target(p as string) as string {
     if (maps.has(DOCS, $p)) {
         return DOCS_HOST + DOCS[$p];
     }
@@ -250,6 +250,6 @@ export func target(p as string) {
  * How many paths the map names, for the start-up banner.
  * @return {int} the number of documentation paths answered with a 301
  */
-export func count() {
+export func count() as int {
     return len(DOCS);
 }
