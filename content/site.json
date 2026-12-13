@@ -5,7 +5,7 @@
     "wordmark": "jennifer",
     "wordmarkSuffix": "programming language",
     "tagline": "Batteries included. Not just in name.",
-    "description": "Jennifer is a batteries-included interpreted programming language: 48 built-in libraries and 72 distributable modules - over 2,500 functions, constants and types - in one self-contained static binary.",
+    "description": "Jennifer is a batteries-included interpreted programming language: 48 built-in libraries and 72 distributable modules - over 2,600 functions, constants and types - in one self-contained static binary.",
     "keywords": [
       "Jennifer",
       "Jennifer programming language",
@@ -54,7 +54,7 @@
   "pages": {
     "home": {
       "title": "Jennifer programming language - batteries included",
-      "description": "Jennifer is a batteries-included interpreted programming language: 48 built-in libraries and 72 modules - over 2,500 functions, constants and types - in one self-contained static binary."
+      "description": "Jennifer is a batteries-included interpreted programming language: 48 built-in libraries and 72 modules - over 2,600 functions, constants and types - in one self-contained static binary."
     },
     "install": {
       "title": "Install - Jennifer programming language",
@@ -118,7 +118,7 @@
     "eyebrow": "an interpreted programming language.",
     "headline": "Batteries included.",
     "headlineAccent": "Not just in name.",
-    "lede": "48 built-in libraries and 72 distributable modules - over 2,500 functions, constants and types - in one self-contained static binary. The libraries and modules ship with the interpreter; there is nothing to install alongside it.",
+    "lede": "48 built-in libraries and 72 distributable modules - over 2,600 functions, constants and types - in one self-contained static binary. The libraries and modules ship with the interpreter; there is nothing to install alongside it.",
     "install": "yay -S jennifer-bin",
     "primary": {
       "label": "Read the docs",
@@ -148,12 +148,12 @@
       "href": "https://docs.jennifer-lang.dev/modules/index.html"
     },
     {
-      "value": "2,500+",
+      "value": "2,600+",
       "label": "functions, constants, types",
       "note": "documented, one cheatsheet"
     },
     {
-      "value": "60+",
+      "value": "65+",
       "label": "decks",
       "note": "extra packages for your needs",
       "href": "https://registry.jennifer-lang.dev/browse"
@@ -207,43 +207,43 @@
     }
   },
   "release": {
-    "eyebrow": "jennifer 0.29.0",
-    "title": "New in 0.29",
-    "lede": "Post-quantum cryptography, typed functions, a debugger and a sampling profiler, streaming and new binary formats, and a core that copies less.",
-    "href": "https://github.com/jennifer-language/jennifer/releases/tag/0.29.0",
+    "eyebrow": "jennifer 0.30.0",
+    "title": "New in 0.30",
+    "lede": "A document model that reads HTML and writes Markdown, reST and MyST, linked and tagged PDF, a language server, editor debugging, and jennifer fix for what 0.29.0 deprecated.",
+    "href": "https://github.com/jennifer-language/jennifer/releases/tag/0.30.0",
     "hrefLabel": "Release notes: everything that changed, with migration notes",
-    "talkHref": "https://academy.jennifer-lang.dev/talks/mplx/release-0-29/",
-    "talkLabel": "The 0.29 talk: what's new, what's deprecated, what breaks",
+    "talkHref": "https://academy.jennifer-lang.dev/talks/mplx/release-0-30/",
+    "talkLabel": "The 0.30 talk: what's new, what's removed, what breaks",
     "items": [
       {
         "n": "01",
-        "title": "Post-quantum cryptography",
-        "body": "Hybrid HPKE with ML-KEM (<code>crypto.wrap(\"hpke-mlkem768x25519\", ...)</code>, and the NIST-curve suites for CNSA 2.0), ML-KEM-1024, ML-DSA signatures and keys as PEM, and TLS that negotiates X25519MLKEM768 by default, in clients and servers alike."
+        "title": "Documents in and out",
+        "body": "<code>doctree.fromHtml</code> reads HTML as a document tree, and <code>markdown.write</code>, <code>rst.write</code>, <code>myst.write</code> and <code>renderText</code> write a tree back, read back and compared before it is returned. <code>doctree.losses</code> lists what a target would drop before anything is written."
       },
       {
         "n": "02",
-        "title": "Typed functions",
-        "body": "Functions declare what they return (<code>func parse(s as string) as Tree</code>), and a function value carries its signature (<code>func(string, int) as bool</code>), checked where it is bound. Library and module functions are values too, and the bundled modules are typed throughout."
+        "title": "Linked, numbered, tagged PDF",
+        "body": "Links and contents entries in a PDF are clickable, <code>doctree.number</code> numbers headings, figures and tables, and <code>checkLinks</code> finds targets that land nowhere. <code>PdfOptions.tagged</code> writes PDF/UA-1, <code>pdfa: \"2b\"</code> PDF/A-2b. Trees carry maths, metadata and source positions."
       },
       {
         "n": "03",
-        "title": "Debugger and sampling profiler",
-        "body": "<code>jennifer debug</code> stops at breakpoints by line or function, steps, and prints a stopped task's stack, locals and expressions. <code>jennifer profile --sample</code> profiles a running server at close to full speed."
+        "title": "A language server",
+        "body": "<code>jennifer lsp</code> gives editors diagnostics, formatting, hover, completion, go to definition across <code>import</code> and <code>vendor/</code>, rename and <code>jennifer fix</code> code actions. Setup for VS Code, Neovim, Helix, Zed and Sublime Text is in <code>editors/</code>."
       },
       {
         "n": "04",
-        "title": "Streaming and binary formats",
-        "body": "HTTP bodies read and sent as they arrive (<code>http.openStream</code>, <code>sendFile</code>), server-sent events in <code>sse</code>, a streaming <code>xml</code> reader, and the <code>cbor</code>, <code>msgpack</code> and <code>protobuf</code> libraries."
+        "title": "Debugging and API search",
+        "body": "<code>jennifer debug --dap</code> debugs from VS Code, Zed, Helix and Neovim, with conditional breakpoints, logpoints and a thread per task. <code>symbols.json</code>, built from <code>jennifer doc --json</code> and the module docs, indexes every name with its signature and status, for API search."
       },
       {
         "n": "05",
-        "title": "New in the libraries",
-        "body": "A <code>heap</code> priority queue, IANA time zones in <code>time</code>, <code>strings.graphemes</code>, Unix domain sockets with file-descriptor passing, <code>plugin.load</code> for modules chosen at run time, and the RC4 and LZW that PDF files need."
+        "title": "Core and libraries",
+        "body": "A type name that names nothing fails at load, <code>lint</code> reports every parse error at once, and <code>return f($v)</code> and <code>channel.send</code> move instead of copying. <code>s3</code> lists by prefix, <code>protobuf.asText</code> reads any scalar exactly, Markdown parses in linear time."
       },
       {
         "n": "06",
-        "title": "Stricter and faster",
-        "body": "Every bundled module went through a full validation, and malformed input is refused rather than guessed at. Values move instead of being copied at their last use, and what 0.28.0 deprecated is gone, as promised."
+        "title": "Removals, rewritten for you",
+        "body": "What 0.29.0 deprecated is gone, from <code>csv.parseWith</code> to <code>channel.len</code>. <code>jennifer fix</code> shows the rewrite as a diff; <code>-w</code> writes it, formats the files and raises their version pragma, and lists any call no rule can place."
       }
     ]
   },
@@ -306,6 +306,18 @@
       {
         "cmd": "jennifer test app.j",
         "text": "discover and run test methods"
+      },
+      {
+        "cmd": "jennifer debug app.j",
+        "text": "breakpoints and stepping; --dap for the editor"
+      },
+      {
+        "cmd": "jennifer fix -w src/",
+        "text": "rewrite what a release deprecated"
+      },
+      {
+        "cmd": "jennifer lsp",
+        "text": "a language server for your editor"
       },
       {
         "cmd": "jennifer profile app.j",
@@ -697,7 +709,7 @@
         "title": "Editor support",
         "host": "editors/",
         "href": "https://github.com/jennifer-language/jennifer/tree/main/editors",
-        "text": "A drop-in Vim / Neovim plugin, a VS Code extension, a Sublime Text syntax, a TextMate grammar for JetBrains IDEs and other TextMate editors, a highlight.js definition for static sites, a Chroma lexer for Forgejo, Gitea and Hugo, and a Pygments lexer for Sphinx and MkDocs.",
+        "text": "Language server setup for VS Code, Neovim, Helix, Zed and Sublime Text, debugger setup for VS Code, Zed and Helix, a drop-in Vim / Neovim plugin, a VS Code extension, a Sublime Text syntax, a TextMate grammar for JetBrains IDEs and other TextMate editors, a highlight.js definition for static sites, a Chroma lexer for Forgejo, Gitea and Hugo, and a Pygments lexer for Sphinx and MkDocs.",
         "external": true
       },
       {
@@ -826,13 +838,13 @@
           "id": "medium",
           "label": "Short paragraph",
           "words": "49 words",
-          "text": "Jennifer is a batteries-included interpreted programming language. Its 48 built-in libraries and 72 modules, with over 2,500 functions, constants and types, ship in one self-contained static binary. A smaller build, jennifer-tiny, is compiled with TinyGo for embedded systems and minimal containers. Jennifer is free software under the LGPL-3.0-only license."
+          "text": "Jennifer is a batteries-included interpreted programming language. Its 48 built-in libraries and 72 modules, with over 2,600 functions, constants and types, ship in one self-contained static binary. A smaller build, jennifer-tiny, is compiled with TinyGo for embedded systems and minimal containers. Jennifer is free software under the LGPL-3.0-only license."
         },
         {
           "id": "long",
           "label": "Long paragraph",
           "words": "101 words",
-          "text": "Jennifer is a batteries-included interpreted programming language. Its 48 built-in libraries and 72 modules, with over 2,500 functions, constants and types, cover databases, JSON, regular expressions, cryptography, HTTP servers and concurrency, and they ship in one self-contained static binary of about 20 MB. A second build, jennifer-tiny, is compiled with TinyGo to about 6 MB for embedded systems and minimal containers. Anything outside the standard library comes as a deck: the jvc package manager installs decks from the Jennifer registry, which lists more than 60 of them. The interpreter is written in Go and is free software under the LGPL-3.0-only license."
+          "text": "Jennifer is a batteries-included interpreted programming language. Its 48 built-in libraries and 72 modules, with over 2,600 functions, constants and types, cover databases, JSON, regular expressions, cryptography, HTTP servers and concurrency, and they ship in one self-contained static binary of about 20 MB. A second build, jennifer-tiny, is compiled with TinyGo to about 6 MB for embedded systems and minimal containers. Anything outside the standard library comes as a deck: the jvc package manager installs decks from the Jennifer registry, which lists more than 65 of them. The interpreter is written in Go and is free software under the LGPL-3.0-only license."
         }
       ]
     },
@@ -850,7 +862,7 @@
         },
         {
           "label": "Current version",
-          "value": "0.29.0"
+          "value": "0.30.0"
         },
         {
           "label": "First release",
@@ -858,7 +870,7 @@
         },
         {
           "label": "Standard library",
-          "value": "48 built-in libraries and 72 modules: over 2,500 functions, constants and types"
+          "value": "48 built-in libraries and 72 modules: over 2,600 functions, constants and types"
         },
         {
           "label": "Distribution",
@@ -866,7 +878,7 @@
         },
         {
           "label": "Packages",
-          "value": "Decks, installed with <code>jvc</code> from the registry: 60+ decks"
+          "value": "Decks, installed with <code>jvc</code> from the registry: 65+ decks"
         },
         {
           "label": "Written in",
