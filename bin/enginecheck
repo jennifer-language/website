@@ -6,43 +6,18 @@
 /**
  * Refuse an interpreter too old to serve this site.
  *
- * The site answers conditional requests with `httpd.etag`, which arrived in
- * 0.24.0-dev+36, and serves static files through `httpd.serveDir` on a server
- * opened with `httpd.Options{etag: true}` (0.28.0, which the pragma above
- * already requires). `lint` cannot see a missing function: an unknown library
- * function is a runtime error, so an older interpreter lints the site clean and
- * then answers 500 to every request. The container build runs this instead,
- * which turns that into a failed build.
- *
- * The call is made with a deliberately wrong first argument: a missing
- * function raises "unknown function", a present one raises a type error, and
- * only the first is fatal here. That wrong argument is exactly what `lint`'s
- * argument-type check (L110) exists to flag, so the line opts out of it.
+ * Every file of the site declares the floor in its version pragma, the one
+ * above included, but only running a file checks it: `lint` does not, so an
+ * image too old for the site would lint clean, build green and then fail at
+ * start-up. The container build runs this file, which makes that a failed
+ * build. The pragma is the whole check: an interpreter that loads this file
+ * meets the floor of every other as long as they all declare the same one, so
+ * raise them together.
  * @module enginecheck
  * @author mplx <jennifer@mplx.dev>
  * @license LGPL-3.0-only
  */
 
-use httpd;
 use io;
-use strings;
 
-# Every engine call the site makes that the interpreter may be too old to have.
-def const REQUIRED as list of string init ["etag"];
-
-def missing as list of string init [];
-for (def name in REQUIRED) {
-    try {
-        httpd.etag(0, "probe"); # lint-disable: L110
-    } catch (e) {
-        if (strings.contains($e.message, "unknown function")) {
-            $missing[] = "httpd." + $name;
-        }
-    }
-}
-
-if (len($missing) > 0) {
-    io.printf("enginecheck: this interpreter has no %s\n", strings.join($missing, ", "));
-    io.printf("  the site needs 0.24.0-dev+36 or newer - rebuild the base image\n");
-    exit 1;
-}
+io.printf("enginecheck: this interpreter meets the site's floor\n");
