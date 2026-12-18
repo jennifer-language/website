@@ -21,7 +21,7 @@
       "Model Context Protocol"
     ],
     "baseUrl": "https://www.jennifer-lang.dev",
-    "version": "0.27",
+    "version": "0.30",
     "stability": "pre-1.0",
     "license": "LGPL-3.0-only",
     "author": "mplx",
@@ -296,11 +296,11 @@
         "text": "an interactive REPL"
       },
       {
-        "cmd": "jennifer fmt -w src/",
+        "cmd": "jennifer fmt -w src/*.j",
         "text": "canonical formatting"
       },
       {
-        "cmd": "jennifer lint src/",
+        "cmd": "jennifer lint src/*.j",
         "text": "suspect patterns, and every call checked against its signature"
       },
       {
@@ -487,7 +487,7 @@
         "tagline": "Build a documentation site - and a printable PDF or an EPUB - from a directory of Markdown.",
         "body": "What mdBook and MkDocs do, written in Jennifer. Point it at a directory of Markdown: a <code>SUMMARY.md</code> becomes the outline, or the directory tree does. The result is a self-contained static site - themed, searchable, with a dark mode - that works from a web root, a subdirectory or straight off the disk. Jennifer's own documentation is built with it.",
         "facts": [
-          "Ten themes, each with a light and a dark palette",
+          "Eleven themes, each with a light and a dark palette",
           "Full-text search that works over file://",
           "A printable PDF and an EPUB of the whole book",
           "Interface words in English and ten more languages"
@@ -537,15 +537,15 @@
         "tagline": "Turn a Markdown file into a self-contained HTML slideshow - and a PDF.",
         "body": "The input is ordinary Markdown: slides separated by a line of three dashes, front matter at the top, speaker notes in HTML comments - so a deck still reads as a document and diffs like prose. The slideshow is one file with nothing fetched at view time, so it works on a conference laptop with no connection. The PDF is one page per slide at the deck's own ratio, and stays white for a legible handout whatever the theme.",
         "facts": [
-          "13 themes, each light and dark, including all of Grimoire's",
+          "13 themes, each light and dark, ten of them Grimoire's",
           "Keyboard navigation, an overview and presenter notes",
           "Three ratios and four slide transitions",
-          "No network, exec or sql - it runs on jennifer-tiny too"
+          "Building a deck needs no network - it runs on jennifer-tiny too"
         ],
         "image": "/img/projects/cantrip.png",
         "imageWidth": 1288,
         "imageHeight": 362,
-        "imageAlt": "Two slides from Cantrip's example deck: one in the light plain theme, one in the dark midnight theme",
+        "imageAlt": "Two slides from Cantrip's example deck: one in the light plain theme, one in the dark nordic theme",
         "code": "jvc app install \\\n  https://github.com/jennifer-language/cantrip\ncantrip build talk.md",
         "links": [
           {
@@ -619,9 +619,9 @@
         "title": "Rosetta Code",
         "host": "github.com/jennifer-language/rosetta",
         "tagline": "Jennifer solutions to Rosetta Code tasks - each one run and checked again on every release.",
-        "body": "Rosetta Code solves the same programming tasks in hundreds of languages, side by side. This repository is the master copy of the Jennifer solutions: 68 tasks so far, from FizzBuzz to the N-queens problem and a Mandelbrot set. Each one is formatted, linted, run and compared with its expected output before it goes on the wiki, and again on every release and every week against the interpreter's <code>main</code> branch, so a solution never goes stale unnoticed.",
+        "body": "Rosetta Code solves the same programming tasks in hundreds of languages, side by side. This repository is the master copy of the Jennifer solutions: 71 tasks so far, from FizzBuzz to the N-queens problem and a Mandelbrot set. Each one is formatted, linted, run and compared with its expected output before it goes on the wiki, and again on every release and every week against the interpreter's <code>main</code> branch, so a solution never goes stale unnoticed.",
         "facts": [
-          "68 tasks, two of them over the network",
+          "71 tasks, two of them over the network",
           "Checked on the release and on main, weekly",
           "MIT-0: copy a solution anywhere",
           "One script prints a task's wiki section"

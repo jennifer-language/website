@@ -52,12 +52,14 @@ the server drains in-flight requests before the process exits.
 bin/
   serve             the server (executable, shebang)
   healthcheck       container health probe, also Jennifer
+  enginecheck       refuses an interpreter too old for the site (run in the image)
 src/
   server.j          routes, headers, worker pool, shutdown
   content.j         content/ -> one json.Value tree
   redirects.j       the manual's old URLs -> the docs host (301)
   downloads.j       /download/<alias> -> the newest release's asset (302)
   render.j          tengine set assembly
+  *_test.j          overlays for downloads and redirects, run in CI
   highlight.j       Jennifer syntax highlighting (vendored, see below)
 content/
   site.json         every word on the site, and every link
@@ -132,7 +134,7 @@ do. `--dev` sends `no-store` instead, so an edit shows up on reload.
 the filename, so GitHub's own `/releases/latest/download/<name>` shortcut cannot
 be used - the name is not stable. `src/downloads.j` supplies the missing
 indirection: `/download/windows-setup`, `/download/linux-amd64`,
-`/download/deb-arm64`, `/download/openwrt-aarch64` and seven more resolve the
+`/download/deb-arm64`, `/download/openwrt-aarch64` and eleven more resolve the
 newest tag from the GitHub API, cache it for half an hour in a `kv` store the server opens and every worker
 shares, and **302** to that
 release's asset. Bare `/download` - and every failure, from no network to a rate
