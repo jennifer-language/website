@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: LGPL-3.0-only
 # SPDX-FileCopyrightText: Copyright (C) 2026 mplx <jennifer@mplx.dev>
-# pragma-jennifer-version: >=0.30.0
+# pragma-jennifer-version: >=0.31.0
 
 /**
  * Stable download URLs that follow the newest release.
@@ -70,6 +70,7 @@ def const ASSETS as map of string to Rule init {
     "deb-arm64": Rule{needle: "_arm64", suffix: ".deb"},
     "openwrt-x86_64": Rule{needle: "_x86_64", suffix: ".ipk"},
     "openwrt-aarch64": Rule{needle: "_aarch64", suffix: ".ipk"},
+    "vscode": Rule{needle: "vscode", suffix: ".vsix"},
     "manual": Rule{needle: "manual", suffix: ".pdf"}
 };
 

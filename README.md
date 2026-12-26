@@ -134,7 +134,7 @@ do. `--dev` sends `no-store` instead, so an edit shows up on reload.
 the filename, so GitHub's own `/releases/latest/download/<name>` shortcut cannot
 be used - the name is not stable. `src/downloads.j` supplies the missing
 indirection: `/download/windows-setup`, `/download/linux-amd64`,
-`/download/deb-arm64`, `/download/openwrt-aarch64` and eleven more resolve the
+`/download/deb-arm64`, `/download/openwrt-aarch64` and twelve more resolve the
 newest tag from the GitHub API, cache it for half an hour in a `kv` store the server opens and every worker
 shares, and **302** to that
 release's asset. Bare `/download` - and every failure, from no network to a rate
@@ -205,7 +205,7 @@ docker run --rm -p 8080:8080 jennifer-website
 ```
 
 The base image is
-[`ghcr.io/jennifer-language/jennifer:0.30`](https://github.com/jennifer-language/jennifer/pkgs/container/jennifer),
+[`ghcr.io/jennifer-language/jennifer:0.31`](https://github.com/jennifer-language/jennifer/pkgs/container/jennifer),
 so the image is the interpreter plus this repository - no other runtime. The
 build lints every `.j` file with the interpreter that will run them, and the
 `HEALTHCHECK` is itself a Jennifer program (`bin/healthcheck`), so the image

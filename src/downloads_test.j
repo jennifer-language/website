@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: LGPL-3.0-only
 # SPDX-FileCopyrightText: Copyright (C) 2026 mplx <jennifer@mplx.dev>
-# pragma-jennifer-version: >=0.30.0
+# pragma-jennifer-version: >=0.31.0
 
 /**
  * White-box tests for `downloads.j`, run by `jennifer test src/downloads_test.j`.
@@ -16,9 +16,10 @@
 use testing;
 use kv;
 
-# A trimmed copy of what /releases?per_page=1 answered for 0.25.0, keeping the
-# decoys: every archive has a .sha256 beside it, there are two Windows zips and
-# two PDFs, and the OpenWRT feed Makefile rides along with the .ipk packages.
+# A trimmed copy of what /releases?per_page=1 answered for 0.25.0, plus the
+# .vsix releases carry since 0.31.0, keeping the decoys: every archive has a
+# .sha256 beside it, there are two Windows zips and two PDFs, and the OpenWRT
+# feed Makefile rides along with the .ipk packages.
 func release() {
     def names as list of string init [
         "coverage-summary.txt",
@@ -39,6 +40,8 @@ func release() {
         "jennifer-0.25.0-windows-amd64-UNSUPPORTED.zip",
         "jennifer-manual.pdf",
         "jennifer-module-api.pdf",
+        "jennifer-vscode-0.25.0.vsix",
+        "jennifer-vscode-0.25.0.vsix.sha256",
         "jennifer_0.25.0_aarch64_generic.ipk",
         "jennifer_0.25.0_aarch64_generic.ipk.sha256",
         "jennifer_0.25.0_amd64.deb",
@@ -85,6 +88,7 @@ func testEachAliasPicksItsOwnAsset() {
     testing.assertEqual(picked("deb-arm64"), "jennifer_0.25.0_arm64.deb");
     testing.assertEqual(picked("openwrt-x86_64"), "jennifer_0.25.0_x86_64.ipk");
     testing.assertEqual(picked("openwrt-aarch64"), "jennifer_0.25.0_aarch64_generic.ipk");
+    testing.assertEqual(picked("vscode"), "jennifer-vscode-0.25.0.vsix");
     testing.assertEqual(picked("manual"), "jennifer-manual.pdf");
 }
 
