@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: LGPL-3.0-only
 # SPDX-FileCopyrightText: Copyright (C) 2026 mplx <jennifer@mplx.dev>
-# pragma-jennifer-version: >=0.30.0
+# pragma-jennifer-version: >=0.31.0
 
 /**
  * A versioned JSON API with `webapi`: authentication, scopes, validation and
@@ -36,12 +36,6 @@ func publish(ctx as web.Context) {
     webapi.sendJson($ctx, 201, json.set($out, "/by", $who.subject));
 }
 
-# One shim hands the Api to the guard, which webapi.install makes every route's
-# handler: it checks the route's spec, then runs the handler. No closures yet.
-func apiGuard(ctx as web.Context) {
-    return webapi.guard($api, $ctx);
-}
-
 def api as webapi.Api init webapi.new();
 $api = webapi.mount($api, 1, "/v1");
 $api = webapi.authenticator($api, verifyToken);
@@ -58,6 +52,7 @@ def publishing as webapi.Spec init webapi.Spec{
 };
 $api = webapi.post($api, "/publish", publish, $publishing);
 
-def app as web.App init web.new();
-$app = webapi.install($api, $app, apiGuard);
+# attach puts the guard in front of every route: it checks the route's spec,
+# then runs the handler.
+def app as web.App init webapi.attach(web.new(), $api);
 web.run($app, "127.0.0.1:8081");

@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: LGPL-3.0-only
 # SPDX-FileCopyrightText: Copyright (C) 2026 mplx <jennifer@mplx.dev>
-# pragma-jennifer-version: >=0.30.0
+# pragma-jennifer-version: >=0.31.0
 
 /**
  * The website, served by Jennifer's own `httpd` engine.
@@ -502,7 +502,7 @@ export func run(root as string, addr as string, workers as int, dev as bool) as 
     # and across the module boundary into downloads.j.
     def site as Site init buildSite($root, $dev, kv.open());
 
-    def srv as httpd.Server init httpd.listenWith($addr, httpd.Options{etag: true});
+    def srv as httpd.Server init httpd.listen($addr, httpd.Options{etag: true});
     banner(httpd.address($srv), $workers, $dev);
 
     def pool as list of task of null init [];
