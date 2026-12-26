@@ -21,7 +21,7 @@
       "Model Context Protocol"
     ],
     "baseUrl": "https://www.jennifer-lang.dev",
-    "version": "0.30",
+    "version": "0.31",
     "stability": "pre-1.0",
     "license": "LGPL-3.0-only",
     "author": "mplx",
@@ -133,7 +133,7 @@
     {
       "value": "1",
       "label": "static binary",
-      "note": "~20 MB, or ~6 MB embeddable"
+      "note": "~22 MB, or ~6 MB embeddable"
     },
     {
       "value": "48",
@@ -153,7 +153,7 @@
       "note": "documented, one cheatsheet"
     },
     {
-      "value": "65+",
+      "value": "70+",
       "label": "decks",
       "note": "extra packages for your needs",
       "href": "https://registry.jennifer-lang.dev/browse"
@@ -207,43 +207,43 @@
     }
   },
   "release": {
-    "eyebrow": "jennifer 0.30.0",
-    "title": "New in 0.30",
-    "lede": "A document model that reads HTML and writes Markdown, reST and MyST, linked and tagged PDF, a language server, editor debugging, and jennifer fix for what 0.29.0 deprecated.",
-    "href": "https://github.com/jennifer-language/jennifer/releases/tag/0.30.0",
+    "eyebrow": "jennifer 0.31.0",
+    "title": "New in 0.31",
+    "lede": "Func literals, struct fields with defaults and optional options, one name per operation, credentials that stay off plaintext connections, and an orm that means the same on every server.",
+    "href": "https://github.com/jennifer-language/jennifer/releases/tag/0.31.0",
     "hrefLabel": "Release notes: everything that changed, with migration notes",
-    "talkHref": "https://academy.jennifer-lang.dev/talks/mplx/release-0-30/",
-    "talkLabel": "The 0.30 talk: what's new, what's removed, what breaks",
+    "talkHref": "https://academy.jennifer-lang.dev/talks/mplx/release-0-31/",
+    "talkLabel": "The 0.31 talk: what's new, what's deprecated, what breaks",
     "items": [
       {
         "n": "01",
-        "title": "Documents in and out",
-        "body": "<code>doctree.fromHtml</code> reads HTML as a document tree, and <code>markdown.write</code>, <code>rst.write</code>, <code>myst.write</code> and <code>renderText</code> write a tree back, read back and compared before it is returned. <code>doctree.losses</code> lists what a target would drop before anything is written."
+        "title": "Func literals",
+        "body": "<code>func(n as int) as bool { return $n >= $limit; }</code> is a value, wherever an expression may stand. It captures a copy of the locals it reads, so handlers for <code>web</code> routes and <code>args.dispatch</code> carry their configuration without a global. <code>for (def v in $ch)</code> reads a channel until it is closed."
       },
       {
         "n": "02",
-        "title": "Linked, numbered, tagged PDF",
-        "body": "Links and contents entries in a PDF are clickable, <code>doctree.number</code> numbers headings, figures and tables, and <code>checkLinks</code> finds targets that land nowhere. <code>PdfOptions.tagged</code> writes PDF/UA-1, <code>pdfa: \"2b\"</code> PDF/A-2b. Trees carry maths, metadata and source positions."
+        "title": "Defaults and optional options",
+        "body": "A struct field declares its default (<code>tries as int init 3</code>), a literal names only what differs, and a function takes its options as an optional last parameter, <code>opts? as Options</code>. A callback may be <code>null</code>, and <code>lint</code> reports a call that does not test for it."
       },
       {
         "n": "03",
-        "title": "A language server",
-        "body": "<code>jennifer lsp</code> gives editors diagnostics, formatting, hover, completion, go to definition across <code>import</code> and <code>vendor/</code>, rename and <code>jennifer fix</code> code actions. Setup for VS Code, Neovim, Helix, Zed and Sublime Text is in <code>editors/</code>."
+        "title": "One name per operation",
+        "body": "<code>json.decodeWith</code> is <code>json.decode</code> with options, and so are 74 more pairs across the libraries and modules. Argument orders follow one rule, duration fields name their unit. The old names work until 0.32.0, and <code>jennifer fix</code> rewrites them."
       },
       {
         "n": "04",
-        "title": "Debugging and API search",
-        "body": "<code>jennifer debug --dap</code> debugs from VS Code, Zed, Helix and Neovim, with conditional breakpoints, logpoints and a thread per task. <code>symbols.json</code>, built from <code>jennifer doc --json</code> and the module docs, indexes every name with its signature and status, for API search."
+        "title": "Safe by default",
+        "body": "<code>redis</code>, <code>amqp</code>, <code>mqtt</code> and <code>rest</code> refuse to send credentials to another host in plaintext, and <code>dotenv</code> refuses a <code>.env</code> others can read, unless you opt in. The interpreter and every bundled module were validated again: input that was dropped or guessed at is an error."
       },
       {
         "n": "05",
-        "title": "Core and libraries",
-        "body": "A type name that names nothing fails at load, <code>lint</code> reports every parse error at once, and <code>return f($v)</code> and <code>channel.send</code> move instead of copying. <code>s3</code> lists by prefix, <code>protobuf.asText</code> reads any scalar exactly, Markdown parses in linear time."
+        "title": "One orm schema, every server",
+        "body": "The <code>orm</code> gives the same types and values on MySQL, MariaDB and PostgreSQL, with column options, <code>Time</code> columns, exact string comparison and <code>alterColumn</code>. <code>sqlmigrate</code> records a checksum per migration and refuses one that changed after it ran."
       },
       {
         "n": "06",
-        "title": "Removals, rewritten for you",
-        "body": "What 0.29.0 deprecated is gone, from <code>csv.parseWith</code> to <code>channel.len</code>. <code>jennifer fix</code> shows the rewrite as a diff; <code>-w</code> writes it, formats the files and raises their version pragma, and lists any call no rule can place."
+        "title": "Libraries, tools, speed",
+        "body": "<code>plot.gantt</code>, Unicode normalization, <code>kv.update</code> over several keys, <code>math.powInt</code>. <code>jennifer doc NAME</code> answers from the installed version, and each release carries the <a href=\"/download/vscode\">VS Code extension</a>. A top-level <code>$v = f($v)</code> moves instead of copying."
       }
     ]
   },
@@ -306,6 +306,10 @@
       {
         "cmd": "jennifer test app.j",
         "text": "discover and run test methods"
+      },
+      {
+        "cmd": "jennifer doc strings.split",
+        "text": "a signature and its docs, offline"
       },
       {
         "cmd": "jennifer debug app.j",
@@ -774,7 +778,7 @@
         "id": "windows",
         "label": "Windows",
         "badge": "unsupported",
-        "lede": "Also best-effort. Each release carries a <a href=\"/download/windows-setup\">setup.exe installer</a> - it puts <code>jennifer</code> on the PATH, associates <code>.j</code>, and bundles the modules - or a <a href=\"/download/windows-zip\">portable zip</a> if you would rather touch no registry. Unsigned, so SmartScreen asks; Windows 10 or newer.",
+        "lede": "Also best-effort. Each release carries a <a href=\"/download/windows-setup\">setup.exe installer</a> - it puts <code>jennifer</code> on the PATH, associates <code>.j</code>, and bundles the modules - or a <a href=\"/download/windows-zip\">portable zip</a> if you would rather touch no registry; for that one, point <code>JENNIFER_SYSMODDIR</code> at its <code>modules</code> folder. Unsigned, so SmartScreen asks; Windows 10 or newer.",
         "code": "# the installer, or the portable zip:\nExpand-Archive jennifer-X.Y.Z-windows-amd64.zip\n.\\jennifer.exe version"
       },
       {
@@ -844,7 +848,7 @@
           "id": "long",
           "label": "Long paragraph",
           "words": "101 words",
-          "text": "Jennifer is a batteries-included interpreted programming language. Its 48 built-in libraries and 72 modules, with over 2,600 functions, constants and types, cover databases, JSON, regular expressions, cryptography, HTTP servers and concurrency, and they ship in one self-contained static binary of about 20 MB. A second build, jennifer-tiny, is compiled with TinyGo to about 6 MB for embedded systems and minimal containers. Anything outside the standard library comes as a deck: the jvc package manager installs decks from the Jennifer registry, which lists more than 65 of them. The interpreter is written in Go and is free software under the LGPL-3.0-only license."
+          "text": "Jennifer is a batteries-included interpreted programming language. Its 48 built-in libraries and 72 modules, with over 2,600 functions, constants and types, cover databases, JSON, regular expressions, cryptography, HTTP servers and concurrency, and they ship in one self-contained static binary of about 22 MB. A second build, jennifer-tiny, is compiled with TinyGo to about 6 MB for embedded systems and minimal containers. Anything outside the standard library comes as a deck: the jvc package manager installs decks from the Jennifer registry, which lists more than 70 of them. The interpreter is written in Go and is free software under the LGPL-3.0-only license."
         }
       ]
     },
@@ -862,7 +866,7 @@
         },
         {
           "label": "Current version",
-          "value": "0.30.0"
+          "value": "0.31.0"
         },
         {
           "label": "First release",
@@ -874,11 +878,11 @@
         },
         {
           "label": "Distribution",
-          "value": "One self-contained static binary, <code>jennifer</code> (about 20 MB), and <code>jennifer-tiny</code> (about 6 MB) for embedded systems and minimal containers"
+          "value": "One self-contained static binary, <code>jennifer</code> (about 22 MB), and <code>jennifer-tiny</code> (about 6 MB) for embedded systems and minimal containers"
         },
         {
           "label": "Packages",
-          "value": "Decks, installed with <code>jvc</code> from the registry: 65+ decks"
+          "value": "Decks, installed with <code>jvc</code> from the registry: 70+ decks"
         },
         {
           "label": "Written in",
