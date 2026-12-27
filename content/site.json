@@ -62,7 +62,7 @@
     },
     "projects": {
       "title": "Featured projects - Jennifer programming language",
-      "description": "Real tools written in the Jennifer programming language: Grimoire, a documentation site, a printable PDF and an EPUB from Markdown; jsnake, multiplayer snake for the Linux console; Cantrip, Markdown into slide decks; microGPT, a GPT written from scratch; distributed, a framework for spreading computations over several machines; and Jennifer's Rosetta Code solutions."
+      "description": "Real tools written in the Jennifer programming language: Grimoire, a documentation site, a printable PDF and an EPUB from Markdown; jsnake, multiplayer snake for the Linux console; Cantrip, Markdown into slide decks; Lore, a wiki in an SQL database; microGPT, a GPT written from scratch; distributed, a framework for spreading computations over several machines; and Jennifer's Rosetta Code solutions."
     },
     "showcase": {
       "title": "Showcase - Jennifer programming language",
@@ -332,8 +332,12 @@
         "text": "run a web app, reload on change"
       },
       {
-        "cmd": "jennifer tokens / ast",
-        "text": "dump the token stream or the AST"
+        "cmd": "jennifer tokens app.j",
+        "text": "dump the token stream"
+      },
+      {
+        "cmd": "jennifer ast app.j",
+        "text": "dump the syntax tree as JSON"
       }
     ]
   },
@@ -559,6 +563,34 @@
           {
             "label": "Source",
             "href": "https://github.com/jennifer-language/cantrip"
+          }
+        ]
+      },
+      {
+        "id": "lore",
+        "title": "Lore",
+        "host": "lore.jennifer-lang.dev",
+        "tagline": "A small wiki in an SQL database - every revision kept, and the whole of it out again as files, a site or a PDF.",
+        "body": "Pages are written in Markdown, MyST or reStructuredText and kept, with every revision, in PostgreSQL, MySQL or MariaDB. Drafts can be reviewed before they are published, users and groups are Lore's own or come from a sign-in portal, and links that lead nowhere are listed. The wiki is never locked in: it exports as source files, a static site, or a PDF, DOCX or ODT book, and a JSON API reads and writes it.",
+        "facts": [
+          "Three page formats, converted into each other",
+          "History, restore, moves with redirects, and review",
+          "The themes of Grimoire and Cantrip, light and dark",
+          "Docker, Arch Linux and Unraid"
+        ],
+        "image": "/img/projects/lore.png",
+        "imageWidth": 1288,
+        "imageHeight": 400,
+        "imageAlt": "A Lore page with a table, highlighted code and a footnote, in light and dark mode side by side",
+        "code": "git clone \\\n  https://github.com/jennifer-language/lore\ncd lore\nscripts/vendor.sh\n(umask 077; openssl rand -hex 24 > db_password)\ndocker compose up",
+        "links": [
+          {
+            "label": "Website",
+            "href": "https://lore.jennifer-lang.dev/"
+          },
+          {
+            "label": "Source",
+            "href": "https://github.com/jennifer-language/lore"
           }
         ]
       },
