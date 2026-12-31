@@ -21,7 +21,7 @@ use strings;
 use convert;
 use meta;
 
-import "./highlight.j" as highlight;
+import "@jennifer/themes/highlight.j" as highlight;
 
 func examplesDir(root as string) {
     return path.join($root, "content", "examples");
@@ -98,7 +98,7 @@ export func load(root as string) as json.Value {
         def file as string init json.asString($data, $at + "/file");
         def src as string init stripHeader(fs.readString(path.join(examplesDir($root), $file)));
 
-        $data = json.set($data, $at + "/code", highlight.render($src));
+        $data = json.set($data, $at + "/code", highlight.toHtml($src, "jennifer"));
         $data = json.set(
             $data,
             $at + "/lines",
@@ -112,7 +112,7 @@ export func load(root as string) as json.Value {
     def backdropPath as string init path.join($root, "content", "backdrop.j");
     def backdrop as string init stripHeader(fs.readString($backdropPath));
     $data = json.set($data, "/backdrop", json.map());
-    $data = json.set($data, "/backdrop/code", highlight.render($backdrop));
+    $data = json.set($data, "/backdrop/code", highlight.toHtml($backdrop, "jennifer"));
     $data = json.set(
         $data,
         "/backdrop/gutter",
@@ -122,7 +122,7 @@ export func load(root as string) as json.Value {
     $data = json.set(
         $data,
         "/notFound/highlighted",
-        highlight.render(json.asString($data, "/notFound/snippet")));
+        highlight.toHtml(json.asString($data, "/notFound/snippet"), "jennifer"));
 
     # The colophon names the engine that is actually serving the page.
     $data = json.set($data, "/site/engine", meta.VERSION);

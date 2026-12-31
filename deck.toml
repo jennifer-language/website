@@ -1,0 +1,25 @@
+# The manifest: the website's interpreter floor and the deck it vendors. The
+# site is a program, not a library: `bin/serve` is the launcher. It is never
+# published to the registry.
+
+[package]
+name = "@jennifer/website"
+version = "0.1.0"
+description = "The Jennifer website, served by Jennifer's own httpd engine"
+license = "LGPL-3.0-only"
+authors = ["mplx <mplx@jennifer-lang.dev>"]
+# net: `bin/serve` binds a port.
+capabilities = ["net"]
+
+[package.urls]
+homepage = "https://www.jennifer-lang.dev"
+
+[engines]
+jennifer = ">=0.31.0"
+
+[decks]
+"@jennifer/themes" = "^0.2.4"
+
+[sources]
+# Never published: taken from its repository, pinned in camcorder.lock.
+"@jennifer/themes" = "https://git.jennifer-lang.dev/jennifer-language/shared-themes.git"

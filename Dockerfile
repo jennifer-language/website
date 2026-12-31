@@ -4,9 +4,10 @@
 # The Jennifer website, as a container image.
 #
 # The base image is the interpreter itself, so the image is the site plus
-# nothing: no node, no build step, no static site generator. The pages are
+# one vendored deck: no node, no static site generator. The pages are
 # rendered by tengine at start-up and served by Jennifer's httpd engine.
 #
+#   scripts/vendor.sh
 #   docker build -t jennifer-website .
 #   docker run --rm -p 8080:8080 jennifer-website
 #
@@ -33,6 +34,8 @@ WORKDIR /srv/website
 
 COPY --chown=10001:10001 bin/ ./bin/
 COPY --chown=10001:10001 src/ ./src/
+# The highlighter's deck, which git does not carry: run scripts/vendor.sh first.
+COPY --chown=10001:10001 vendor/ ./vendor/
 COPY --chown=10001:10001 content/ ./content/
 COPY --chown=10001:10001 templates/ ./templates/
 COPY --chown=10001:10001 public/ ./public/

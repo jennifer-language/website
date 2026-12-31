@@ -18,17 +18,17 @@ It is written in Jennifer, all the way down:
   server - a pull loop with a pool of `spawn`ed workers and a drained shutdown.
 - **[`tengine`](https://docs.jennifer-lang.dev/modules/tengine.html)** renders
   the pages from a base layout, a set of partials and one page template each.
-- **`src/highlight.j`** colors every code sample - the Jennifer language,
-  highlighted by a Jennifer program.
+- **`highlight.j`** of the shared themes deck colors every code sample - the
+  Jennifer language, highlighted by a Jennifer program.
 
-No JavaScript framework, no CDN, no build step, and nothing fetched at run
-time. The two fonts are self-hosted; the JavaScript is one nine-line script
+No JavaScript framework, no CDN, and nothing fetched at run time. The two fonts are self-hosted; the JavaScript is one nine-line script
 that applies a stored theme before the first paint, plus progressive
 enhancement the site works fine without.
 
 ## Run it
 
 ```sh
+scripts/vendor.sh               # once: the deck in deck.toml, into vendor/
 ./bin/serve                     # http://127.0.0.1:8080/
 ./bin/serve --addr :80          # every interface, port 80
 ./bin/serve --dev               # re-read content and templates on every request
@@ -60,12 +60,15 @@ src/
   downloads.j       /download/<alias> -> the newest release's asset (302)
   render.j          tengine set assembly
   *_test.j          overlays for downloads and redirects, run in CI
-  highlight.j       Jennifer syntax highlighting (vendored, see below)
 content/
   site.json         every word on the site, and every link
   backdrop.j        the program in the tilted editor behind every page
   examples/*.j      the code samples - real programs
   examples/*.out    the output each one actually produced
+scripts/
+  vendor.sh         vendor @jennifer/themes (jvc install, or jvc from a clone)
+deck.toml           the manifest: the interpreter floor and the vendored deck
+camcorder.lock      the pinned commit of @jennifer/themes
 .github/workflows/
   build.yml         check with the shipped interpreter, then build and push
 docker-compose.yml  the whole VPS deployment
@@ -200,6 +203,7 @@ technical sans and nothing else has to move.
 ## Container
 
 ```sh
+scripts/vendor.sh
 docker build -t jennifer-website .
 docker run --rm -p 8080:8080 jennifer-website
 ```
@@ -260,9 +264,10 @@ server {
 - **Domains.** Every external URL is in `content/site.json` under `links`. The
   documentation is linked as `docs.jennifer-lang.dev`; if the docs keep a
   different hostname, that one file is the only place to change it.
-- **`src/highlight.j` is vendored** from
-  [Grimoire](https://grimoire.jennifer-lang.dev) (`src/highlight.j` there),
-  byte-for-byte, so a fix upstream is a straight copy back. It emits
+- **The highlighter is a vendored deck**, `@jennifer/themes`, which Grimoire,
+  cantrip and lore use too. `scripts/vendor.sh` puts it into the gitignored
+  `vendor/` at the commit `camcorder.lock` pins; `jvc update @jennifer/themes`
+  moves to a newer release. It emits
   highlight.js class names (`hljs-keyword`, `hljs-string`, ...), which
   `public/css/site.css` themes.
 - **`JENNIFER.md`** is the language reference for AI assistants working on the

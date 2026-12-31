@@ -40,11 +40,10 @@ jobs:
       # Forgejo they would be its own token, which ghcr.io refuses.
       options: --user root
     steps:
-      # GitHub mounts its own node into a job container; Forgejo's runner does
-      # not, and the image has neither node nor git, which actions/checkout
-      # needs there.
-      - name: Install git and node (Forgejo)
-        if: github.server_url != 'https://github.com'
+      # The image has neither git, which jvc needs, nor node, which
+      # actions/checkout needs on Forgejo: GitHub mounts its own node into a
+      # job container, Forgejo's runner does not.
+      - name: Install git and node
         run: |
           apt-get update
           apt-get install -y --no-install-recommends git nodejs
@@ -54,6 +53,9 @@ jobs:
 
       - name: jennifer version
         run: jennifer version
+
+      - name: Vendor the decks
+        run: scripts/vendor.sh
 
       - name: Every .j file is canonically formatted
         run: |
@@ -112,6 +114,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      # The image copies vendor/, which git does not carry. jvc runs in the
+      # interpreter image, with git added.
+      - name: Vendor the decks
+        run: |
+          docker run --rm --user root --entrypoint sh -v "$PWD:/work" -w /work \
+            ghcr.io/jennifer-language/jennifer:0.31 -euc '
+              apt-get update -qq
+              apt-get install -y -qq --no-install-recommends git > /dev/null
+              scripts/vendor.sh'
 
       - uses: docker/setup-qemu-action@v3
       - uses: docker/setup-buildx-action@v3

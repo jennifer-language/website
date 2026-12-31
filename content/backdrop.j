@@ -6,7 +6,7 @@
  * The program behind the page.
  *
  * This file is not run by the site - it is the source shown in the tilted
- * editor behind every page, highlighted by `src/highlight.j` like every other
+ * editor behind every page, highlighted by `highlight.j` like every other
  * sample here. It is real, lint-clean Jennifer rather than filler, so anyone
  * who leans in and reads the background is reading the language.
  * @module backdrop

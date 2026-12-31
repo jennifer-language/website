@@ -1,5 +1,7 @@
-# Nothing here is generated - the site is served from source. These are just
-# the usual local strays.
+# jvc's vendor tree: rebuilt from camcorder.lock by scripts/vendor.sh
+vendor/
+
+# The usual local strays.
 *.log
 *.swp
 *~

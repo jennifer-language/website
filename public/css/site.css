@@ -1035,7 +1035,7 @@ button {
   color: var(--ember-lt);
 }
 
-/* highlight.js token classes, emitted by src/highlight.j */
+/* highlight.js token classes, emitted by highlight.j of @jennifer/themes */
 .hljs-comment, .hljs-quote { color: var(--syn-comment); font-style: italic; }
 .hljs-keyword { color: var(--syn-keyword); }
 .hljs-type { color: var(--syn-type); }
