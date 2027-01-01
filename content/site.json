@@ -443,7 +443,7 @@
       "file": "09-crypto.j",
       "title": "Signing, sealing, stretching",
       "tab": "crypto",
-      "blurb": "Ed25519 signatures, AES-256-GCM sealing and PBKDF2 key derivation, with the nonce handled for you.",
+      "blurb": "Post-quantum ML-DSA signatures, AES-256-GCM sealing and PBKDF2 key derivation, with the nonce handled for you.",
       "home": true,
       "run": "jennifer run 09-crypto.j"
     },

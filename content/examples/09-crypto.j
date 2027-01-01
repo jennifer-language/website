@@ -3,8 +3,8 @@
 # pragma-jennifer-version: >=0.31.0
 
 /**
- * Real primitives, not stubs: Ed25519 signatures, AES-256-GCM sealing, PBKDF2
- * key stretching and ML-KEM-768 post-quantum key agreement, all from the
+ * Real primitives, not stubs: ML-DSA-65 post-quantum signatures, AES-256-GCM sealing,
+ * PBKDF2 key stretching and ML-KEM-768 post-quantum key agreement, all from the
  * built-in `crypto` library.
  * @module crypto
  * @author mplx <mplx@jennifer-lang.dev>
@@ -18,13 +18,13 @@ use encoding;
 
 def manifest as bytes init encoding.encode("utf-8", "scheduler 1.4.0");
 
-# Ed25519: sign with the private half, verify with the public half alone.
-def keys as crypto.Keypair init crypto.keypair("ed25519");
-def signature as bytes init crypto.sign("ed25519", $manifest, $keys.private);
-io.printf("signature ok      %t\n", crypto.verify("ed25519", $manifest, $signature, $keys.public));
+# ML-DSA-65: sign with the private half, verify with the public half alone.
+def keys as crypto.Keypair init crypto.keypair("mldsa65");
+def signature as bytes init crypto.sign("mldsa65", $manifest, $keys.private);
+io.printf("signature ok      %t\n", crypto.verify("mldsa65", $manifest, $signature, $keys.public));
 
 def tampered as bytes init encoding.encode("utf-8", "scheduler 1.4.1");
-def forged as bool init crypto.verify("ed25519", $tampered, $signature, $keys.public);
+def forged as bool init crypto.verify("mldsa65", $tampered, $signature, $keys.public);
 io.printf("tampered rejected %t\n", not $forged);
 
 # A passphrase is low entropy, so it is stretched before it becomes a key.
