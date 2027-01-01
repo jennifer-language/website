@@ -610,56 +610,55 @@ button {
   flex: none;
 }
 
-/* the color-theme switch: scripted-only, so it is hidden until theme.js runs */
-.themeswitch {
+/* the color-mode switch: scripted-only, so it is hidden until theme.js runs */
+.modes {
   display: none;
-  align-items: center;
   flex: none;
-  white-space: nowrap;
-  gap: 0.5rem;
-  background: transparent;
+  gap: 2px;
+  padding: 2px;
   border: 1px solid var(--line-2);
   border-radius: var(--r);
-  padding: 0.34rem 0.7rem;
-  font-size: 0.78rem;
-  letter-spacing: 0.02em;
-  color: var(--muted);
-  transition: color 0.18s var(--ease), border-color 0.18s var(--ease),
-    background 0.18s var(--ease);
 }
 
-.js .themeswitch {
+.js .modes {
   display: inline-flex;
 }
 
-.themeswitch:hover {
+.modes button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--r) - 2px);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.18s var(--ease), background 0.18s var(--ease);
+}
+
+.modes button:hover {
   color: var(--paper);
-  border-color: var(--ember);
-  background: rgba(244, 119, 47, 0.09);
 }
 
-/* The swatch shows which theme is in force, in fixed colors that mean the
-   same thing in both: pale disc = light, dark disc = dark. */
-.themeswitch-dot {
-  width: 11px;
-  height: 11px;
-  flex: none;
-  border-radius: 50%;
-  border: 1px solid var(--line-2);
-  background: linear-gradient(90deg, #f6f7f8 0 50%, #10151a 50% 100%);
+.modes svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.themeswitch[data-mode="light"] .themeswitch-dot {
-  background: #f6f7f8;
-}
-
-.themeswitch[data-mode="dark"] .themeswitch-dot {
-  background: #10151a;
-}
-
-.themeswitch-label {
-  min-width: 2.6em;
-  text-align: left;
+/* The mode in force, from the root attribute, which theme.js sets before the
+   buttons exist. */
+:root[data-theme="light"] .modes [data-mode="light"],
+:root:not([data-theme]) .modes [data-mode="auto"],
+:root[data-theme="dark"] .modes [data-mode="dark"] {
+  background: var(--ember);
+  color: var(--on-accent);
 }
 
 /* ------------------------------------------------------------------ hero */

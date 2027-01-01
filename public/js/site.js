@@ -59,65 +59,55 @@
     flash(button, legacyCopy(text) ? "copied" : "select it");
   });
 
-  /* --------------------------------------------------------- theme switch */
+  /* ---------------------------------------------------------- mode switch */
 
-  /* The switch is a two-state toggle, light or dark. The system preference is
-     the default only until someone chooses; from then on the cookie decides,
-     on this visit and the next. */
-  var switches = Array.prototype.slice.call(
-    document.querySelectorAll("[data-theme-switch]"));
+  /* Light, the system's, or dark, as in the Grimoire books. theme.js applied
+     any stored mode before the first paint; `pageshow` applies one chosen on
+     another page when the back button brings this one back. */
+  var MODE_KEY = "grimoire-mode";
+  var modes = Array.prototype.slice.call(document.querySelectorAll("[data-mode]"));
 
-  function chosenTheme() {
-    var match = document.cookie.match(/(?:^|;\s*)jennifer-theme=(light|dark)/);
-    return match ? match[1] : "";
+  function storedMode() {
+    try {
+      var mode = window.localStorage.getItem(MODE_KEY);
+      return mode === "light" || mode === "dark" ? mode : "auto";
+    } catch (e) {
+      return "auto";
+    }
   }
 
-  function systemTheme() {
-    return window.matchMedia &&
-      window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-  }
-
-  function currentTheme() {
-    return root.getAttribute("data-theme") || chosenTheme() || systemTheme();
-  }
-
-  function remember(theme) {
-    var secure = window.location.protocol === "https:" ? "; Secure" : "";
-    document.cookie = "jennifer-theme=" + theme +
-      "; path=/; max-age=31536000; SameSite=Lax" + secure;
-  }
-
-  function showTheme(theme) {
-    switches.forEach(function (button) {
-      button.setAttribute("data-mode", theme);
-      button.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
-      button.setAttribute("aria-label",
-        "Color theme: " + theme + ". Activate for " +
-        (theme === "dark" ? "light" : "dark") + ".");
-      var label = button.querySelector(".themeswitch-label");
-      if (label) {
-        label.textContent = theme;
-      }
+  function applyMode(mode) {
+    if (mode === "auto") {
+      root.removeAttribute("data-theme");
+    } else {
+      root.setAttribute("data-theme", mode);
+    }
+    modes.forEach(function (button) {
+      button.setAttribute("aria-checked",
+        button.getAttribute("data-mode") === mode ? "true" : "false");
     });
   }
 
-  function applyTheme(theme) {
-    root.setAttribute("data-theme", theme);
-    remember(theme);
-    showTheme(theme);
-  }
-
-  switches.forEach(function (button) {
+  modes.forEach(function (button) {
     button.addEventListener("click", function () {
-      applyTheme(currentTheme() === "dark" ? "light" : "dark");
+      var mode = button.getAttribute("data-mode");
+      try {
+        if (mode === "auto") {
+          window.localStorage.removeItem(MODE_KEY);
+        } else {
+          window.localStorage.setItem(MODE_KEY, mode);
+        }
+      } catch (e) {
+        /* a blocked storage must not break the switch */
+      }
+      applyMode(mode);
     });
   });
 
-  /* theme.js already applied any stored choice before the first paint; all
-     that is left here is to make the switch say where it stands. */
-  if (switches.length) {
-    showTheme(currentTheme());
-  }
+  applyMode(storedMode());
+  window.addEventListener("pageshow", function () {
+    applyMode(storedMode());
+  });
 
   /* -------------------------------------------------------- reveal on scroll */
 

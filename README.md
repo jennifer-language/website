@@ -179,9 +179,10 @@ file and the whole background changes.
 
 **Themes.** The system preference is the default: with no choice stored, the
 stylesheet follows `prefers-color-scheme` on its own. The switch in the header
-is a plain light/dark toggle, and the choice is written to a `jennifer-theme`
-cookie (a year, `SameSite=Lax`), so a reader who picked one gets it back on the
-next visit. `theme.js` re-applies it before the first paint, so there is no
+is the one of the Grimoire books and the registry: light, the system's, or dark.
+Light and dark are kept in the browser's local storage (`grimoire-mode`), so a
+reader who picked one gets it back on the next visit; the system's mode is no
+entry. `theme.js` re-applies it before the first paint, so there is no
 flash of the wrong theme; with JavaScript off the switch is hidden and the
 system preference stands. Both palettes are token sets on
 `:root` - the light one is declared twice on purpose, once for the media query
